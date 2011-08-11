@@ -4,6 +4,7 @@ This is the wiki page for elFinder 2.x, the currently more actively developed, a
 
 * [[Install]]
 * [[Integration with elRTE 1.x]]
+* [[Integration with TinyMCE 3.x]]
 
 Documentation is not finished yet, elFinder 2 is currently in beta testing stage.
 

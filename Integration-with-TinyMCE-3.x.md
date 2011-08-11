@@ -1,7 +1,11 @@
-http://elfinder.org/forum/#/20110811/integration-with-tinymce-inline-788796/edit/
+http://elfinder.org/forum/#/20110811/integration-with-tinymce-inline-788796
 
 In the TinyMCE init code, add the following line:
-_file_browser_callback : 'elFinderBrowser'_
+
+```javascript
+file_browser_callback : 'elFinderBrowser'
+```
+
 Then add the function (change the script url to the correct file):
 
 ```javascript

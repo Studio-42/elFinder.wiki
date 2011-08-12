@@ -41,6 +41,6 @@ $('selector').elrte({
 });
 ```
 
-### Discission
+### Discussion
 
 http://elrte.org/redmine/boards/2/topics/3210?r=3232#message-3232

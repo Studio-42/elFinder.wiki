@@ -2,6 +2,7 @@ http://elrte.org/redmine/boards/2/topics/3210?r=3237#message-3237
 **TODO** Rewrite this example here
 
 1. You can create/destroy elFinder on every icon click
+
 ```javascript
 $('selector').elrte({
     fmOpen : function(callback) {
@@ -21,7 +22,9 @@ $('selector').elrte({
           }
     })
 ```
+
 2. or create dialog once
+
 ```javascript
 var dialog;
 $('selector').elrte({

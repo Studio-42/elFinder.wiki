@@ -1,52 +1,42 @@
-http://elrte.org/redmine/boards/2/topics/3210?r=3237#message-3237
-**TODO** Rewrite this example here
-
-1. You can create/destroy elFinder on every icon click
+## Option 1 - Create/destroy elFinder on every icon click:
 
 ```javascript
 $('selector').elrte({
-    fmOpen : function(callback) {
-         $('<div />').dialogelfinder({
-              url : 'connectors/php/connector.php',
-              lang : 'ru',
-                  commandsOptions : {
-                      getfile : {
-                          onlyURL  : true, // disable to return detail info
-                          multiple : false, // disable to return multiple files info
-                          folders  : false, // disable to return folders info
-                          oncomplete : 'destroy' // action after callback (""/"close"/"destroy")
-                          }
-                      }
-                  getFileCallback : callback // передаем callback файловому менеджеру
-              })
-          }
-    })
+  fmOpen : function(callback) {
+    $('<div />').dialogelfinder({
+      url: 'php/connector.php',
+      commandsOptions: {
+        getfile: {
+          oncomplete: 'destroy' // destroy elFinder after file selection
+        }
+      }
+      getFileCallback: callback // pass callback to file manager
+    });
+  }
+});
 ```
 
-2. or create dialog once
+## Option 2 - Create dialog only once and reuse it if needed again
 
 ```javascript
 var dialog;
 $('selector').elrte({
-    fmOpen : function(callback) {
-        if (!dialog) {
-            // create new elFinder
-            dialog = $('<div />').dialogelfinder({
-                url : 'connectors/php/connector.php',
-                lang : 'ru',
-                commandsOptions : {
-                    getfile : {
-                        onlyURL : true, // disable to return detail info
-                        multiple : false, // disable to return multiple files info
-                        folders  : false, // disable to return folders info
-                        oncomplete : 'close' // action after callback (""/"close"/"destroy")
-                        }
-                    }
-                getFileCallback : callback // pass callback to file manager
-                })
-            } else {
-                dialog.dialogelfinder('open')
-            }
+  fmOpen: function(callback) {
+    if (!dialog) {
+      // create new elFinder
+      dialog = $('<div />').dialogelfinder({
+        url: 'connectors/php/connector.php',
+        commandsOptions: {
+          getfile: {
+            oncomplete : 'close' // close/hide elFinder
+          }
         }
-    })
+        getFileCallback: callback // pass callback to file manager
+      });
+    } else {
+      // reopen elFinder
+      dialog.dialogelfinder('open')
+    }
+  }
+});
 ```

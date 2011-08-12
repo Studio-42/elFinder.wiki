@@ -4,7 +4,7 @@ In the TinyMCE init code, add the following line:
 file_browser_callback : 'elFinderBrowser'
 ```
 
-Then add the function (change the script url to the correct file):
+Then add the following function (change the `elfinder_url` to the correct path on your system):
 
 ```javascript
 function elFinderBrowser (field_name, url, type, win) {

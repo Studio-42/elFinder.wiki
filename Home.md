@@ -11,7 +11,7 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 * [[Integration with elRTE 1.x]]
 * [[Integration with TinyMCE 3.x]]
 * [[Multiple roots]]
-
+* [[Simple file permissions control]] using `attributes` option
 
 ## elFinder 1.x (old version)
 

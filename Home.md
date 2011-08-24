@@ -12,6 +12,7 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 * [[Integration with TinyMCE 3.x]]
 * [[Multiple roots]]
 * [[Simple file permissions control]] using `attributes` option
+* [[Disable real file path from being shown]]
 
 ## elFinder 1.x (old version)
 

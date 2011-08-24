@@ -1,4 +1,6 @@
-This is a replacement for for the `FileURL` option in the 1.x (old version). This option will disable any associations with your real file path and mask it with the `connector.php` script. Instead of `example/path/file.jpg` link being shown to client, they will get `connector.php?cmd=file&target=whateverhashtofilepath`. 
+If you want to hide real path to the files you can mask them using `connector.php` file. Instead of `http://localhost/example/path/file.jpg` link shown to client, you will get `connector.php?cmd=file&target=HASH_TO_FILE_PATH`.
+
+_This is a replacement for for the `FileURL` option in the 1.x (old version)._
 
 Example: 
 

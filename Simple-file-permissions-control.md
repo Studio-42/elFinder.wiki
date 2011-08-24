@@ -11,7 +11,7 @@ array(
 	'accessControl' => 'access',             // disable and hide dot starting files (OPTIONAL)
 	'attributes' => array(
 		array(
-			'pattern' => '/\TEST$/', //You can also set permissions for file types by adding, for example, <b>.jpg</b> inside pattern.
+			'pattern' => '/\TEST$/', //You can also set permissions for file types by adding, for example, .jpg inside pattern.
 			'read' => false,
 			'write' => false,
 			'locked' => true

@@ -24,3 +24,7 @@ $opts = array(
 	)
 );
 ```
+
+
+Discussion:
+[[https://github.com/Studio-42/elFinder/issues/98#issuecomment-1866035]]

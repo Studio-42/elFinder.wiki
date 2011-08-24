@@ -22,8 +22,9 @@ $opts = array(
 
 
 ## .htaccess Option (for advanced users only)
-
 **TODO** This section must be rewritten to not contain monkey patching of min files
+
+### This option is temporarily no longer being supposed by us. We do not advice you to edit the elfinder.min.js as we will be releasing a more efficient way of creating a more user-friendly url path in the next release. Please use the below with caution.
 
 You might find the `connector.php?cmd=file&target=HASH_TO_FILE_PATH` path a little bit messy for the user. You can clean up the path a little bit by editing your `.htaccess` file and setting a rewrite URL.
 

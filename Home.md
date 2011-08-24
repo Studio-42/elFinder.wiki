@@ -8,8 +8,8 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 
 ## How To's
 * [[Multiple Roots]]
-* [[Simple file permissions control]] using `attributes` option
 * [[Disable real file path from being shown]]
+* [[Simple file permissions control]] via assigning an `attributes` option
 * [[Integration with elRTE 1.x]]
 * [[Integration with TinyMCE 3.x]]
 

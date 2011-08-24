@@ -7,14 +7,14 @@ Example:
 <?php
 array(
 	'driver' => 'LocalFileSystem', // driver for accessing file system (REQUIRED)
-	'path' => 'path/to/files/main_root', // path to files (REQUIRED)
-	'accessControl' => 'access',             // disable and hide dot starting files (OPTIONAL)
+	'path'   => 'path/to/files/main_root', // path to files (REQUIRED)
+	//'accessControl' => 'access',             // disable and hide dot starting files (OPTIONAL)
 	'attributes' => array(
 		array(
 			'pattern' => '/\TEST$/', //You can also set permissions for file types by adding, for example, .jpg inside pattern.
-			'read' => false,
-			'write' => false,
-			'locked' => true
+			'read'    => false,
+			'write'   => false,
+			'locked'  => true
 		)
 	)
 ),

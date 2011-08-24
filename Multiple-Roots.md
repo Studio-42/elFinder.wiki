@@ -1,4 +1,4 @@
-If you would like to add more than one root directory like the one in shown in [demo](http://elfinder.org/), just `mount` another set of driver and name it `LocalFileSystem` on your opts inside connector.php
+If you would like to add more than one root directory like the one shown in [demo](http://elfinder.org/), just `mount` another set of driver and name it `LocalFileSystem` on your opts inside `connector.php`
 
 Example:
 

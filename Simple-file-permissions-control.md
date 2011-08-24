@@ -21,6 +21,7 @@ array(
 ```
 
 You can set the following true/false to the attributes:
+
 	'read'   => true/false,
 	'write'  => true/false,
 	'locked' => true/false,

@@ -5,32 +5,28 @@ Example:
 ```php
 <?php
 $opts = array(
-	// 'debug' => true,
 	'roots' => array(
 		array(
 			'driver'        => 'LocalFileSystem',   // driver for accessing file system (REQUIRED)
 			'path'          => '../files/',         // path to files (REQUIRED)
-
-		           // root url (DISABLE IT BY COMMENTING THE FOLLOWING LINE OUT.)
-		     // 'URL'           => dirname($_SERVER['PHP_SELF']) . '/../files/', // URL to files (REQUIRED)
-			'accessControl' => 'access'             // disable and hide dot starting files (OPTIONAL)
+		        // root url (DISABLE IT BY COMMENTING THE FOLLOWING LINE OUT.)
+			// 'URL'        => dirname($_SERVER['PHP_SELF']) . '/../files/', // URL to files (REQUIRED)
 		)
 	)
 );
 ```
 
 
-## .HTACCESS Option
-You might find the `connector.php?cmd=file&target=whateverhashtofilepath` path a little bit messy for the user. You can clean up the path a little bit by editing your .htaccess file and setting a rewrite URL.
+## .htaccess Option (for advanced users only)
+You might find the `connector.php?cmd=file&target=HASH_TO_FILE_PATH` path a little bit messy for the user. You can clean up the path a little bit by editing your `.htaccess` file and setting a rewrite URL.
 
-Example: 
-(.htaccess file)
+Example `.htaccess` file:
 
 ```
 RewriteEngine on
 RewriteBase /
 
-#localhost.com/view/target/ (Outputs Files)
+# localhost/view/target (Outputs Files)
 RewriteRule ^view/([A-Za-z_0-9-]+)$ connector.php?cmd=file&target=$1
 ```
 NEXT, OPEN `elfinder.min.js`: 

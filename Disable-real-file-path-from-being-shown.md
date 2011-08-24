@@ -9,7 +9,7 @@ $opts = array(
 		array(
 			'driver'        => 'LocalFileSystem',   // driver for accessing file system (REQUIRED)
 			'path'          => '../files/',         // path to files (REQUIRED)
-		        // root url (DISABLE IT BY COMMENTING THE FOLLOWING LINE OUT.)
+			// root url (DISABLE IT BY COMMENTING THE FOLLOWING LINE OUT.)
 			// 'URL'        => dirname($_SERVER['PHP_SELF']) . '/../files/', // URL to files (REQUIRED)
 		)
 	)
@@ -18,6 +18,9 @@ $opts = array(
 
 
 ## .htaccess Option (for advanced users only)
+
+**TODO** This section must be rewritten to not contain monkey patching of min files
+
 You might find the `connector.php?cmd=file&target=HASH_TO_FILE_PATH` path a little bit messy for the user. You can clean up the path a little bit by editing your `.htaccess` file and setting a rewrite URL.
 
 Example `.htaccess` file:

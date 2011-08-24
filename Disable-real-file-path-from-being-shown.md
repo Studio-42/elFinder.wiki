@@ -45,5 +45,14 @@ Replace:
 ```
 (h=h+(("?")===-1?"?":"")+(c.oldAPI?"cmd=open&current="+g.phash:"view/")+g.hash)
 ```
+Find:
+
+```
+(n,'<a href="'+f.url(u.hash)+'" target="_blank">'+u.name+"</a>"))
+```
+Replace:
+
+```
+(n,'<a href="view/'+u.hash+'" target="_blank">'+u.name+"</a>"))```
 -------------------
 With the .htaccess option, users will be able to see the url as `localhost.com/view/targethash/` when they open a file, instead of the choppy and complicated `connector.php?cmd=file&target=targethash`

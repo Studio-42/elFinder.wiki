@@ -53,6 +53,7 @@ Find:
 Replace:
 
 ```
-(n,'<a href="view/'+u.hash+'" target="_blank">'+u.name+"</a>"))```
+(n,'<a href="view/'+u.hash+'" target="_blank">'+u.name+"</a>"))
+```
 -------------------
 With the .htaccess option, users will be able to see the url as `localhost.com/view/targethash/` when they open a file, instead of the choppy and complicated `connector.php?cmd=file&target=targethash`

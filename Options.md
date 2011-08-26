@@ -14,17 +14,23 @@ var elf = $('#elfinder').elfinder({
 ## requestType
 
 The AJAX request type. Available choices are `post` and `get`.
+
 **Data type:** string
+
 **Default value:** `get`
 
 ## dragUploadAllow
 
 Allow to drag and drop to upload files.
+
 **Data type:** string
+
 **Default value:** `auto`
 
 ## customData
 
 Data to append to all requests and to upload files. These can be any extra data that must be passed to the connector script. For example, you could use these to pass authentication information.
+
 **Data type:** object
+
 **Default value:** `{}`

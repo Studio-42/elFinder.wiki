@@ -18,7 +18,7 @@ The AJAX request type. Available choices are `post` and `get`.
 
 **Data type:** string
 
-**Default value:** `get`
+**Default value:** `'get'`
 
 ## dragUploadAllow
 
@@ -26,7 +26,7 @@ Allow to drag and drop to upload files.
 
 **Data type:** string
 
-**Default value:** `auto`
+**Default value:** `'auto'`
 
 ## customData
 
@@ -42,4 +42,59 @@ The interface lang to use. Can currently be one of the following: `ar`, `cs`, `d
 
 **Data type:** string
 
-**Default value:** `en`
+**Default value:** `'en'`
+
+## cssClass
+
+Additional css class for filemanager node. This will be applied to the main filemanager container.
+
+**Data type:** string
+
+**Default value:** `''`
+
+## ui
+
+UI plugins to load. Currently `dir`, `ui`, and `dialogs` loads always.
+
+**Data type:** array
+
+**Default value:** `['toolbar', 'places', 'tree', 'path', 'stat']`
+
+## uiOptions
+Specifies the configuration for the elFinder UI.
+
+**Data type:** object
+
+**Default value:** 
+
+```javascript
+// toolbar configuration
+toolbar : [
+	['back', 'forward'],
+	// ['reload'],
+	// ['home', 'up'],
+	['mkdir', 'mkfile', 'upload'],
+	['open', 'download', 'getfile'],
+	['info'],
+	['quicklook'],
+	['copy', 'cut', 'paste'],
+	['rm'],
+	['duplicate', 'rename', 'edit', 'resize'],
+	['extract', 'archive'],
+	['search'],
+	['view'],
+	['help']
+],
+// directories tree options
+tree : {
+	// expand current root on init
+	openRootOnLoad : true,
+	// auto load current dir parents
+	syncTree : true
+},
+// navbar options
+navbar : {
+	minWidth : 150,
+	maxWidth : 500
+}
+```

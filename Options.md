@@ -130,3 +130,60 @@ How to sort files in a directory view.
 * `'name'` - sort by name
 * `'kind'` - sort by kind, name
 * `'size'` - sort by size, name
+
+## width
+
+The width of the elFinder main interface.
+
+**Data type:** string or number
+
+**Default value:** `'auto'`
+
+**Available options:** Can be the string `'auto'` or any number measurement (in pixels).
+
+## height
+
+The height of the elFinder main interface.
+
+**Data type:** string or number
+
+**Default value:** `400`
+
+**Available options:** Can be the string `'auto'` or any number measurement (in pixels).
+
+## resizable
+
+Whether or not the elFinder interface will be resizable. This only works if jQuery UI has the `resizable` plugin loaded.
+
+**Data type:** boolean
+
+**Default value:** true
+
+## notifyDelay
+
+Timeout before open notifications dialogs.
+
+**Data type:** number
+
+**Default value:** `500`
+
+## validName
+
+Used to validate file names. By default, no empty names or '..' allowed.
+
+**Data type:** boolean, regexp, or function
+
+**Default value:** `false`
+
+**Example:**
+
+```javascript
+// disable names with spaces
+validName: /^[^\s]$/
+```
+
+## contextmenu
+
+The configuration for the right-click context menu.
+
+Need some better documentation on this.

@@ -35,3 +35,11 @@ Data to append to all requests and to upload files. These can be any extra data 
 **Data type:** object
 
 **Default value:** `{}`
+
+## lang
+
+The interface lang to use. Can currently be one of the following: `ar`, `cs`, `de`, `en`, `fr`, `jp`, `nl`, `pt_BR`, `ru`
+
+**Data type:** string
+
+**Default value:** `en`

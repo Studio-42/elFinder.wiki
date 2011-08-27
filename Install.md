@@ -48,4 +48,5 @@ Create elFinder on you page.
 <div id="elfinder"></div>
 ```
 
+More [[client configuration options]] available.
 See the full [html example](https://github.com/Studio-42/elFinder/blob/2.x/build/elfinder.html).

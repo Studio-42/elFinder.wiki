@@ -1,6 +1,6 @@
 # Client configuration options
 
-This is a list of the available options for elFinder, along with their default values. Options are specified by passing an object with certain properties into the first argument of $.elfinder(). Example:
+This is a list of the available options for elFinder client (javascript) part, along with their default values. Options are specified by passing an object with certain properties into the first argument of $.elfinder(). Example:
 
 ```javascript
 var elfOptions = {

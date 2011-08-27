@@ -13,6 +13,7 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 * [[Disable real file path from being shown]]
 * [[Integration with elRTE 1.x]]
 * [[Integration with TinyMCE 3.x]]
+* [[Integration with CKEditor]]
 
 ## elFinder 1.x (old version)
 

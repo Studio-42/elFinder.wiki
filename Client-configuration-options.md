@@ -1,3 +1,5 @@
+**TODO** this page is still not finished
+
 # Client configuration options
 
 This is a list of the available options for elFinder client (javascript) part, along with their default values. Options are specified by passing an object with certain properties into the first argument of $.elfinder(). Example:

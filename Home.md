@@ -5,6 +5,7 @@ This is the wiki page for elFinder 2.x, the currently more actively developed, a
 * [[Install]]
 * [[Client configuration options]]
 * [[Connector configuration options]]
+* [[Build and compress elFinder from source]] - this is what makes *min* files
 
 Documentation is not finished yet, elFinder 2 is currently in beta testing stage. You can help us by populating this wiki.
 

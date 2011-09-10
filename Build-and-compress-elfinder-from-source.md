@@ -20,7 +20,7 @@ npm -g install jake
 
 _Note: `-g` flag is used to install module globally on your system, that will require root privileges, you can omit for local install._
 
-## Build elFinder
+## Building elFinder
 
 Get the latest sources from github: `git clone git://github.com/Studio-42/elFinder.git`
 

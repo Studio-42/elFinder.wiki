@@ -15,7 +15,7 @@ Install them using next commands (or see install guides for each of them on the 
 ```
 npm -g install jake
 npm -g install uglify-js
-npm -g install jake
+npm -g install csso
 ```
 
 _Note: `-g` flag is used to install module globally on your system, that will require root privileges, you can omit for local install._

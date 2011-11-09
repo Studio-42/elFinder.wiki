@@ -28,6 +28,6 @@ Set npm paths for nodejs (this is needed for nodejs to find npm modules)
 
     export NODE_PATH=`npm root`
 
-Run `jake -C ./build elfinder`, elFinder will be build inside _build_ directory, css and js files will be minified.
+Run `jake -C ./build elfinder`, elFinder will be build inside _build_ directory (make sure you have created this directory before running jake), css and js files will be minified.
 
 For more info run `jake` and `jake --tasks`

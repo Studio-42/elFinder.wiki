@@ -40,8 +40,9 @@ function elfinder_init()
       ) 
     )
   );
+  $this->load->library('elfinder_lib', $opts);
 }
-$this->load->library('elfinder_lib', $opts);
+
 ```
 
 8. Replace "yourfilespath" with the name of your files folder.

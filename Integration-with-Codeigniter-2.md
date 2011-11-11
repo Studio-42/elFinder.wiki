@@ -1,17 +1,12 @@
 # Integration with Codeigniter 2
 
 1. Place the css and js files according to the installation instructions ([[Install]])
-
-2. Copy the **php** directory from the archive to your application’s **libraries** directory. 
-
-3. Rename this folder from **php** to **elfinder**.
-
-4. Create a new file in the libraries directory with the name Elfinder_lib.php. I added __lib _in order to avoid conflict with elfinder’s classes. 
-
-5. Treat Elfinder_lib.php as an ordinary CI library and add the following code inside:
-
+1. Copy the **php** directory from the archive to your application’s **libraries** directory. 
+1. Rename this folder from **php** to **elfinder**.
+1. Create a new file in the libraries directory with the name Elfinder_lib.php. I added __lib _in order to avoid conflict with elfinder’s classes. 
+1. Treat Elfinder_lib.php as an ordinary CI library and add the following code inside:
 ```php
-<?php if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+<?php if (!defined('BASEPATH')) exit('No direct script access allowed');
 
 include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elfinder/elFinderConnector.class.php';
 include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elfinder/elFinder.class.php';
@@ -20,34 +15,32 @@ include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elfinder/elFinderVolumeLocal
 
 class Elfinder_lib 
 {
- public function __construct($opts) 
- {
-  $connector = new elFinderConnector(new elFinder($opts));
-  $connector->run();
- }
+  public function __construct($opts) 
+  {
+    $connector = new elFinderConnector(new elFinder($opts));
+    $connector->run();
+  }
 }
 ```
-
-6. Now you need to create a controller method in order to call it from your javascript. This will be a method of your choice. I will name the controller **ex_cont** and the method **elfinder_init()** for this example. 
-
-7. Inside this method you will add part of the connectors code, and it will look like this:
-
+1. Now you need to create a controller method in order to call it from your javascript. This will be a method of your choice. I will name the controller **ex_cont** and the method **elfinder_init()** for this example.
+1. Inside this method you will add part of the connectors code, and it will look like this:
 ```php
 <?php
 function elfinder_init()
 {
- $this->load->helper('path');
- $opts = array(
-  // 'debug' => true, 
-  'roots' => array(
-   array( 
-    'driver' => 'LocalFileSystem', 
-    'path' => set_realpath('yourfilespath'), 
-    'URL' => site_url('yourfilespath').'/', 
-    'accessControl' => 'access',
-   ) 
-  ));
- }
+  $this->load->helper('path');
+  $opts = array(
+    // 'debug' => true, 
+    'roots' => array(
+      array( 
+        'driver' => 'LocalFileSystem', 
+        'path'   => set_realpath('yourfilespath'), 
+        'URL'    => site_url('yourfilespath') . '/'
+        // more elFinder options here
+      ) 
+    )
+  );
+}
 $this->load->library('elfinder_lib', $opts);
 ```
 
@@ -57,4 +50,4 @@ $this->load->library('elfinder_lib', $opts);
 
 By passing variables to you **elfinder_init** method you can achieve some great stuff like open the browser to a post’s folder or to a user’s place. Or adding multiple roots dynamically etc. 
 
-[source](http://lexx.gr/post/codeigniter-203-and-elfinder-2-beta)
+[Original Howto by Lexx](http://lexx.gr/post/codeigniter-203-and-elfinder-2-beta)

@@ -31,15 +31,15 @@ All paths between client and connector passed in encrypted format called **hash*
 
 _Old 1.0 API used MD5 for encryption - it made connector more complicated and caused problems with performance, so it's not recommended to use it anymore._
 
-New 2.x PHP connector uses next algorithm to create hash from file path (this is recommended but you can use your own implementation):
+New 2.x PHP connector uses next algorithm to create hash from file path:
 
 * remove root path from file path
 * encrypt resulting path so it could be later decrypted (not implemented yet, but stub is present)
 * encrypt already encrypted path using base64 with replacement `+/=` -> `-_.`
 * add prefix - unique volume id (must start with `[a-z]`)
-* resulting string must valid HTML "id" attribute (that is why base64 is used)
+* resulting string must be valid HTML `id` attribute (that is why base64 is used).
 
-Using this algorithm even without encryption, client cannot get real file paths on the server only relative to root paths.
+Using this algorithm even without encryption, client cannot get real file paths on the server only relative to root paths. This hash algorithm is recommended but you can use your own implementation until it matches 2 rules: "resulting string must be valid HTML `id` attribute", "hash must be decryptable by connector".
 
 
 ### Errors

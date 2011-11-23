@@ -17,6 +17,7 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 * [[Integration with TinyMCE 3.x]]
 * [[Integration with CKEditor]]
 * [[Integration with Codeigniter 2]]
+* [[Using custom editor to edit files within elFinder]]
 
 ## elFinder 1.x (old version)
 

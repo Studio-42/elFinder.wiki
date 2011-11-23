@@ -8,11 +8,14 @@
 
 **Volume** - One of the root folders (can be just one or multiple). Each volume mounted using driver (class) which implements logic of data storage (local filesystem, remote filesystem, database, etc.). If volume is not available for reading, but available for writing, than it will be mounted as "drop box". If volume is not readable and not writable than it will not be mounted.
 
-**Default volume** - First volume available for read.
+**Default volume** - First volume available for reading.
 
 The initiator of the connection is always the client, there is no long polling between client and server. 
 Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.
 Connector must always return correct header `Content-Type: application/json`, except `file` and `upload` commands.
+Client passes commands to connector using HTTP GET or POST methods.
+
+Connector always expects **cmd** argument from client, example `http://localhost/connector.php?cmd=open`
 
 Обязательный параметр, всегда ожидаемый коннектором - *cmd* - имя команды, пример: @http://localhost/connector.php?cmd=open@.
 Команды клиентской части не полностью совпадают с командами коннектора:

@@ -105,7 +105,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **[open](#open)** - open directory
+* **open** - open directory
 * **file** - output file contents to the browser (download)
 * **tree**  - add to return child directories
 * **parents** - add to return parent directories
@@ -130,20 +130,17 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command description
 
-<div id="open" />
-
 ### open
 
-[open]: #open  "Optional Title Here"
-Возвращает информацию о требуемой директории, ее содержимое [, дерево директорий] [, параметры текущего тома].
+Returns information about requested directory and its content, option can return directory tree, and options of current volume.
 
-Аргументы:
+Arguments:
 
-* **init** : (true|false|not set), необязательный параметр. Если == @true@, сообщает коннектору, что данный запрос - запрос инициализации и в возвращаемые данные будет включен массив @options@ и параметр @api@ (число или строка >= 2). Также этот параметр влияет на обработку параметра @target@ - хэш директории, содержимое, которой должно быть возвращено. Если @init == true@ и @target@ не установлен или такой директории не существует, то коннектор вернет данные для корневой директории тома по умолчанию. В противном случае - вернет ошибку "FIle not found".
+* **init** : (true|false|not set), optional parameter. Если == @true@, сообщает коннектору, что данный запрос - запрос инициализации и в возвращаемые данные будет включен массив @options@ и параметр @api@ (число или строка >= 2). Также этот параметр влияет на обработку параметра @target@ - хэш директории, содержимое, которой должно быть возвращено. Если @init == true@ и @target@ не установлен или такой директории не существует, то коннектор вернет данные для корневой директории тома по умолчанию. В противном случае - вернет ошибку "FIle not found".
 * **target** : (string), обязательный параметр. Хэш открываемой директории. Может быть не указан только если *init* == @true@
 * **tree** : (true|false), необязательный параметр. Если true, к возвращаемым данным будет добавлена информация о директориях всех томов начиная от корневых директорий на заданную в настройках тома глубину.
 
-Ответ:
+Answer:
 
 * **api** : (Number) Номер версии протокола, должно быть >= 2
 * **cwd** : (Object) Current Working Directory - Информация о текущей директории. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]

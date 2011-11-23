@@ -130,8 +130,11 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command description
 
+<div id="open" />
+
 ### open
 
+[open]: #open  "Optional Title Here"
 Возвращает информацию о требуемой директории, ее содержимое [, дерево директорий] [, параметры текущего тома].
 
 Аргументы:

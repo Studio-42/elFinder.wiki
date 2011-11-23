@@ -1,5 +1,6 @@
 **API version: 2.0 (draft)**
 
+
 ## General description
 
 **Client** - JavaScript application which works in client's browser.
@@ -19,22 +20,27 @@ Connector always expects **cmd** argument (name of the command) from client, exa
 Name of commands on the client side not always match connector side:
 
 * client commands **reload**, **back**, **forward**, **home** - implemented in connector using *open* command
-* client command **open** calls connector's **open** command for directory and **file** command for a file (if *URL* option is missing in client options)
+* client command **open** calls connector's **open** command for directory and **file** command for a file (if _URL_ option is missing in client options)
 * client commands which change the look of file manager and displays detailed info do not require request to connector.
 
 ### File paths (hashes)
 
 For executing most of the commands, passing file paths is required to determinate on which files/directories to action.
 Paths are **NEVER** passed in "open" format (e.g. as is). Passing path in open format will lead to unwanted disclosure of information and can stop client side working at all.
-Пути передаются в шифрованном виде, в дальнейшем - _хэш_ пути.
-Старый протокол использует md5 шифрование и это вызывает проблемы с производительностью и усложняет коннектор.
-В новой версии (php) путь обрабатывется следующим образом:
-* Из пути удаляется путь к корню тома.
-* Путь шифруется, так чтобы потом он мог быть расшифрован коннектором. (пока не реализовано, оставлена заглушка)
-* Шифрованный путь кодируется в base64 с заменами @'+/=' -> '-_.'@ 
-* К пути добавляется префикс - уникальный id тома (всегда должен начинатся с @[a-z]@). Итоговая строка должна быть валидным HTML аттрибутом id. 
+All paths between client and connector passed in encrypted format called **hash**.
 
-Таким образом, даже при отсутствии шифрования, перехвативший данные не получит данные о реальном расположении файлов, только о путях относительно корня тома. 
+_Old 1.0 API used MD5 for encryption - it made connector more complicated and caused problems with performance, so it's not recommended to use it anymore._
+
+New 2.x PHP connector uses next algorithm to create hash from file path (this is recommended but you can use your own implementation):
+
+* remove root path from file path
+* encrypt resulting path so it could be later decrypted (not implemented yet, but stub is present)
+* encrypt already encrypted path using base64 with replacement `+/=` -> `-_.`
+* add prefix - unique volume id (must start with `[a-z]`)
+* resulting string must valid HTML "id" attribute (that is why base64 is used)
+
+Using this algorithm even without encryption, client cannot get real file paths on the server only relative to root paths.
+
 
 ### Errors
 

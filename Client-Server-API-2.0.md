@@ -12,7 +12,7 @@
 
 The initiator of the connection is always the client, there is no long polling between client and server. 
 Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.
-Connector must always return correct header `Content-Type: application/json`, except `file` and `upload` commands.
+Connector must always return correct header `Content-Type: application/json`, except **file** and **upload** commands.
 Client passes commands to connector using HTTP GET or POST methods.
 Connector always expects **cmd** argument (name of the command) from client, example `http://localhost/connector.php?cmd=open`.
 

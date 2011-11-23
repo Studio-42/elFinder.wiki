@@ -22,10 +22,10 @@ Name of commands on the client side not always match connector side:
 * client command **open** calls connector's **open** command for directory and **file** command for a file (if *URL* option is missing in client options)
 * client commands which change the look of file manager and displays detailed info do not require request to connector.
 
-### File paths
+### File paths (hashes)
 
-Для выполнения большинства команд требуется указание путей к файлам, над которыми будет выполнена команда.
-Пути *НИКОГДА* не передаются в "чистом" виде. Подобное вызовет не только нежелательное раскрытие информации о файловой системе сервера, но и послужит причиной частичной неработоспособности клиента. 
+For executing most of the commands, passing file paths is required to determinate on which files/directories to action.
+Paths are **NEVER** passed in "open" format (e.g. as is). Passing path in open format will lead to unwanted disclosure of information and can stop client side working at all.
 Пути передаются в шифрованном виде, в дальнейшем - _хэш_ пути.
 Старый протокол использует md5 шифрование и это вызывает проблемы с производительностью и усложняет коннектор.
 В новой версии (php) путь обрабатывется следующим образом:

@@ -78,71 +78,76 @@ Any other data send with `error` parameter will be ignored on client side.
 
 ### Information about file/directory
 
-In most cases connector return information about files or directories. Info about each file/directory is represented as object with next parameters:
+In most cases connector return information about files or directories. Info about each file/directory is represented as object with parameters, it is called **object format**. Example:
 
 ```javascript
 {
-    "name"   : "Images",                              // (String) Name of file/dir
-    "hash"   : "l0_SW1hZ2Vz",                         // (String) hash пути директории, первый символ - (всегда буква), символы до подчеркивания - id тома 
-    "phash"  : "l0Lw",                                // (String) hash родительской директории
-    "mime"   : "directory",                           // (String) mime type
-    "date"   : "30 Jan 2010 14:25",                   // (String) время изменения (mtime)
-    "size"   : 12345,                                 // (Number) размер файла
-    "childs" : 1,                                     // (Number) Только для директорий. Есть ли дочерние директории. 0 - нет, 1 - есть. Количество указывать не нужно.
-    "read"   : 1,                                     // (Number) право на чтение
-    "write"  : 1,                                     // (Number) право на запись
-    "locked" : 0,                                     // (Number) Защита файла. Запрещает удаление и переименование
-    "tmb"    : 'bac0d45b625f8d4633435ffbd52ca495.png' // (String) имя файла превьюшки (для картинок), файл не имеет превью, но оно может быть создано, поле принимает значение "1"
+    "name"   : "Images",             // (String) Name of file/dir
+    "hash"   : "l0_SW1hZ2Vz",        // (String) hash of current file/dir path, first symbol must be letter, symbol before _underline_ - volume id 
+    "phash"  : "l0Lw",               // (String) hash of parent directory
+    "mime"   : "directory",          // (String) mime type
+    "date"   : "30 Jan 2010 14:25",  // (String) last modification time (mtime)
+    "size"   : 12345,                // (Number) file size in bytes
+    "childs" : 1,                    // (Number) Only for directories. Marks if directory has child directories inside it. 0 - no, 1 - yes. Do not need to calculate amount
+    "read"   : 1,                    // (Number) is readable
+    "write"  : 1,                    // (Number) is writable
+    "locked" : 0,                    // (Number) is file locked. If locked that object cannot be deleted and renamed
+    "tmb"    : 'bac0d45b625f8d4633435ffbd52ca495.png' // (String) Only for images. Thumbnail file name, if file do not have thumbnail yet, but it can be generated than it must have value "1"
 }
 ```
 
-h2. Инициализация файлового менеджера (готово)
+## File manager initialization
 
-Выполняется командой *open* с параметром @init@
+Client sends request with **open** command, **init** parameter.
 
-
-h2. Список команд 
-
-* *open* - открыть директорию
-* *file* - Вывести содержимое файла в браузер
-* *tree*  - Вернуть дочерние директории
-* *parents* - Вернуть родительские директории
-* *ls* - Вернуть список имен файлов в директории
-* *tmb* - Создать превью для указанных файлов
-* *size* - Вернуть размер для указаных файлов
-* *dim* - Вернуть разрешение изображения
-* *mkdir* - создать директорию
-* *mkfile* - создать текстовый файл
-* *rm* - Удалить файлы
-* *rename* - Переименовть файл
-* *duplicate* - Создать копии файлов
-* *paste* - Скопировать/переместить файлы в папку
-* *upload* -  Загрузить файлы
-* *get* - Вернуть содержимое текстового файла
-* *put* - Сохранить текст в файл
-* *archive* - Создать архив
-* *extract* - Паспаковать архив
-* *search* - Поиск файлов
-* *info* - Вернуть информацию для указаных файлов
+Example: `http://localhost/connector.php?cmd=open&init=1`
 
 
-h2. Описание команд
+## Command list
 
-h3. open
+* **open** - open directory
+* **file** - output file contents to the browser (download)
+* **tree**  - add to return child directories
+* **parents** - add to return parent directories
+* **ls** - list files in directory
+* **tmb** - create thumbnails for selected files
+* **size** - return size for selected files
+* **dim** - return image dimensions
+* **mkdir** - create directory
+* **mkfile** - create text file
+* **rm** - delete file
+* **rename** - rename file
+* **duplicate** - create copy of file
+* **paste** - copy or more files
+* **upload** - upload file
+* **get** - return text file contents
+* **put** - save text file
+* **archive** - create archive
+* **extract** - extract archive
+* **search** - search for files
+* **info** - return info for selected files
+
+
+## Command description
+
+### open
 
 Возвращает информацию о требуемой директории, ее содержимое [, дерево директорий] [, параметры текущего тома].
 
 Аргументы:
-* *init* : (true|false|not set), необязательный параметр. Если == @true@, сообщает коннектору, что данный запрос - запрос инициализации и в возвращаемые данные будет включен массив @options@ и параметр @api@ (число или строка >= 2). Также этот параметр влияет на обработку параметра @target@ - хэш директории, содержимое, которой должно быть возвращено. Если @init == true@ и @target@ не установлен или такой директории не существует, то коннектор вернет данные для корневой директории тома по умолчанию. В противном случае - вернет ошибку "FIle not found".
-* *target* : (string), обязательный параметр. Хэш открываемой директории. Может быть не указан только если *init* == @true@
-* *tree* : (true|false), необязательный параметр. Если true, к возвращаемым данным будет добавлена информация о директориях всех томов начиная от корневых директорий на заданную в настройках тома глубину.
+
+* **init** : (true|false|not set), необязательный параметр. Если == @true@, сообщает коннектору, что данный запрос - запрос инициализации и в возвращаемые данные будет включен массив @options@ и параметр @api@ (число или строка >= 2). Также этот параметр влияет на обработку параметра @target@ - хэш директории, содержимое, которой должно быть возвращено. Если @init == true@ и @target@ не установлен или такой директории не существует, то коннектор вернет данные для корневой директории тома по умолчанию. В противном случае - вернет ошибку "FIle not found".
+* **target** : (string), обязательный параметр. Хэш открываемой директории. Может быть не указан только если *init* == @true@
+* **tree** : (true|false), необязательный параметр. Если true, к возвращаемым данным будет добавлена информация о директориях всех томов начиная от корневых директорий на заданную в настройках тома глубину.
 
 Ответ:
-* *api* : (Number) Номер версии протокола, должно быть >= 2
-* *cwd* : (Object) Current Working Directory - Информация о текущей директории. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
-* *files* : (Array) Массив объектов - файлов в текущей директории. Если аргумент *tree* == true, то добавляются папки из дерева директорий на заданную глубину. Порядок файлов роли не играет.
-* *options* : (Object) Дополнительная информация о текущем томе и директории
-<pre><code class="javascript">
+
+* **api** : (Number) Номер версии протокола, должно быть >= 2
+* **cwd** : (Object) Current Working Directory - Информация о текущей директории. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+* **files** : (Array) Массив объектов - файлов в текущей директории. Если аргумент *tree* == true, то добавляются папки из дерева директорий на заданную глубину. Порядок файлов роли не играет.
+* **options** : (Object) Дополнительная информация о текущем томе и директории
+
+```javascript
 {
   options : {
     "path"          : "files/folder42",                                 // (String) Путь к текущей директории
@@ -157,10 +162,11 @@ h3. open
     }
   }
 }
-</code></pre>
+```
 
 * *debug* : (Object) Отладочная информация, если указана соответствующая опция коннектора.
-<pre><code class="javascript">
+
+```javascript
 {
   "debug":{
     "connector":"php",                     // (String) Тип коннектора
@@ -178,7 +184,7 @@ h3. open
     ]
   }
 }
-</code></pre>
+```
 
 h3. file
 

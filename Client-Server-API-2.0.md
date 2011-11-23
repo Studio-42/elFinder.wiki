@@ -26,7 +26,7 @@ Name of commands on the client side not always match connector side:
 ### File paths (hashes)
 
 For executing most of the commands, passing file paths is required to determinate on which files/directories to action.
-Paths are **NEVER** passed in "open" format (e.g. as is). Passing path in open format will lead to unwanted disclosure of information and can stop client side working at all.
+Paths are **NEVER** passed in clear text format. Passing paths in clear text format will lead to unwanted disclosure of information and can stop client side from working at all.
 All paths between client and connector passed in encrypted format called **hash**.
 
 _Old 1.0 API used MD5 for encryption - it made connector more complicated and caused problems with performance, so it's not recommended to use it anymore._
@@ -44,40 +44,45 @@ Using this algorithm even without encryption, client cannot get real file paths 
 
 ### Errors
 
-В случае фатальной ошибки (невозможности предоставить клиенту корректную информацию), коннектор возвращает JSON содержащий параметр @error@.
-*@error@* может иметь тип строка или массив.
-В качестве сообщений передаются строки-ключи, которые будут преобразованы в сообщения на клиенте. 
-Список ключей можно посмотреть в любом файле локализации в /js/i18n/
-Примеры:
+In case of fatal error (unable to give client correct information), connector must return JSON answer with **error** key. **error** value can be type of string or array.
+Error messages are passed as keys, which will be translated by client. List of available keys can be found in `/js/i18n/elfinder.en.js` starting with `err`.
+
+Examples:
 
 ```javascript
-{"error":["errConf", "errJSON"]} // "Invalid backend configuration. PHP JSON module not installed"
+{"error" : ["errConf", "errJSON"]} // "Invalid backend configuration. PHP JSON module not installed"
 ```
 
-<pre>
+```javascript
 {"error" : "Invalid backend configuration"}
-</pre><pre>
+```
+
+```javascript
 {"error" : ["errLocked", "Some_folder"]} // 'Folder "Some_folder" can’t be opened because you don’t have permission to see its contents.' 
-</pre>
-В случае вызова несуществующей команды, вернет:
-<pre>
+```
+
+In case if command not found return:
+
+```javascript
 {"error" : "errUnknownCmd"} // "Unknown command"
-</pre>
-Если отсутствуют обязательные параметры команды, вернет:
-<pre>
+```
+
+If some required parameter is missing:
+
+```javascript
 {"error" : ["errCmdParams", "command_name"]} // "Invalid parameters for command "command_name"."
-</pre>
+```
 
-Все остальные данные, полученные вместе с параметром @error@ будут проигнорированы клиентом.
+Any other data send with `error` parameter will be ignored on client side.
 
-### Информация об отдельном файле
 
-В большинстве случаев, коннектор возвращает информацию о файлах. 
-Информация об отдельном файле представляет собой объект со следующими полями:
+### Information about file/directory
+
+In most cases connector return information about files or directories. Info about each file/directory is represented as object with next parameters:
 
 ```javascript
 {
-    "name"   : "Images",                              // (String) Имя директории
+    "name"   : "Images",                              // (String) Name of file/dir
     "hash"   : "l0_SW1hZ2Vz",                         // (String) hash пути директории, первый символ - (всегда буква), символы до подчеркивания - id тома 
     "phash"  : "l0Lw",                                // (String) hash родительской директории
     "mime"   : "directory",                           // (String) mime type

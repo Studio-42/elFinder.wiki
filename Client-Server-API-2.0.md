@@ -4,16 +4,15 @@
 
 **Client** - JavaScript application which works in client's browser.
 
-**Connector** - application which works on server. Connector executes commands which initiate client and returns info to the client. 
+**Connector** - application which works on server (server-side). Connector executes commands which initiate client and returns info to the client. 
 
-**Volume** - One of the root folders (can be just one or multiple). Каждый том подключается с помощью класса-драйвера, реализующего логику хранения данных (локальная/удаленная фс, база данных и т. д.). Если том не доступен на чтение, но доступен для записи, он подключается в режиме dropbox. Если том не имеет доступа ни на чтение ни на запись, он не подключается.
+**Volume** - One of the root folders (can be just one or multiple). Each volume mounted using driver (class) which implements logic of data storage (local filesystem, remote filesystem, database, etc.). If volume is not available for reading, but available for writing, than it will be mounted as "drop box". If volume is not readable and not writable than it will not be mounted.
 
-**Том по умолчанию (default volume)** - Первый подключенный том доступный для чтения.
+**Default volume** - First volume available for read.
 
-Инициатором соединения всегда является клиент, т.е. постоянные соединения между клиентом и сервером (long poling) не устанавливаются.
-Клиент и коннектор общаются по протоколу http(s) и обмениваются данными в формате "JSON":http://www.json.org/.
-Коннектор должен отдавать корректный заголовок: @Content-Type: application/json@.
-Исключения составляют команды @"file"@ и @"upload"@.
+The initiator of the connection is always the client, there is no long polling between client and server. 
+Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.
+Connector must always return correct header `Content-Type: application/json`, except `file` and `upload` commands.
 
 Обязательный параметр, всегда ожидаемый коннектором - *cmd* - имя команды, пример: @http://localhost/connector.php?cmd=open@.
 Команды клиентской части не полностью совпадают с командами коннектора:

@@ -39,4 +39,5 @@ var opts = {
 * `save` - before send textarea content to backend 
 
 This is just example to get the idea how it works (I'm not TinyMCE guru so maybe somebody can fix the code).
+
 Others WYSIWYGs examples are welcome.

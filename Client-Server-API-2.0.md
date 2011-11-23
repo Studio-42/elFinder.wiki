@@ -17,6 +17,7 @@ Client passes commands to connector using HTTP GET or POST methods.
 Connector always expects **cmd** argument (name of the command) from client, example `http://localhost/connector.php?cmd=open`.
 
 Commands of client side not always match connector side:
+
 * client commands **reload**, **back**, **forward**, **home** - implemented in connector using *open* command
 * client command **open** calls connector's **open** command for directory and **file** command for a file (if *URL* option is missing in client options)
 * client commands which change the look of file manager and displays detailed info do not require request to connector.

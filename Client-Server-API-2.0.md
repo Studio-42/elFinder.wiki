@@ -11,22 +11,22 @@
 
 **Default volume** - First volume available for reading.
 
-The initiator of the connection is always the client, there is no long polling between client and server. 
-Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.
-Connector must always return correct header `Content-Type: application/json`, except **file** and **upload** commands.
-Client passes commands to connector using HTTP GET or POST methods.
-Connector always expects **cmd** argument (name of the command) from client, example `http://localhost/connector.php?cmd=open`.
+The initiator of the connection is always the client, there is no long polling between client and server.  
+Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.  
+Connector must always return correct header `Content-Type: application/json`, except **file** and **upload** commands.  
+Client passes commands to connector using HTTP GET or POST methods.  
+Connector always expects **cmd** argument (name of the command) from client, example: `http://localhost/connector.php?cmd=open`.
 
 Name of commands on the client side not always match connector side:
 
-* client commands **reload**, **back**, **forward**, **home** - implemented in connector using *open* command
+* client commands **reload**, **back**, **forward**, **home** - implemented in connector using **open** command
 * client command **open** calls connector's **open** command for directory and **file** command for a file (if _URL_ option is missing in client options)
 * client commands which change the look of file manager and displays detailed info do not require request to connector.
 
 ### File paths (hashes)
 
-For executing most of the commands, passing file paths is required to determinate on which files/directories to action.
-Paths are **NEVER** passed in clear text format. Passing paths in clear text format will lead to unwanted disclosure of information and can stop client side from working at all.
+For executing most of the commands, passing file paths is required to determinate on which files/directories to action.  
+Paths are **NEVER** passed in clear text format. Passing paths in clear text format will lead to unwanted disclosure of information and can stop client side from working at all.  
 All paths between client and connector passed in encrypted format called **hash**.
 
 _Old 1.0 API used MD5 for encryption - it made connector more complicated and caused problems with performance, so it's not recommended to use it anymore._
@@ -105,7 +105,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **open** - open directory
+* **[open](#open)** - open directory
 * **file** - output file contents to the browser (download)
 * **tree**  - add to return child directories
 * **parents** - add to return parent directories

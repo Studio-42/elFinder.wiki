@@ -33,10 +33,10 @@ var opts = {
 
 ### Options
 
-`mimes` - enable current editor only on next mime types
-`load` - calls after edit dialog shown
-`close` - before dialog close
-`save` - before send textarea content to backend 
+* `mimes` - enable current editor only on next mime types
+* `load` - calls after edit dialog shown
+* `close` - before dialog close
+* `save` - before send textarea content to backend 
 
 This is just example to get the idea how it works (I'm not TinyMCE guru so maybe somebody can fix the code).
 Others WYSIWYGs examples are welcome.

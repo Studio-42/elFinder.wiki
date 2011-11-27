@@ -110,9 +110,9 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 * **open** - open directory
 * **file** - output file contents to the browser (download)
-* **tree**  - add to return child directories
-* **parents** - add to return parent directories
-* **ls** - list files in directory
+* **tree**  - add to return child directories (not a command but option? **todo**)
+* **parents** - add to return parent directories (not a command but option? **todo**)
+* **ls** - list files in directory (not a command but option? **todo**)
 * **tmb** - create thumbnails for selected files
 * **size** - return size for selected files
 * **dim** - return image dimensions

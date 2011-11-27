@@ -1,0 +1,32 @@
+**Note:** feel free to update this list
+
+**Python 1.x connector**  
+https://github.com/Studio-42/elfinder-python
+
+
+**Django connector for elFinder 2.x**  
+https://github.com/mikery/django-elfinder
+
+
+**Ruby/Rails gem**  
+https://github.com/phallstrom/el_finder  
+https://github.com/phallstrom/el_finder-rails-example
+
+**Java Servlet**  
+Developers wanted!  
+https://github.com/Studio-42/elfinder-servlet
+
+
+**ASP.NET Integration**  
+http://code.google.com/p/elfinderintegration/
+
+
+**elFinder .Net connector**  
+http://elfinderconnectornet.codeplex.com/
+
+
+**Yii framework**  
+http://www.yiiframework.com/extension/elfinder-widget/
+
+
+**TODO** better order or group this data

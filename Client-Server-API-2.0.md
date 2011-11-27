@@ -36,6 +36,7 @@ New 2.x PHP connector uses next algorithm to create hash from file path:
 * remove root path from file path
 * encrypt resulting path so it could be later decrypted (not implemented yet, but stub is present)
 * encrypt already encrypted path using base64 with replacement `+/=` -> `-_.`
+* remove trailing dots
 * add prefix - unique volume id (must start with `[a-z]`)
 * resulting string must be valid HTML `id` attribute (that is why base64 is used).
 

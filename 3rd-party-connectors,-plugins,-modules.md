@@ -25,6 +25,10 @@ http://code.google.com/p/elfinderintegration/
 http://elfinderconnectornet.codeplex.com/
 
 
+**Symfony2 Bundle**  
+https://github.com/alphalemon/ElFinderBundle
+
+
 **Yii framework**  
 http://www.yiiframework.com/extension/elfinder-widget/
 

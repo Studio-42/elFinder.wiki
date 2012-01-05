@@ -45,7 +45,7 @@ $('selector').elrte({
 
 http://elrte.org/redmine/boards/2/topics/3210?r=3232#message-3232
 
-### UPDATE: if don't work try this update:
+### UPDATE (delagen): if don't work try this update:
 instead of 
 ```javascript
 getFileCallback: callback

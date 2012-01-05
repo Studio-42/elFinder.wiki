@@ -45,11 +45,12 @@ $('selector').elrte({
 
 http://elrte.org/redmine/boards/2/topics/3210?r=3232#message-3232
 
-### UPDATE: if not work update
+### UPDATE: if don't work try this update:
+instead of 
 ```javascript
 getFileCallback: callback
 ```
-to
+write this:
 ```javascript
 getFileCallback: function(file) { callback(file.path); }
 ```

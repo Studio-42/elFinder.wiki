@@ -44,3 +44,12 @@ $('selector').elrte({
 ### Discussion
 
 http://elrte.org/redmine/boards/2/topics/3210?r=3232#message-3232
+
+### UPDATE: if not work update
+```javascript
+getFileCallback: callback
+```
+to
+```javascript
+getFileCallback: function(file) { callback(file.path); }
+```

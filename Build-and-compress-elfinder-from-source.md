@@ -1,8 +1,8 @@
 ## Requirements
 
-elFinder build system is based on [Node.js](http://nodejs.org/) tools, that means you need nodejs 0.4.x (test with 0.4.7 and 0.4.11) to be installed on your computer. Also you will need [npm](http://npmjs.org/) - a package manager for node, to install build tools.
+elFinder build system is based on [Node.js](http://nodejs.org/), it must be installed on your computer. Also you will need [npm](http://npmjs.org/) - a package manager for node, to install build tools.
 
-_Please note that currently nodejs 0.4.x works on Linux, Mac OS X and others unix-like operating systems. **It will not work on Windows**, nodejs 0.5.x is not tested yet._
+_Please note that nodejs 0.4.x works on Linux, Mac OS X and others unix-like operating systems. **You will need nodejs 0.5.x+ to work on Windows**, but it's not tested much._
 
 After you have nodejs and npm installed next is to install build tools:
 

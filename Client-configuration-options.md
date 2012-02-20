@@ -3,68 +3,54 @@
 This is a list of the available options for elFinder client (javascript) part, along with their default values. Options are specified by passing an object with certain properties into the first argument of $.elfinder(). Example:
 
 ```javascript
-var elfOptions = {
+var options = {
     url: 'php/connector.php',
     lang: 'en'
 }
-var elf = $('#elfinder').elfinder(elfOptions).elfinder('instance');   
+var elf = $('#elfinder').elfinder(options);
 ```
 
 **Note:** This page is in progress and as such will not list everything. For further documentation, see inside the `js/elFinder.options.js` file.
 
-## requestType
 
-The AJAX request type. Available choices are `post` and `get`.
+## url
+Connector URL. This is the only required option. Can be absolute or relative
 
-**Data type:** string
-
-**Default value:** `'get'`
-
-## dragUploadAllow
-
-Allow to drag and drop to upload files.
-
-**Data type:** string
-
-**Default value:** `'auto'`
-
-## customData
-
-Data to append to all requests and to upload files. These can be any extra data that must be passed to the connector script. For example, you could use these to pass authentication information.
-
-**Data type:** object
-
-**Default value:** `{}`
-
-## lang
-
-The interface lang to use. Can currently be one of the following: `ar`, `cs`, `de`, `en`, `fr`, `jp`, `nl`, `pt_BR`, `ru`
-
-**Data type:** string
-
-**Default value:** `'en'`
-
-## cssClass
-
-Additional css class for filemanager node. This will be applied to the main filemanager container.
-
-**Data type:** string
-
+**Data type:** string  
 **Default value:** `''`
 
-## ui
 
+## lang
+The interface lang to use. Can currently be one of the following: `ar`, `bg`, `ca`, `cs`, `de`, `en`, `es`, `fr`, `hu`, `jp`, `nl`, `pl`, `pt_BR`, `ru`, `zh_CN`. You will also need to include corresponding language file from `js/i18n` directory.
+
+**Data type:** string  
+**Default value:** `'en'`
+
+## customData
+Data to append to all requests and to upload files. These can be any extra data that must be passed to the connector script. For example, you could use these to pass authentication information.
+
+**Data type:** object  
+**Default value:** `{}`
+
+
+## cssClass
+Additional css class for filemanager node. This will be applied to the main filemanager container.
+
+**Data type:** string  
+**Default value:** `''`
+
+
+## ui
 UI plugins to load. Currently `dir`, `ui`, and `dialogs` loads always.
 
 **Data type:** array
-
 **Default value:** `['toolbar', 'places', 'tree', 'path', 'stat']`
+
 
 ## uiOptions
 Specifies the configuration for the elFinder UI.
 
-**Data type:** object
-
+**Data type:** object  
 **Default value:** 
 
 ```javascript
@@ -103,10 +89,8 @@ navbar : {
 
 Display only certain files based on their mime type.
 
-**Data type:** array
-
-**Default value:** `[]`
-
+**Data type:** array  
+**Default value:** `[]`  
 **Example:**
 
 ```javascript
@@ -201,3 +185,18 @@ files  :
   ['getfile', '|','open', 'quicklook', '|', 'download', '|', 'copy', 'cut', 'paste', 'duplicate', '|', 'rm', '|', 'edit', 'rename', 'resize', '|', 'archive', 'extract', '|', 'info']
 },
 ```
+
+
+## requestType
+
+The AJAX request type. Available choices are `post` and `get`.
+
+**Data type:** string  
+**Default value:** `'get'`
+
+## dragUploadAllow
+
+Allow to drag and drop to upload files.
+
+**Data type:** string  
+**Default value:** `'auto'`

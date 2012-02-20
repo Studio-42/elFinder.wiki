@@ -69,14 +69,13 @@ How to sort files in a directory view.
 
 **Data type:** string  
 **Default value:** `nameDirsFirst`  
-**Available options:**
-
-* `'nameDirsFirst'` - sort by name, directory first
-* `'kindDirsFirst'` - sort by kind, name, directory first
-* `'sizeDirsFirst'` - sort by size, name, directory first
-* `'name'` - sort by name
-* `'kind'` - sort by kind, name
-* `'size'` - sort by size, name
+**Available options:**  
+`'nameDirsFirst'` - sort by name, directory first  
+`'kindDirsFirst'` - sort by kind, name, directory first  
+`'sizeDirsFirst'` - sort by size, name, directory first  
+`'name'` - sort by name  
+`'kind'` - sort by kind, name  
+`'size'` - sort by size, name
 
 
 ## sortDirect
@@ -85,9 +84,8 @@ Sort order.
 **Data type:** string  
 **Default value:** `'asc'`  
 **Available options:**  
-
-* `'asc'`  - ascent sorting
-* `'desc'` - descent sorting
+`'asc'`  - ascent sorting  
+`'desc'` - descent sorting
 
 
 ## width

@@ -38,6 +38,14 @@ Additional css class for filemanager node. This will be applied to the main file
 **Default value:** `''`
 
 
+## rememberLastDir
+Remeber last opened dir to open it after reload or in next session. This is stored in browser cookie.
+
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
 ## onlyMimes
 Display only certain files based on their mime type.
 
@@ -100,21 +108,119 @@ The width of the elFinder main interface.
 The height of the elFinder main interface (in pixels).
 
 **Data type:** number  
-**Default value:** `40
+**Default value:** `400`
 
 
-## resizable
-Whether or not the elFinder interface will be resizable. This only works if jQuery UI has the `resizable` plugin loaded.
+## commands
+Active commands list. You can set any list of enabled commands here if some minimal required commands will be missed here, elFinder will add them to list automatically.
 
-**Data type:** boolean  
-**Default value:** true
+**Data type:** array   
+**Default value:**
+```javascript
+commands : [
+    'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
+    'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
+    'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
+    'resize', 'sort'
+]
+```
 
 
-## notifyDelay
-Timeout before open notifications dialogs.
+## commandsOptions
+Commands options used to interact with external callbacks, editors, plugins.
 
-**Data type:** number  
-**Default value:** `500` (0.5 second)
+**Data type:** object  
+**Default value:**
+```javascript
+	commandsOptions : {
+		// configure value for "getFileCallback" used for editor integration
+		getfile : {
+			// send only URL or URL+path if false
+			onlyURL  : true,
+			// allow to return multiple files info
+			multiple : false,
+			// allow to return folders info
+			folders  : false,
+			// action after callback (close/destroy)
+			oncomplete : ''
+		},
+		// "upload" command options.
+		upload : {
+			ui : 'uploadbutton'
+		},
+		// "quicklook" command options.
+		quicklook : {
+			autoplay : true,
+			jplayer  : 'extensions/jplayer'
+		},
+		// configure custom editor for file editing command
+		edit : {
+			// list of allowed mimetypes to edit
+			// if empty - any text files can be edited
+			mimes : [],
+			// edit files in wysisyg's
+			editors : [
+				// {
+				// 	/**
+				// 	 * files mimetypes allowed to edit in current wysisyg
+				// 	 * @type  Array
+				// 	 */
+				// 	mimes : ['text/html'], 
+				// 	/**
+				// 	 * Called when "edit" dialog loaded.
+				// 	 * Place to init wysisyg.
+				// 	 * Can return wysisyg instance
+				// 	 *
+				// 	 * @param  DOMElement  textarea node
+				// 	 * @return Object
+				// 	 */
+				// 	load : function(textarea) { },
+				// 	/**
+				// 	 * Called before "edit" dialog closed.
+				// 	 * Place to destroy wysisyg instance.
+				// 	 *
+				// 	 * @param  DOMElement  textarea node
+				// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
+				// 	 * @return void
+				// 	 */
+				// 	close : function(textarea, instance) { },
+				// 	/**
+				// 	 * Called before file content send to backend.
+				// 	 * Place to update textarea content if needed.
+				// 	 *
+				// 	 * @param  DOMElement  textarea node
+				// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
+				// 	 * @return void
+				// 	 */
+				// 	save : function(textarea, editor) {}
+				// 
+				// }
+			]
+		},
+		// help dialog tabs
+		help : { view : ['about', 'shortcuts', 'help'] }
+	}
+```
+
+For more info how to use `edit` options refer [[Using custom editor to edit files within elFinder]]
+
+
+## getFileCallback
+Callback function for "getfile" command. Required to use elFinder with WYSIWYG editors, external callbacks.  
+
+For more info how to use this function refer to wiki WYSIWYG integrations examples.
+
+**Data type:** function  
+**Default value:** `null` (command not active)
+
+
+## handlers
+Event listeners to bind on elFinder init.
+
+**todo:** need more examples for to use this feature.
+
+**Data type:** object  
+**Default value:** `{}`
 
 
 ## ui
@@ -181,6 +287,20 @@ files  :
   ['getfile', '|','open', 'quicklook', '|', 'download', '|', 'copy', 'cut', 'paste', 'duplicate', '|', 'rm', '|', 'edit', 'rename', 'resize', '|', 'archive', 'extract', '|', 'info']
 },
 ```
+
+
+## resizable
+Whether or not the elFinder interface will be resizable. This only works if jQuery UI has the `resizable` plugin loaded.
+
+**Data type:** boolean  
+**Default value:** true
+
+
+## notifyDelay
+Timeout before open notifications dialogs.
+
+**Data type:** number  
+**Default value:** `500` (0.5 second)
 
 
 ## dragUploadAllow

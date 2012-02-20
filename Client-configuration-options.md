@@ -8,7 +8,7 @@ var options = {
 $('#elfinder').elfinder(options);
 ```
 
-**Note:** This page is in progress and as such will not list everything. For further documentation, see inside the `js/elFinder.options.js` file.
+**Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the `js/elFinder.options.js` file.
 
 
 ## url
@@ -190,13 +190,6 @@ Allow to drag and drop to upload files.
 **Default value:** `'auto'`
 
 
-## requestType
-The AJAX request type. Available choices are `post` and `get`.
-
-**Data type:** string  
-**Default value:** `'get'`
-
-
 ## allowShortcuts
 Allow shortcuts
 
@@ -225,6 +218,13 @@ Lazy load. Distance in px to cwd bottom edge to start displaying files.
 **Default value:** `50`
 
 
+## requestType
+The AJAX request type. Available choices are `post` and `get`.
+
+**Data type:** string  
+**Default value:** `'get'`
+
+
 ## urlUpload
 Separate URL to upload file to. If not set - connector URL will be used.
 
@@ -237,3 +237,37 @@ Timeout for upload using iframe.
 
 **Data type:** number  
 **Default value:** `0` (no timeout)
+
+
+## sync
+Sync content by refreshing cwd every N seconds.
+
+**todo:** fix it, probably broken.
+
+**Data type:** number  
+**Default value:** `0` (do not sync)
+
+
+## cookie
+Cookie option for browsers that does not support localStorage
+
+**Data type:** object  
+**Default value:**
+```javascript
+cookie : {
+   expires : 30,
+   domain  : '',
+   path    : '/',
+   secure  : false
+}
+```
+
+
+## debug
+Debug config
+
+**Data type:** array or boolean  
+**Default value:**
+```javascript
+debug : ['error', 'warning', 'event-destroy']
+```

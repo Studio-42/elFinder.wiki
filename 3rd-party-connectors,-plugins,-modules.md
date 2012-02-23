@@ -35,5 +35,6 @@ http://www.yiiframework.com/extension/elfinder-widget/
 
 **XOOPS module xelFinder**  
 https://github.com/nao-pon/xelfinder
+http://xoops.hypweb.net/modules/xpwiki/6058.html
 
 **TODO** better order or group this data

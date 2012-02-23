@@ -33,4 +33,7 @@ https://github.com/alphalemon/ElFinderBundle
 http://www.yiiframework.com/extension/elfinder-widget/
 
 
+**XOOPS module xelFinder**  
+https://github.com/nao-pon/xelfinder
+
 **TODO** better order or group this data

@@ -57,11 +57,11 @@ function logger($cmd, $result, $args, $elfinder) {
     }
 }
 
-
 $opts = array(
     'bind' => array(
         'mkdir mkfile rename duplicate upload rm paste' => 'logger'
-    )
+    ),
+    'roots' => array(...)
 );
 ```
 
@@ -151,13 +151,20 @@ class elFinderSimpleLogger {
      * @author Dmitry (dio) Levashov
      **/
     protected function write($log) {
-        
         if (($fp = @fopen($this->file, 'a'))) {
             fwrite($fp, $log."\n");
             fclose($fp);
         }
     }
-    
-    
 }
+
+$myLogger = new elFinderSimpleLogger('files/temp/log.txt');
+
+$opts = array(
+    'bind' => array(
+        'mkdir mkfile rename duplicate upload rm paste' => array($myLogger, 'log'),
+    ),
+    'roots' => array(...)
+);
+
 ```

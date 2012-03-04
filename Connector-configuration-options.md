@@ -81,4 +81,38 @@ Array of arrays with per root settings. This is the only required option.
 
 **Data type:** array  
 **Default value:** `array()`  
-**Example:** see below 'Root options' section
+**Example:**
+```php
+<?php
+
+$opts = array(
+    'roots'  => array(
+        array(
+            'driver' => 'LocalFileSystem',
+            'path'   => '/path/to/files/',
+            'URL'    => 'http://localhost/to/files/'
+        ),
+        array(
+            'driver' => 'MySQL',
+            'host'   => 'localhost',
+            'user'   => 'eluser',
+            'pass'   => 'elpass',
+            'db'     => 'elfinder'
+            'path'   => 1,
+        ),
+        array(
+            'driver' => 'FTP',
+            'host'   => '192.168.1.1',
+            'user'   => 'eluser',
+            'pass'   => 'elpass',
+            'path'   => '/'
+        )
+    )
+);
+```
+
+See more options below
+
+# Root options
+
+**TODO** import options from https://github.com/Studio-42/elFinder/blob/2.x/php/elFinderVolumeDriver.class.php#L153

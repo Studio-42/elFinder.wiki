@@ -217,11 +217,17 @@ For more info how to use this function refer to wiki WYSIWYG integrations exampl
 ## handlers
 Event listeners to bind on elFinder init.
 
-**todo:** need more examples for to use this feature.
+**TODO:** need list of possible handlers
 
 **Data type:** object  
-**Default value:** `{}`
-
+**Default value:** `{}`  
+**Example:**
+```javascript
+handlers : {
+	upload : function(event) { console.log(event.data); },
+	open : function(event) { console.log(event.data); }
+}
+```
 
 ## ui
 UI plugins to load. Currently `dir`, `ui`, and `dialogs` loads always.

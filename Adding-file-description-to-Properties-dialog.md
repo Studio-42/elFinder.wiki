@@ -2,7 +2,9 @@ Sometimes you need to describe files, for example, if you integrating elFinder w
 
 1. Add command for getting/setting description to volume driver.
 
-```
+```php
+<?php
+
 class elFinderVolumeMyDriver extends elFinderVolumeLocalFileSystem {
   public function desc($target, $newdesc = NULL) {
     $path = $this->decode($target);
@@ -26,7 +28,9 @@ Replace GetYourCoolDescription($target) and WriteYourCoolDescription($target, $n
 
 2. Register command in connector
 
-```
+```php
+<?php
+
 class myelFinder extends elFinder {
 
   function __construct($opts) {
@@ -60,7 +64,9 @@ class myelFinder extends elFinder {
 ```
 3. Initialize connector with extended volume driver
 
-```
+```php
+<?php
+
 $opts = array( 
  'roots' => array(
 
@@ -77,7 +83,7 @@ $fm = new myelFinder($opts);
 
 4. Clone js/commands/info.js end extend it with following code which is using new connector command to get/set description
 
-```
+```javascript
 var desc = '<div id="elfinder-fm-file-desc">' + msg.calc + '</div>';
         
 if (editDesc)  {
@@ -111,7 +117,7 @@ Full extended info command source code can be found at [http://drupalcode.org/pr
 
 4. Initialize client as following:
 
-```
+```html
 <script type="text/javascript" src="elfinder.min.js"></script>
 <script type="text/javascript" src="info.js"></script>
 <script type="text/javascript">
@@ -130,3 +136,4 @@ $().ready(function() {
   }
 });
 </script>
+```

@@ -1,4 +1,4 @@
-This demonstrates how to use elFinder connector event API.
+This page demonstrates how to use elFinder connector event API to implement simple logging. Event API uses callbacks similar to `jQuery.bind()` and defined using `bind` connector option.
 
 ## Using function callback
 ```

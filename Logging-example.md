@@ -5,54 +5,42 @@ This demonstrates how to use elFinder connector event API.
 <?php
 
 /**
- * Simple logger function.
+ * Smart logger function
+ * Demonstrate how to work with elFinder event api
  *
  * @param  string   $cmd       command name
  * @param  array    $result    command result
  * @param  array    $args      command arguments from client
  * @param  elFinder $elfinder  elFinder instance
  * @return void|true
- * @author Dmitry (dio) Levashov
+ * @author Troex Nevelin
  **/
 function logger($cmd, $result, $args, $elfinder) {
-    $logfile = '../files/temp/log.txt';
+    $log = sprintf('[%s] %s:', date('r'), strtoupper($cmd));
+    foreach ($result as $key => $value) {
+        if (empty($value)) {
+            continue;
+        }
+        $data = array();
+        if (in_array($key, array('error', 'warning'))) {
+            array_push($data, implode(' ', $value));
+        } else { // changes made to files
+            foreach ($value as $file) {
+                $filepath = (isset($file['realpath']) ? $file['realpath'] : $elfinder->realpath($file['hash']));
+                array_push($data, $filepath);
+            }
+        }
+        $log .= sprintf(' %s(%s)', $key, implode(', ', $data));
+    }
+    $log .= "\n";
 
+    $logfile = '../files/temp/log.txt';
     $dir = dirname($logfile);
     if (!is_dir($dir) && !mkdir($dir)) {
         return;
     }
-    
-    $log = $cmd.' ['.date('d.m H:s')."]\n";
-    
-    if (!empty($result['error'])) {
-        $log .= "\tERROR: ".implode(' ', $result['error'])."\n";
-    }
-    
-    if (!empty($result['warning'])) {
-        $log .= "\tWARNING: ".implode(' ', $result['warning'])."\n";
-    }
-    
-    if (!empty($result['removed'])) {
-        foreach ($result['removed'] as $file) {
-            // removed file contain additional field "realpath"
-            $log .= "\tREMOVED: ".$file['realpath']."\n";
-        }
-    }
-    
-    if (!empty($result['added'])) {
-        foreach ($result['added'] as $file) {
-            $log .= "\tADDED: ".$elfinder->realpath($file['hash'])."\n";
-        }
-    }
-    
-    if (!empty($result['changed'])) {
-        foreach ($result['changed'] as $file) {
-            $log .= "\tCHANGED: ".$elfinder->realpath($file['hash'])."\n";
-        }
-    }
-    
     if (($fp = fopen($logfile, 'a'))) {
-        fwrite($fp, $log."\n");
+        fwrite($fp, $log);
         fclose($fp);
     }
 }

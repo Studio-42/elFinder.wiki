@@ -21,7 +21,9 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 * [[Integration with CKEditor]]
 * [[Integration with Codeigniter 2]]
 * [[Using custom editor to edit files within elFinder]]
-* [[Simple logging example]] using connector event API
+
+## Connector event API
+* [[Logging]]
 
 ## Plugins examples
 * [[Adding file description to Properties dialog]]

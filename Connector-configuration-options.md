@@ -73,7 +73,7 @@ $opts = array(
 );
 ```
 
-[[Simple logging example]]
+[[Logging]] example
 
 
 ## roots

@@ -2,7 +2,7 @@ This is a list of the available options for elFinder client (javascript) part, a
 
 ```javascript
 var options = {
-	url  :  'php/connector.php',
+	url  : 'php/connector.php',
 	lang : 'en'
 }
 $('#elfinder').elfinder(options);
@@ -229,7 +229,6 @@ For more info how to use `edit` options refer [[Using custom editor to edit file
 <a name="getFileCallback"></a>
 ## getFileCallback
 Callback function for "getfile" command. Required to use elFinder with WYSIWYG editors, external callbacks.  
-
 For more info how to use this function refer to wiki WYSIWYG integrations examples.
 
 **Data type:** function  

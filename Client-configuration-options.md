@@ -10,7 +10,7 @@ $('#elfinder').elfinder(options);
 
 **Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the `js/elFinder.options.js` file.
 
-
+<a name="url"></a>
 ## url
 Connector URL. This is the only required option. Can be absolute or relative
 
@@ -18,12 +18,15 @@ Connector URL. This is the only required option. Can be absolute or relative
 **Default value:** `''`
 
 
+<a name="lang"></a>
 ## lang
 The interface lang to use. Can currently be one of the following: `ar`, `bg`, `ca`, `cs`, `de`, `en`, `es`, `fr`, `hu`, `jp`, `nl`, `pl`, `pt_BR`, `ru`, `zh_CN`. You will also need to include corresponding language file from `js/i18n` directory.
 
 **Data type:** string  
 **Default value:** `'en'`
 
+
+<a name="customData"></a>
 ## customData
 Data to append to all requests and to upload files. These can be any extra data that must be passed to the connector script. For example, you could use these to pass authentication information.
 
@@ -31,6 +34,7 @@ Data to append to all requests and to upload files. These can be any extra data 
 **Default value:** `{}`
 
 
+<a name="cssClass"></a>
 ## cssClass
 Additional css class for filemanager node. This will be applied to the main filemanager container.
 
@@ -38,6 +42,7 @@ Additional css class for filemanager node. This will be applied to the main file
 **Default value:** `''`
 
 
+<a name="rememberLastDir"></a>
 ## rememberLastDir
 Remeber last opened dir to open it after reload or in next session. This is stored in browser cookie.
 
@@ -46,6 +51,7 @@ Remeber last opened dir to open it after reload or in next session. This is stor
 **Default value:** `true`
 
 
+<a name="onlyMimes"></a>
 ## onlyMimes
 Display only certain files based on their mime type.
 
@@ -59,6 +65,7 @@ onlyMimes: ["image/png", "application/x-shockwave-flash"] // display png and fla
 ```
 
 
+<a name="validName"></a>
 ## validName
 Used to validate file names. By default, no empty names or '..' allowed.
 
@@ -72,6 +79,7 @@ validName: /^[^\s]$/
 ```
 
 
+<a name="sort"></a>
 ## sort
 How to sort files in a directory view.
 
@@ -86,6 +94,7 @@ How to sort files in a directory view.
 `'size'` - sort by size, name
 
 
+<a name="sortDirect"></a>
 ## sortDirect
 Sort order.
 
@@ -96,6 +105,7 @@ Sort order.
 `'desc'` - descent sorting
 
 
+<a name="width"></a>
 ## width
 The width of the elFinder main interface.
 
@@ -104,6 +114,7 @@ The width of the elFinder main interface.
 **Available options:** Can be the string `'auto'` or any number measurement (in pixels).
 
 
+<a name="height"></a>
 ## height
 The height of the elFinder main interface (in pixels).
 
@@ -111,6 +122,7 @@ The height of the elFinder main interface (in pixels).
 **Default value:** `400`
 
 
+<a name="commands"></a>
 ## commands
 Active commands list. You can set any list of enabled commands here if some minimal required commands will be missed here, elFinder will add them to list automatically.
 
@@ -126,6 +138,7 @@ commands : [
 ```
 
 
+<a name="commandsOptions"></a>
 ## commandsOptions
 Commands options used to interact with external callbacks, editors, plugins.
 
@@ -205,6 +218,7 @@ Commands options used to interact with external callbacks, editors, plugins.
 For more info how to use `edit` options refer [[Using custom editor to edit files within elFinder]]
 
 
+<a name="getFileCallback"></a>
 ## getFileCallback
 Callback function for "getfile" command. Required to use elFinder with WYSIWYG editors, external callbacks.  
 
@@ -214,6 +228,7 @@ For more info how to use this function refer to wiki WYSIWYG integrations exampl
 **Default value:** `null` (command not active)
 
 
+<a name="handlers"></a>
 ## handlers
 Event listeners to bind on elFinder init.
 
@@ -229,6 +244,7 @@ handlers : {
 }
 ```
 
+<a name="ui"></a>
 ## ui
 UI plugins to load. Currently `dir`, `ui`, and `dialogs` loads always.
 
@@ -236,6 +252,7 @@ UI plugins to load. Currently `dir`, `ui`, and `dialogs` loads always.
 **Default value:** `['toolbar', 'places', 'tree', 'path', 'stat']`
 
 
+<a name="uiOptions"></a>
 ## uiOptions
 Specifies the configuration for the elFinder UI.
 
@@ -275,6 +292,7 @@ navbar : {
 ```
 
 
+<a name="contextmenu"></a>
 ## contextmenu
 The configuration for the right-click context menu.
 Need some better documentation on this.
@@ -295,6 +313,7 @@ files  :
 ```
 
 
+<a name="resizable"></a>
 ## resizable
 Whether or not the elFinder interface will be resizable. This only works if jQuery UI has the `resizable` plugin loaded.
 
@@ -302,6 +321,7 @@ Whether or not the elFinder interface will be resizable. This only works if jQue
 **Default value:** true
 
 
+<a name="notifyDelay"></a>
 ## notifyDelay
 Timeout before open notifications dialogs.
 
@@ -309,6 +329,7 @@ Timeout before open notifications dialogs.
 **Default value:** `500` (0.5 second)
 
 
+<a name="dragUploadAllow"></a>
 ## dragUploadAllow
 Allow to drag and drop to upload files.
 
@@ -316,6 +337,7 @@ Allow to drag and drop to upload files.
 **Default value:** `'auto'`
 
 
+<a name="allowShortcuts"></a>
 ## allowShortcuts
 Allow shortcuts
 
@@ -323,6 +345,7 @@ Allow shortcuts
 **Default value:** `true`
 
 
+<a name="loadTmns"></a>
 ## loadTmbs
 Amount of thumbnails to create per one request
 
@@ -330,6 +353,7 @@ Amount of thumbnails to create per one request
 **Default value:** `5`
 
 
+<a name="showFiles"></a>
 ## showFiles
 Lazy load. Amount of files display at once.
 
@@ -337,6 +361,7 @@ Lazy load. Amount of files display at once.
 **Default value:** `30`
 
 
+<a name="showThreshold"></a>
 ## showThreshold
 Lazy load. Distance in px to cwd bottom edge to start displaying files.
 
@@ -344,6 +369,7 @@ Lazy load. Distance in px to cwd bottom edge to start displaying files.
 **Default value:** `50`
 
 
+<a name="requestType"></a>
 ## requestType
 The AJAX request type. Available choices are `post` and `get`.
 
@@ -351,6 +377,7 @@ The AJAX request type. Available choices are `post` and `get`.
 **Default value:** `'get'`
 
 
+<a name="urlUpload"></a>
 ## urlUpload
 Separate URL to upload file to. If not set - connector URL will be used.
 
@@ -358,6 +385,7 @@ Separate URL to upload file to. If not set - connector URL will be used.
 **Default value:** `''`
 
 
+<a name="iframeTimeout"></a>
 ## iframeTimeout
 Timeout for upload using iframe.
 
@@ -365,6 +393,7 @@ Timeout for upload using iframe.
 **Default value:** `0` (no timeout)
 
 
+<a name="sync"></a>
 ## sync
 Sync content by refreshing cwd every N seconds.
 
@@ -374,6 +403,7 @@ Sync content by refreshing cwd every N seconds.
 **Default value:** `0` (do not sync)
 
 
+<a name="cookie"></a>
 ## cookie
 Cookie option for browsers that does not support localStorage
 
@@ -389,6 +419,7 @@ cookie : {
 ```
 
 
+<a name="debug"></a>
 ## debug
 Debug config
 

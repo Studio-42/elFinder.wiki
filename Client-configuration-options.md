@@ -10,6 +10,44 @@ $('#elfinder').elfinder(options);
 
 **Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the `js/elFinder.options.js` file.
 
+## Contents
+
+* [url](#wiki-url) - Connector URL  
+* [lang](#wiki-lang) - The interface lang to use  
+* [customData](#wiki-customData) - Data to append to all requests and to upload files  
+* [cssClass](#wiki-cssClass) - Additional css class for filemanager node  
+* [rememberLastDir](#wiki-rememberLastDir) - Remeber last opened dir to open it after reload or in next session  
+* [onlyMimes](#wiki-onlyMimes) - Display only certain files based on their mime type  
+* [validName](#wiki-validName) - Used to validate file names  
+* [sort](#wiki-sort) - How to sort files in a directory view  
+* [sortDirect](#wiki-sortDirect) - Sort order  
+* [width](#wiki-width) - The width of the elFinder main interface  
+* [height](#wiki-height) - The height of the elFinder main interface (in pixels)  
+* [commands](#wiki-commands) - Active commands list  
+* [commandsOptions](#wiki-commandsOptions) - Commands options used to interact with external callbacks, editors, plugins  
+* [getFileCallback](#wiki-getFileCallback) - Callback function for "getfile" command  
+* [handlers](#wiki-handlers) - Event listeners to bind on elFinder init  
+* [ui](#wiki-ui) - UI plugins to load  
+* [uiOptions](#wiki-uiOptions) - Specifies the configuration for the elFinder UI  
+* [contextmenu](#wiki-contextmenu) - The configuration for the right-click context menu  
+* [resizable](#wiki-resizable) - Whether or not the elFinder interface will be resizable  
+* [notifyDelay](#wiki-notifyDelay) - Timeout before open notifications dialogs  
+* [dragUploadAllow](#wiki-dragUploadAllow) - Allow to drag and drop to upload files  
+* [allowShortcuts](#wiki-allowShortcuts) - Allow shortcuts  
+* [loadTmbs](#wiki-loadTmbs) - Amount of thumbnails to create per one request  
+* [showFiles](#wiki-showFiles) - Lazy load  
+* [showThreshold](#wiki-showThreshold) - Lazy load  
+* [requestType](#wiki-requestType) - The AJAX request type  
+* [urlUpload](#wiki-urlUpload) - Separate URL to upload file to  
+* [iframeTimeout](#wiki-iframeTimeout) - Timeout for upload using iframe  
+* [sync](#wiki-sync) - Sync content by refreshing cwd every N seconds  
+* [cookie](#wiki-cookie) - Cookie option for browsers that does not support localStorage  
+* [debug](#wiki-debug) - Debug config  
+
+
+***
+
+
 <a name="url"></a>
 ## url
 Connector URL. This is the only required option. Can be absolute or relative

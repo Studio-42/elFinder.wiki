@@ -69,8 +69,7 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, elFinder and i
       // set your elFinder options here
       url: 'php/connector.php',  // connector URL
       getFileCallback: function(url) { // editor callback
-        path = url.path;
-        FileBrowserDialogue.mySubmit(path); // pass selected file path to TinyMCE 
+        FileBrowserDialogue.mySubmit(url); // pass selected file path to TinyMCE 
       }
     }).elfinder('instance');      
   });

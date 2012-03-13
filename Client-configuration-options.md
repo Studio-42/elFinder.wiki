@@ -145,74 +145,74 @@ Commands options used to interact with external callbacks, editors, plugins.
 **Data type:** object  
 **Default value:**
 ```javascript
-	commandsOptions : {
-		// configure value for "getFileCallback" used for editor integration
-		getfile : {
-			// send only URL or URL+path if false
-			onlyURL  : true,
-			// allow to return multiple files info
-			multiple : false,
-			// allow to return folders info
-			folders  : false,
-			// action after callback (close/destroy)
-			oncomplete : ''
-		},
-		// "upload" command options.
-		upload : {
-			ui : 'uploadbutton'
-		},
-		// "quicklook" command options.
-		quicklook : {
-			autoplay : true,
-			jplayer  : 'extensions/jplayer'
-		},
-		// configure custom editor for file editing command
-		edit : {
-			// list of allowed mimetypes to edit
-			// if empty - any text files can be edited
-			mimes : [],
-			// edit files in wysisyg's
-			editors : [
-				// {
-				// 	/**
-				// 	 * files mimetypes allowed to edit in current wysisyg
-				// 	 * @type  Array
-				// 	 */
-				// 	mimes : ['text/html'], 
-				// 	/**
-				// 	 * Called when "edit" dialog loaded.
-				// 	 * Place to init wysisyg.
-				// 	 * Can return wysisyg instance
-				// 	 *
-				// 	 * @param  DOMElement  textarea node
-				// 	 * @return Object
-				// 	 */
-				// 	load : function(textarea) { },
-				// 	/**
-				// 	 * Called before "edit" dialog closed.
-				// 	 * Place to destroy wysisyg instance.
-				// 	 *
-				// 	 * @param  DOMElement  textarea node
-				// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
-				// 	 * @return void
-				// 	 */
-				// 	close : function(textarea, instance) { },
-				// 	/**
-				// 	 * Called before file content send to backend.
-				// 	 * Place to update textarea content if needed.
-				// 	 *
-				// 	 * @param  DOMElement  textarea node
-				// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
-				// 	 * @return void
-				// 	 */
-				// 	save : function(textarea, editor) {}
-				// 
-				// }
-			]
-		},
-		// help dialog tabs
-		help : { view : ['about', 'shortcuts', 'help'] }
-	}
+commandsOptions : {
+	// configure value for "getFileCallback" used for editor integration
+	getfile : {
+		// send only URL or URL+path if false
+		onlyURL  : true,
+		// allow to return multiple files info
+		multiple : false,
+		// allow to return folders info
+		folders  : false,
+		// action after callback (close/destroy)
+		oncomplete : ''
+	},
+	// "upload" command options.
+	upload : {
+		ui : 'uploadbutton'
+	},
+	// "quicklook" command options.
+	quicklook : {
+		autoplay : true,
+		jplayer  : 'extensions/jplayer'
+	},
+	// configure custom editor for file editing command
+	edit : {
+		// list of allowed mimetypes to edit
+		// if empty - any text files can be edited
+		mimes : [],
+		// edit files in wysisyg's
+		editors : [
+			// {
+			// 	/**
+			// 	 * files mimetypes allowed to edit in current wysisyg
+			// 	 * @type  Array
+			// 	 */
+			// 	mimes : ['text/html'], 
+			// 	/**
+			// 	 * Called when "edit" dialog loaded.
+			// 	 * Place to init wysisyg.
+			// 	 * Can return wysisyg instance
+			// 	 *
+			// 	 * @param  DOMElement  textarea node
+			// 	 * @return Object
+			// 	 */
+			// 	load : function(textarea) { },
+			// 	/**
+			// 	 * Called before "edit" dialog closed.
+			// 	 * Place to destroy wysisyg instance.
+			// 	 *
+			// 	 * @param  DOMElement  textarea node
+			// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
+			// 	 * @return void
+			// 	 */
+			// 	close : function(textarea, instance) { },
+			// 	/**
+			// 	 * Called before file content send to backend.
+			// 	 * Place to update textarea content if needed.
+			// 	 *
+			// 	 * @param  DOMElement  textarea node
+			// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
+			// 	 * @return void
+			// 	 */
+			// 	save : function(textarea, editor) {}
+			// 
+			// }
+		]
+	},
+	// help dialog tabs
+	help : { view : ['about', 'shortcuts', 'help'] }
+}
 ```
 
 For more info how to use `edit` options refer [[Using custom editor to edit files within elFinder]]
@@ -260,34 +260,36 @@ Specifies the configuration for the elFinder UI.
 **Default value:**
 
 ```javascript
-// toolbar configuration
-toolbar : [
-	['back', 'forward'],
-	// ['reload'],
-	// ['home', 'up'],
-	['mkdir', 'mkfile', 'upload'],
-	['open', 'download', 'getfile'],
-	['info'],
-	['quicklook'],
-	['copy', 'cut', 'paste'],
-	['rm'],
-	['duplicate', 'rename', 'edit', 'resize'],
-	['extract', 'archive'],
-	['search'],
-	['view'],
-	['help']
-],
-// directories tree options
-tree : {
-	// expand current root on init
-	openRootOnLoad : true,
-	// auto load current dir parents
-	syncTree : true
-},
-// navbar options
-navbar : {
-	minWidth : 150,
-	maxWidth : 500
+commandsOptions : {
+	// toolbar configuration
+	toolbar : [
+		['back', 'forward'],
+		// ['reload'],
+		// ['home', 'up'],
+		['mkdir', 'mkfile', 'upload'],
+		['open', 'download', 'getfile'],
+		['info'],
+		['quicklook'],
+		['copy', 'cut', 'paste'],
+		['rm'],
+		['duplicate', 'rename', 'edit', 'resize'],
+		['extract', 'archive'],
+		['search'],
+		['view'],
+		['help']
+	],
+	// directories tree options
+	tree : {
+		// expand current root on init
+		openRootOnLoad : true,
+		// auto load current dir parents
+		syncTree : true
+	},
+	// navbar options
+	navbar : {
+		minWidth : 150,
+		maxWidth : 500
+	}
 }
 ```
 

@@ -2,8 +2,8 @@ This is a list of the available options for elFinder client (javascript) part, a
 
 ```javascript
 var options = {
-    url:  'php/connector.php',
-    lang: 'en'
+	url  :  'php/connector.php',
+	lang : 'en'
 }
 $('#elfinder').elfinder(options);
 ```
@@ -130,10 +130,10 @@ Active commands list. You can set any list of enabled commands here if some mini
 **Default value:**
 ```javascript
 commands : [
-    'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
-    'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
-    'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
-    'resize', 'sort'
+	'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
+	'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
+	'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
+	'resize', 'sort'
 ]
 ```
 
@@ -150,27 +150,34 @@ commandsOptions : {
 	getfile : {
 		// send only URL or URL+path if false
 		onlyURL  : true,
+
 		// allow to return multiple files info
 		multiple : false,
+
 		// allow to return folders info
 		folders  : false,
+
 		// action after callback (close/destroy)
 		oncomplete : ''
 	},
+
 	// "upload" command options.
 	upload : {
 		ui : 'uploadbutton'
 	},
-	// "quicklook" command options.
+
+	// "quicklook" command options. For additional extensions
 	quicklook : {
 		autoplay : true,
 		jplayer  : 'extensions/jplayer'
 	},
+
 	// configure custom editor for file editing command
 	edit : {
 		// list of allowed mimetypes to edit
 		// if empty - any text files can be edited
 		mimes : [],
+
 		// edit files in wysisyg's
 		editors : [
 			// {
@@ -210,6 +217,7 @@ commandsOptions : {
 			// }
 		]
 	},
+
 	// help dialog tabs
 	help : { view : ['about', 'shortcuts', 'help'] }
 }
@@ -240,7 +248,7 @@ Event listeners to bind on elFinder init.
 ```javascript
 handlers : {
 	upload : function(event) { console.log(event.data); },
-	open : function(event) { console.log(event.data); }
+	open   : function(event) { console.log(event.data); }
 }
 ```
 
@@ -260,7 +268,7 @@ Specifies the configuration for the elFinder UI.
 **Default value:**
 
 ```javascript
-commandsOptions : {
+uiOptions : {
 	// toolbar configuration
 	toolbar : [
 		['back', 'forward'],
@@ -278,6 +286,7 @@ commandsOptions : {
 		['view'],
 		['help']
 	],
+
 	// directories tree options
 	tree : {
 		// expand current root on init
@@ -285,6 +294,7 @@ commandsOptions : {
 		// auto load current dir parents
 		syncTree : true
 	},
+
 	// navbar options
 	navbar : {
 		minWidth : 150,
@@ -302,15 +312,17 @@ Need some better documentation on this.
 **Default value:**
 ```javascript
 contextmenu : {
-// navbarfolder menu
-navbar : 
-  ['open', '|', 'copy', 'cut', 'paste', 'duplicate', '|', 'rm', '|', 'info'],
-// current directory menu
-cwd    : 
-  ['reload', 'back', '|', 'upload', 'mkdir', 'mkfile', 'paste', '|', 'info'],
-// current directory file menu
-files  : 
-  ['getfile', '|','open', 'quicklook', '|', 'download', '|', 'copy', 'cut', 'paste', 'duplicate', '|', 'rm', '|', 'edit', 'rename', 'resize', '|', 'archive', 'extract', '|', 'info']
+	// navbarfolder menu
+	navbar : ['open', '|', 'copy', 'cut', 'paste', 'duplicate', '|', 'rm', '|', 'info'],
+
+	// current directory menu
+	cwd    : ['reload', 'back', '|', 'upload', 'mkdir', 'mkfile', 'paste', '|', 'info'],
+
+	// current directory file menu
+	files  : [
+		'getfile', '|','open', 'quicklook', '|', 'download', '|', 'copy', 'cut', 'paste', 'duplicate', '|',
+		'rm', '|', 'edit', 'rename', 'resize', '|', 'archive', 'extract', '|', 'info'
+	]
 },
 ```
 
@@ -413,10 +425,10 @@ Cookie option for browsers that does not support localStorage
 **Default value:**
 ```javascript
 cookie : {
-   expires : 30,
-   domain  : '',
-   path    : '/',
-   secure  : false
+	expires : 30,
+	domain  : '',
+	path    : '/',
+	secure  : false
 }
 ```
 

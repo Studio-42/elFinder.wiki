@@ -2,13 +2,13 @@
 
 elFinder build system is based on [Node.js](http://nodejs.org/), it must be installed on your computer. Also you will need [npm](http://npmjs.org/) - a package manager for node, to install build tools.
 
-_Please note that nodejs 0.4.x works on Linux, Mac OS X and others unix-like operating systems. **You will need nodejs 0.5.x+ to work on Windows**, but it's not tested much._
+_Tested with nodejs 0.4.x and 0.6.x on Linux and Mac OS X. Should also work on Windows with latest nodejs, but it's not tested much._
 
 After you have nodejs and npm installed next is to install build tools:
 
-* Build tool:    https://github.com/mde/jake
-* JS compressor: https://github.com/mishoo/UglifyJS/
-* CSS optimizer: https://github.com/afelix/csso
+* Build tool:    [jake](https://github.com/mde/jake)
+* JS compressor: [UglifyJS](https://github.com/mishoo/UglifyJS)
+* CSS optimizer: [CSSO](https://github.com/afelix/csso)
 
 Install them using next commands (or see install guides for each of them on the sites above):
 

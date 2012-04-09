@@ -15,6 +15,7 @@ $('selector').elfinder({
 ``` 
 
 2 after elFinder init:
+
 ```
 var elfinder = $(selector).elfinder(options).elfinder('instance');
 // or

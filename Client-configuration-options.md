@@ -206,6 +206,7 @@ Active commands list. You can set any list of enabled commands here if some mini
 
 **Data type:** array   
 **Default value:**
+
 ```javascript
 commands : [
 	'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
@@ -222,6 +223,7 @@ Commands options used to interact with external callbacks, editors, plugins.
 
 **Data type:** object  
 **Default value:**
+
 ```javascript
 commandsOptions : {
 	// configure value for "getFileCallback" used for editor integration
@@ -322,6 +324,7 @@ Event listeners to bind on elFinder init.
 **Data type:** object  
 **Default value:** `{}`  
 **Example:**
+
 ```javascript
 handlers : {
 	upload : function(event) { console.log(event.data); },
@@ -386,7 +389,9 @@ uiOptions : {
 The configuration for the right-click context menu.
 Need some better documentation on this.
 
+**Data type:** object  
 **Default value:**
+
 ```javascript
 contextmenu : {
 	// navbarfolder menu
@@ -500,6 +505,7 @@ Cookie option for browsers that does not support localStorage
 
 **Data type:** object  
 **Default value:**
+
 ```javascript
 cookie : {
 	expires : 30,
@@ -516,6 +522,7 @@ Debug config
 
 **Data type:** array or boolean  
 **Default value:**
+
 ```javascript
 debug : ['error', 'warning', 'event-destroy']
 ```

@@ -23,6 +23,10 @@ $('#elfinder').elfinder(options);
 * [sortDirect](#wiki-sortDirect) - Sort order  
 * [width](#wiki-width) - The width of the elFinder main interface  
 * [height](#wiki-height) - The height of the elFinder main interface (in pixels)  
+* [clientFormatDate](#wiki-clientFormatDate) - Format dates using client  
+* [UTCDate](#wiki-UTCDate) - Show datetime in UTC timezone  
+* [dateFormat](#wiki-dateFormat) - File modification datetime format  
+* [fancyDateFormat](#wiki-fancyDateFormat) - File modification datetime format for last two days (today, yesterday)  
 * [commands](#wiki-commands) - Active commands list  
 * [commandsOptions](#wiki-commandsOptions) - Commands options used to interact with external callbacks, editors, plugins  
 * [getFileCallback](#wiki-getFileCallback) - Callback function for "getfile" command  
@@ -158,6 +162,42 @@ The height of the elFinder main interface (in pixels).
 
 **Data type:** number  
 **Default value:** `400`
+
+
+<a name="clientFormatDate"></a>
+## clientFormatDate
+Format dates using client. If set to false - backend date format will be used.
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="UTCDate"></a>
+## UTCDate
+Show datetime in UTC timezone. Requires `clientFormatDate` set to `true`.
+
+**Data type:** boolean  
+**Default value:** `false`
+
+
+<a name="dateFormat"></a>
+## dateFormat
+File modification datetime format. Value from selected language is used by default.  
+Set format here to overwrite it. Format is set in PHP http://php.net/date maner
+
+**Data type:** String  
+**Default value:** `''`  
+**Example:** `dateFormat : 'M d, Y h:i A'` will return `Mar 13, 2012 05:27 PM`
+
+
+<a name="fancyDateFormat"></a>
+## fancyDateFormat
+File modification datetime format for last two days (today, yesterday).  
+Same syntax as for `dateFormat`. Use `$1` for "Today"/"Yesterday" placeholder.
+
+**Data type:** String  
+**Default value:** `''`  
+**Example:** `fancyDateFormat : '$1 H:m:i'` will return `Today 21:59:34`
 
 
 <a name="commands"></a>

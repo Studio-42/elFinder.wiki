@@ -28,10 +28,15 @@ elfinder.unbind('load', function(event) { ... });
 ```
 
 ## Events list
+
 ```init``` calls once on elFinder node created,
+
 ```load``` calls once on elFinder get first connector response,
+
 ```api```  calls once on elFinder get first connector response and event.data contains api version,
+
 ```open``` calls on open folder
+
 ```select``` calls on select/unselect files
 ```dblclick``` calls on file double click
 

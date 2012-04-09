@@ -35,6 +35,10 @@ elfinder.unbind('load', function(event) { ... });
 
 ```api```  calls once on elFinder get first connector response and event.data contains api version,
 
+```enable``` calls on elFinder get focus
+
+```disable``` calls on elFinder lost focus
+
 ```open``` calls on open folder
 
 ```select``` calls on select/unselect files
@@ -50,3 +54,37 @@ elfinder.unbind('load', function(event) { ... });
 ```upload``` calls on upload files
 
 ```sync``` calls on elFinder content syncing (command "reload")
+
+```changeclipboard``` calls on copy/cut
+
+```paste``` calls on paste copied files
+
+```rename```
+
+```duplicate```
+
+```download```
+
+```get``` calls when get response with file content to edit
+
+```resize```
+
+```archive```
+
+```extract```
+
+```contextmenu```
+
+```hover``` calls on mouseleave/mouseenter file
+
+```viewchange``` on change icons/list view
+
+```sortchange``` 
+
+```searchstart``` on user press enter in search field
+
+```search``` on get search results
+
+```searchend``` on clean search field
+
+```destroy```

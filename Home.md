@@ -22,6 +22,9 @@ Documentation is not finished yet, elFinder 2 is currently in beta testing stage
 * [[Integration with Codeigniter 2]]
 * [[Using custom editor to edit files within elFinder]]
 
+## Client event API
+* [[Overview|Client event API]]
+
 ## Connector event API
 * [[Logging]]
 

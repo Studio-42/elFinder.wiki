@@ -183,7 +183,7 @@ Show datetime in UTC timezone. Requires `clientFormatDate` set to `true`.
 <a name="dateFormat"></a>
 ## dateFormat
 File modification datetime format. Value from selected language is used by default.  
-Set format here to overwrite it. Format is set in PHP http://php.net/date maner
+Set format here to overwrite it. Format is set in PHP [date](http://php.net/date) maner
 
 **Data type:** String  
 **Default value:** `''`  
@@ -193,7 +193,7 @@ Set format here to overwrite it. Format is set in PHP http://php.net/date maner
 <a name="fancyDateFormat"></a>
 ## fancyDateFormat
 File modification datetime format for last two days (today, yesterday).  
-Same syntax as for `dateFormat`. Use `$1` for "Today"/"Yesterday" placeholder.
+Same syntax as for `dateFormat`. Use `$1` for "Today" and "Yesterday" placeholder.
 
 **Data type:** String  
 **Default value:** `''`  

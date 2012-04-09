@@ -38,5 +38,15 @@ elfinder.unbind('load', function(event) { ... });
 ```open``` calls on open folder
 
 ```select``` calls on select/unselect files
+
 ```dblclick``` calls on file double click
 
+```add``` calls on files was added (fired by several commands)
+
+```remove``` calls on files was remove (fired by several commands)
+
+```change``` calls on file was changed (fired by several commands)
+
+```upload``` calls on upload files
+
+```sync``` calls on elFinder content syncing (command "reload")

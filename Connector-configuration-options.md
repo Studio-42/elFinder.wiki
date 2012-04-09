@@ -49,6 +49,7 @@ Callback will be called with next parameters `$cmd, $result, $args, $elfinder`.
 **Data type:** array  
 **Default value:** `array()`  
 **Example:**  
+
 ```php
 <?php
 
@@ -81,7 +82,8 @@ Array of arrays with per root settings. This is the only required option.
 
 **Data type:** array  
 **Default value:** `array()`  
-**Example:**
+**Example:**  
+
 ```php
 <?php
 

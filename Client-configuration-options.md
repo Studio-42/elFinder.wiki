@@ -317,9 +317,8 @@ For more info how to use this function refer to wiki WYSIWYG integrations exampl
 
 <a name="handlers"></a>
 ## handlers
-Event listeners to bind on elFinder init.
-
-**TODO:** need list of possible handlers
+Event listeners to bind on elFinder init.  
+For more info refer [[Client event API]].
 
 **Data type:** object  
 **Default value:** `{}`  

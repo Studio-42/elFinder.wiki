@@ -117,6 +117,44 @@ See more options below
 
 # Root options
 
+* [path](#wiki-path) - Root directory path  
+* [startPath](#wiki-startPath) - Open this path on initial request instead of root path  
+* [URL](#wiki-URL) - URL that points to `path` directory (also called 'root URL')  
+* [alias](#wiki-alias) - Root `path` alias for volume root  
+* [mimeDetect](#wiki-mimeDetect) - Method to detect files mimetypes  
+* [mimefile](#wiki-mimefile) - Path to alternative mime types file  
+* [imgLib](#wiki-imgLib) - Image manipulations library  
+* [tmbPath](#wiki-tmbPath) - Directory for thumbnails  
+* [tmbPathMode](#wiki-tmbPathMode) - Umask for thumbnails dir creation  
+* [tmbURL](#wiki-tmbURL) - URL for thumbnails directory set in `tmbPath`  
+* [tmbSize](#wiki-tmbSize) - Thumbnails size in pixels  
+* [tmbCrop](#wiki-tmbCrop) - Crop thumbnails to fit `tmbSize`  
+* [tmbBgColor](#wiki-tmbBgColor) - Thumbnails background color (hex `#rrggbb` or `transparent`)  
+* [copyOverwrite](#wiki-copyOverwrite) - Replace files on paste or give new names to pasted files  
+* [copyJoin](#wiki-copyJoin) - Merge new and old content on paste  
+* [copyFrom](#wiki-copyFrom) - Allow to copy from this volume to other ones  
+* [copyTo](#wiki-copyTo) - Allow to copy from other volumes to this one  
+* [uploadOverwrite](#wiki-uploadOverwrite) - Replace files on upload or give them new names  
+* [uploadAllow](#wiki-uploadAllow) - Mimetypes allowed to upload  
+* [uploadDeny](#wiki-uploadDeny) - Mimetypes not allowed to upload  
+* [uploadOrder](#wiki-uploadOrder) - Order to proccess `uploadAllow` and `uploadDeny` options  
+* [uploadMaxSize](#wiki-uploadMaxSize) - Maximum upload file size  
+* [defaults](#wiki-defaults) - Default file/directory permissions  
+* [attributes](#wiki-attributes) - File permission attributes  
+* [acceptedName](#wiki-acceptedName) - Validate new file name regex or function  
+* [accessControl](#wiki-accessControl) - Function or class instance method to control files permissions  
+* [accessControlData](#wiki-accessControlData) - Data that will be passet to access control method  
+* [disabled](#wiki-disabled) - List of commands disabled on this root  
+* [treeDeep](#wiki-treeDeep) - How many subdirs levels return per request  
+* [checkSubfolders](#wiki-checkSubfolders) - Check children directories for other directories in it  
+* [separator](#wiki-separator) - Directory separator  
+* [dateFormat](#wiki-dateFormat) - File modification date format  
+* [timeFormat](#wiki-timeFormat) - File modification time format  
+* [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
+* [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
+* [archivers](#wiki-archivers) - Manual config for archivers  
+
+
 <a name="path"></a>
 ## path
 Root directory path
@@ -133,14 +171,6 @@ Open this path on initial request instead of root path
 **Default value:** `''`
 
 
-<a name="treeDeep"></a>
-## treeDeep
-How many subdirs levels return per request
-
-**Data type:** integer  
-**Default value:** `1`
-
-
 <a name="URL"></a>
 ## URL
 URL that points to `path` directory (also called 'root URL'). If not set client will not see full path to files (replacement for old `fileURL` option), also all files downloads will be handled by connector.
@@ -149,17 +179,13 @@ URL that points to `path` directory (also called 'root URL'). If not set client 
 **Default value:** `''`
 
 
-<a name="separator"></a>
-## separator
-Directory separator. Required by client to show correct file paths
+<a name="alias"></a>
+## alias
+Root `path` alias for volume root. If not set will use directory name of `path`
 
 **Data type:** string  
-**Default value:** `DIRECTORY_SEPARATOR`
+**Default value:** `''`
 
-
-<a name="cryptLib"></a>
-## cryptLib
-Library to crypt/uncrypt files names (not implemented yet)
 
 **Data type:** undefined  
 **Default value:** `undefined`
@@ -175,10 +201,18 @@ Method to detect files mimetypes. Can be `auto`, `internal`, `finfo`, `mime_cont
 
 <a name="mimefile"></a>
 ## mimefile
-Path to alternative `mime.types` (only used when `mimeDetect` set to `internal`)
+Path to alternative mime types file. Only used when `mimeDetect` set to `internal`. If not set will use default `mime.types`
 
 **Data type:** string  
 **Default value:** `''`
+
+
+<a name="imgLib"></a>
+## imgLib
+Image manipulations library. Can be `auto`, `imagick` or `gd`
+
+**Data type:** string  
+**Default value:** `'auto'`
 
 
 <a name="tmbPath"></a>
@@ -223,18 +257,10 @@ Crop thumbnails to fit `tmbSize`. `true` - resize and crop, `false` - scale imag
 
 <a name="tmbBgColor"></a>
 ## tmbBgColor
-Thumbnails background color (hex `#rrggbb` or 'transparent'). Also used when rotating images
+Thumbnails background color (hex `#rrggbb` or `transparent`). Also used when rotating images
 
 **Data type:** string  
 **Default value:** `'#ffffff'`
-
-
-<a name="imgLib"></a>
-## imgLib
-Image manipulations library. Can be `auto`, `imagick` or `gd`
-
-**Data type:** string  
-**Default value:** `'auto'`
 
 
 <a name="copyOverwrite"></a>
@@ -249,6 +275,22 @@ Replace files on paste or give new names to pasted files. `true` - old file will
 <a name="copyJoin"></a>
 ## copyJoin
 Merge new and old content on paste. `true` - join new and old directories content, `false` - replace old directories with new ones
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="copyFrom"></a>
+## copyFrom
+Allow to copy from this volume to other ones
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="copyTo"></a>
+## copyTo
+Allow to copy from other volumes to this one
 
 **Data type:** boolean  
 **Default value:** `true`
@@ -296,54 +338,21 @@ Order to proccess `uploadAllow` and `uploadDeny` options. Logic is the same as A
 ## uploadMaxSize
 Maximum upload file size. This size is per files. Can be set as number or string with unit `10M`, `500K`, `1G`. _Note you still have to configure PHP files upload limits._
 
-
 **Data type:** integer|string  
 **Default value:** `0`
 
 
-<a name="dateFormat"></a>
-## dateFormat
-File modification date format. This value is passed to PHP `date()` function
+<a name="defaults"></a>
+## defaults
+Default file/directory permissions. Setting `hidden`, `locked` here - take no effect
 
-**Data type:** string  
-**Default value:** `'j M Y H:i'`
-
-
-<a name="timeFormat"></a>
-## timeFormat
-File modification time format
-
-**Data type:** string  
-**Default value:** `'H:i'`
+**Data type:** array  
+**Default value:** `'defaults' => array('read'  => true, 'write' => true)`
 
 
-<a name="checkSubfolders"></a>
-## checkSubfolders
-Check children directories for other directories in it. `true` every folder will be check for children folders, `false` all folders will be marked as having subfolders
-
-**Data type:** boolean  
-**Default value:** `true`
-
-
-<a name="copyFrom"></a>
-## copyFrom
-Allow to copy from this volume to other ones
-
-**Data type:** boolean  
-**Default value:** `true`
-
-
-<a name="copyTo"></a>
-## copyTo
-Allow to copy from other volumes to this one
-
-**Data type:** boolean  
-**Default value:** `true`
-
-
-<a name="disabled"></a>
-## disabled
-List of commands disabled on this root
+<a name="attributes"></a>
+## attributes
+File permission attributes
 
 **Data type:** array  
 **Default value:** `array()`
@@ -383,20 +392,57 @@ Data that will be passet to access control method
 **Default value:** `null`
 
 
-<a name="defaults"></a>
-## defaults
-Default file/directory permissions. Setting `hidden`, `locked` here - take no effect
-
-**Data type:** array  
-**Default value:** `'defaults' => array('read'  => true, 'write' => true)`
-
-
-<a name="attributes"></a>
-## attributes
-File permission attributes
+<a name="disabled"></a>
+## disabled
+List of commands disabled on this root
 
 **Data type:** array  
 **Default value:** `array()`
+
+
+<a name="treeDeep"></a>
+## treeDeep
+How many subdirs levels return per request
+
+**Data type:** integer  
+**Default value:** `1`
+
+
+<a name="checkSubfolders"></a>
+## checkSubfolders
+Check children directories for other directories in it. `true` every folder will be check for children folders, `false` all folders will be marked as having subfolders
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="separator"></a>
+## separator
+Directory separator. Required by client to show correct file paths
+
+**Data type:** string  
+**Default value:** `DIRECTORY_SEPARATOR`
+
+
+<a name="dateFormat"></a>
+## dateFormat
+File modification date format. This value is passed to PHP `date()` function
+
+**Data type:** string  
+**Default value:** `'j M Y H:i'`
+
+
+<a name="timeFormat"></a>
+## timeFormat
+File modification time format
+
+**Data type:** string  
+**Default value:** `'H:i'`
+
+
+<a name="cryptLib"></a>
+## cryptLib
+Library to crypt/uncrypt files names (not implemented yet)
 
 
 <a name="archiveMimes"></a>

@@ -117,4 +117,299 @@ See more options below
 
 # Root options
 
-**TODO** import options from https://github.com/Studio-42/elFinder/blob/2.x/php/elFinderVolumeDriver.class.php#L153
+<a name="root"></a>
+## root
+Root directory path.
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="startPath"></a>
+## startPath
+Open this path on initial request instead of root path
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="treeDeep"></a>
+## treeDeep
+How many subdirs levels return per request
+
+**Data type:** integer  
+**Default value:** `1`
+
+
+<a name="URL"></a>
+## URL
+URL that points to `path` directory (also called 'root URL'). If not set client will not see full path to files (replacement for old `fileURL` option), also all files downloads will be handled by connector.
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="separator"></a>
+## separator
+Directory separator. Required by client to show correct file paths
+
+**Data type:** string  
+**Default value:** `DIRECTORY_SEPARATOR`
+
+
+<a name="cryptLib"></a>
+## cryptLib
+Library to crypt/uncrypt files names (not implemented yet)
+
+**Data type:** undefined  
+**Default value:** `undefined`
+
+
+<a name="mimeDetect"></a>
+## mimeDetect
+Method to detect files mimetypes. Can be `auto`, `internal`, `finfo`, `mime_content_type`
+
+**Data type:** string  
+**Default value:** `'auto'`
+
+
+<a name="mimefile"></a>
+## mimefile
+Path to alternative `mime.types` (only used when `mimeDetect` set to `internal`)
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="tmbPath"></a>
+## tmbPath
+Directory for thumbnails
+
+**Data type:** string  
+**Default value:** `'.tmb'`
+
+
+<a name="tmbPathMode"></a>
+## tmbPathMode
+Umask for thumbnails dir creation. Will be removed in future
+
+**Data type:** octal  
+**Default value:** `0777`
+
+
+<a name="tmbURL"></a>
+## tmbURL
+URL for thumbnails directory set in `tmbPath`. Set it only if you want to store thumbnails outside root directory
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="tmbSize"></a>
+## tmbSize
+Thumbnails size in pixels. Thumbnails are square
+
+**Data type:** integer  
+**Default value:** `48`
+
+
+<a name="tmbCrop"></a>
+## tmbCrop
+Crop thumbnails to fit `tmbSize`. `true` - resize and crop, `false` - scale image to fit thumbnail size
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="tmbBgColor"></a>
+## tmbBgColor
+Thumbnails background color (hex `#rrggbb` or 'transparent'). Also used when rotating images
+
+**Data type:** string  
+**Default value:** `'#ffffff'`
+
+
+<a name="imgLib"></a>
+## imgLib
+Image manipulations library. Can be `auto`, `imagick` or `gd`
+
+**Data type:** string  
+**Default value:** `'auto'`
+
+
+<a name="copyOverwrite"></a>
+## copyOverwrite
+Replace files on paste or give new names to pasted files. `true` - old file will be replaced with new one, `false` - new file get name - `original_name-number.ext`
+
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="copyJoin"></a>
+## copyJoin
+Merge new and old content on paste. `true` - join new and old directories content, `false` - replace old directories with new ones
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="uploadOverwrite"></a>
+## uploadOverwrite
+Replace files on upload or give them new names. `true` - replace old files, `false` give new names like `original_name-number.ext`
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="uploadAllow"></a>
+## uploadAllow
+Mimetypes allowed to upload
+
+**Data type:** array  
+**Default value:** `array()`  
+**Example:**
+
+```
+'uploadAllow' => array('image') # allow any images
+'uploadAllow' => array('image/png', 'application/x-shockwave-flash') # allow png and flash
+```
+
+
+<a name="uploadDeny"></a>
+## uploadDeny
+Mimetypes not allowed to upload. Same values accepted as in `uploadAllow`
+
+**Data type:** array  
+**Default value:** `array()`
+
+
+<a name="uploadOrder"></a>
+## uploadOrder
+Order to proccess `uploadAllow` and `uploadDeny` options. Logic is the same as Apache web server options `Allow, Deny, Order` http://httpd.apache.org/docs/2.2/mod/mod_authz_host.html#order
+
+**Data type:** array  
+**Default value:** `array('deny', 'allow')`
+
+
+<a name="uploadMaxSize"></a>
+## uploadMaxSize
+Maximum upload file size. This size is per files. Can be set as number or string with unit `10M`, `500K`, `1G`. _Note you still have to configure PHP files upload limits._
+
+
+**Data type:** integer|string  
+**Default value:** `0`
+
+
+<a name="dateFormat"></a>
+## dateFormat
+File modification date format. This value is passed to PHP `date()` function
+
+**Data type:** string  
+**Default value:** `'j M Y H:i'`
+
+
+<a name="timeFormat"></a>
+## timeFormat
+File modification time format
+
+**Data type:** string  
+**Default value:** `'H:i'`
+
+
+<a name="checkSubfolders"></a>
+## checkSubfolders
+Check children directories for other directories in it. `true` every folder will be check for children folders, `false` all folders will be marked as having subfolders
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="copyFrom"></a>
+## copyFrom
+Allow to copy from this volume to other ones
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="copyTo"></a>
+## copyTo
+Allow to copy from other volumes to this one
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="disabled"></a>
+## disabled
+List of commands disabled on this root
+
+**Data type:** array  
+**Default value:** `array()`
+
+
+<a name="acceptedName"></a>
+## acceptedName
+Validate new file name regex or function
+
+**Data type:** string  
+**Default value:** `'/^\w[\w\s\.\%\-\(\)\[\]]*$/u'`  
+**Example:**
+
+```
+function validName($name) {
+    return strpos($name, '.') !== 0;
+}
+
+// later in root options
+'acceptedName' => 'validName'
+```
+
+
+<a name="accessControl"></a>
+## accessControl
+Function or class instance method to control files permissions. This works similar to `bind` option
+
+**Data type:** string|array|null  
+**Default value:** `null`
+
+
+<a name="accessControlData"></a>
+## accessControlData
+Data that will be passet to access control method
+
+**Data type:** undefined  
+**Default value:** `null`
+
+
+<a name="defaults"></a>
+## defaults
+Default file/directory permissions. Setting `hidden`, `locked` here - take no effect
+
+**Data type:** array  
+**Default value:** `'defaults' => array('read'  => true, 'write' => true)`
+
+
+<a name="attributes"></a>
+## attributes
+File permission attributes
+
+**Data type:** array  
+**Default value:** `array()`
+
+
+<a name="archiveMimes"></a>
+## archiveMimes
+Allowed archive's mimetypes to create. Leave empty for all available types
+
+**Data type:** array  
+**Default value:** `array()`
+
+
+<a name="archivers"></a>
+## archivers
+Manual config for archivers. Leave empty for auto detect
+
+**Data type:** array  
+**Default value:** `array()`

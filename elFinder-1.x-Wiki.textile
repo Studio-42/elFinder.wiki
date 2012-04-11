@@ -392,3 +392,99 @@ elFinder.connector({
     'uploadOrder': ['deny', 'allow']
 }).run()
 </code></pre>
+
+h2. Integration with other products
+
+elFinder designed in a such way that that it could easily integrated into existing solutions.
+
+h3. elRTE
+
+During "elRTE":http://www.elrte.ru/ initialization pass function that will open file manager in dialog window and return _editorCallback_ function, which accepts URL to file as only argument:
+<pre><code class="javascript">
+$('selector').elrte({
+   // ... elrte options
+   fmOpen : function(callback) {
+      $('<div id="myelfinder" />').elfinder({
+         url : 'connectors/php/connector.php',
+         lang : 'ru',
+         dialog : { width : 900, modal : true, title : 'Files' }, // open in dialog window
+         closeOnEditorCallback : true, // close after file select
+         editorCallback : callback     // pass callback to file manager
+      })
+   }
+})
+</code></pre>
+*Attention:* If you do not define id attribute - elFinder will not be able to remember last open directory and selected view, it also will result in unneeded cookie creation that can lead to max cookie per domain problem.
+
+h3. CKEditor
+
+Dialog for link or image insertion opens in the same window but file manager in a new one:
+<pre><code class="javascript">
+CKEDITOR.replace('textarea_id', {
+   filebrowserBrowseUrl : 'elfinder.html'
+})
+</code></pre>
+
+In elfinder.html include jQuery, jQueryUI, elFinder and after add:
+<pre><code class="javascript">
+$().ready(function() {
+
+   var funcNum = window.location.search.replace(/^.*CKEditorFuncNum=(\d+).*$/, "$1");
+   var langCode = window.location.search.replace(/^.*langCode=([a-z]{2}).*$/, "$1");
+  
+   $('#finder').elfinder({
+      url : 'connectors/php/connector.php',
+      lang : langCode,
+      editorCallback : function(url) {
+         window.opener.CKEDITOR.tools.callFunction(funcNum, url);
+         window.close();
+      }
+   })
+
+})
+</code></pre>
+
+h3. TinyMCE
+
+Dialog for link or image insertion and file manager open in new windows.
+Create editor:
+<pre><code class="javascript">
+tinyMCE.init({
+   // General options
+   mode : "textareas",
+   // ... any options
+   file_browser_callback : function(field_name, url, type, win) {
+      var w = window.open('http://localhost/absolute/url/to/elfinder.html', null, 'width=600,height=500');
+      // Save required parameters in global variables of window (not the best solution, can offer better?)
+      // else you can pass parameters using GET and than parse them in elfinder.html
+      w.tinymceFileField = field_name;
+      w.tinymceFileWin = win;
+   }
+})
+</code></pre>
+
+In elfinder.html include jQuery, jQueryUI, elFinder and after add:
+<pre><code class="javascript">
+$('#finder').elfinder({
+   url : 'connectors/php/connector.php',
+   lang : 'ru',
+   editorCallback : function(url) {
+      window.tinymceFileWin.document.forms[0].elements[window.tinymceFileField].value = url;
+      window.tinymceFileWin.focus();
+      window.close();
+   }
+})
+</code></pre>
+
+h3. Drupal
+
+Plugin homepage: http://drupal.org/project/elfinder
+Download: http://sourceforge.net/projects/drupal-elfinder/
+
+h3. WordPress
+
+Plugin homepage: http://wordpress.org/extend/plugins/wp-elfinder/
+
+h3. web2py
+
+Homepage: http://code.google.com/p/elfinder-web2py/

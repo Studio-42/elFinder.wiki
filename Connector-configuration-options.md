@@ -117,9 +117,9 @@ See more options below
 
 # Root options
 
-<a name="root"></a>
-## root
-Root directory path.
+<a name="path"></a>
+## path
+Root directory path
 
 **Data type:** string  
 **Default value:** `''`

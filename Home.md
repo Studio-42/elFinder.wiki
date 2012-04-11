@@ -10,7 +10,7 @@ This is the wiki page for elFinder 2.x, the currently more actively developed, a
 * [[Using elFinder 2.x UI with 1.x connector]]
 * [[3rd party connectors, plugins, modules]]
 
-Documentation is not finished yet, elFinder 2 is currently in beta testing stage. You can help us by populating this wiki.
+_Documentation is not finished yet, elFinder 2 is currently in final testing stage. You can help us by populating this wiki._
 
 ## HOWTOs
 * [[Simple file permissions control]] via assigning an `attributes` option

@@ -204,7 +204,6 @@ $fm->run();
 
 ?>
 </code></pre>
-_More detailed see source:src/connectors/php/connector.php_
 
 h4. Options
 
@@ -358,7 +357,7 @@ h4. Options (python)
 
 h4. Example (python)
 
-Python-connector configuration is similar to [[Connector_Configuration_EN#PHP|php-connector]], where you can get more detailed examples. Only differences are languages syntax and some data types used in options.
+Python-connector configuration is similar to PHP, where you can get more detailed examples. Only differences are languages syntax and some data types used in options.
 
 <pre><code class="python">
 #!/usr/bin/env python

@@ -1,0 +1,55 @@
+*This page contains all wiki information about elFinder 1.x version which is now deprecated* 
+
+h1. Install
+
+h2. jQuery and jQuery UI
+
+<pre><code class="html">
+<script src="js/jquery.js" type="text/javascript" charset="utf-8"></script>
+<script src="js/jquery-ui-1.7.2.custom.min.js" type="text/javascript" charset="utf-8"></script>
+<link rel="stylesheet" href="js/ui-themes/base/ui.all.css" type="text/css" media="screen" charset="utf-8">
+</code></pre>
+
+_Note: If you customize jQuery UI yourself, make sure you included next components: *dialog, tabs, selectable, draggable, droppable, resizable*_
+
+h2. elFinder
+
+<pre><code class="html">
+<script src="js/elfinder.min.js" type="text/javascript" charset="utf-8"></script>
+<link rel="stylesheet" href="css/elfinder.css" type="text/css" media="screen" charset="utf-8">
+</code></pre>
+
+h2. Localization
+
+Include language file if you need other language than English:
+<pre><code class="html">
+<script src="js/i18n/elfinder.ru.js" type="text/javascript" charset="utf-8"></script>
+</code></pre>
+
+h2. Initialize file manager
+
+1. Using jQuery plugin:
+<pre><code class="html">
+<script type="text/javascript" charset="utf-8">
+  $().ready(function(){
+    $('#my-div').elfinder({
+      url : 'connectors/php/connector.php',
+      lang : 'ru'
+    });
+  });
+</script>
+</code></pre>
+
+2. Using constructor
+<pre><code class="html">
+<script type="text/javascript" charset="utf-8">
+  $().ready(function(){
+   var fm = new elFinder(document.getElementById('my-div'), {
+     url : 'connectors/php/connector.php',
+     lang : 'en'
+   });
+ });
+</script>
+</code></pre>
+
+More information about [[Client_Configuration_EN|client configuration]].

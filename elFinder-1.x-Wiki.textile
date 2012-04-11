@@ -493,10 +493,9 @@ Homepage: "http://code.google.com/p/elfinder-web2py/":http://code.google.com/p/e
 
 h2. Client-Server protocol API 1.x
 
-
 _Connector_ is server-side script (PHP, Python). _Client_ is user-side script witch works in a browser (JavaScript). When user makes any actions with files _client_ sends request to the server (_connector_) and gets response. _Connector_ receive data from _client_ using GET or POST (only when _upload_ and _edit_) request. _Connector_ always return "JSON":http://www.json.org/ object to _client_.
 
-Only always required parameter for connector is *cmd* - name of the [[Client-Server_Protocol_EN#Command-list|command]]: @http://localhost/connector.php?cmd=open@
+Only always required parameter for connector is *cmd* - name of the _command_: @http://localhost/connector.php?cmd=open@
 
 General parameters often used when sending request to connector:
 * *current* : (String) hash from the path of a current working directory
@@ -526,7 +525,7 @@ Arguments sent by client to connector (client -> server):
 
 Example: @http://localhost:8001/~troex/cgi/connector.py?cmd=open&init=true&tree=true@
 
-Response (server -> client): see [[Client-Server_Protocol_EN#open|open]] command description, additionally response contains:
+Response (server -> client): see _open_ command description, additionally response contains:
 
 * *disabled* : (Array) list of disabled commands
 * *params*: (Object) 
@@ -751,7 +750,7 @@ Response must contain (Object) _cwd_ and (Array) _cdc_, additionally can contain
 }
 </code></pre>
 
-* Important!* if invalid *target* argument was requestd, connector will root directory content (_cdc, cdw_) and error message (_error_).
+* Important!* if invalid *target* argument was requested, connector will root directory content (_cdc, cdw_) and error message (_error_).
 
 2. File open (send file contents to browser).
 
@@ -774,7 +773,7 @@ Arguments:
 * *current* : hash of current directory where new directory will be created
 * *name* : name of new directory
 
-Response: [[Client-Server_Protocol_EN#open|open]] with directory _tree_ and *select* - hash of new directory
+Response: _open_ with directory _tree_ and *select* - hash of new directory
 
 <pre><code class="javascript">
 {
@@ -802,7 +801,7 @@ Arguments:
 * *current* : hash of current directory where new file will be created
 * *name* : name of new file
 
-Response: [[Client-Server_Protocol_EN#open|open]] and *select* - hash of new file
+Response: _open_ and *select* - hash of new file
 
 h4. rename
 
@@ -814,7 +813,7 @@ Arguments:
 * *target* : hash of file/directory which to rename
 * *name* : new name
 
-Response: [[Client-Server_Protocol_EN#open|open]] (if directory was renamed then return open with _tree_) and *select* - hash of renamed file/directory
+Response: _open_ (if directory was renamed then return open with _tree_) and *select* - hash of renamed file/directory
 
 h4. upload
 
@@ -834,7 +833,7 @@ Response:
 }
 </code></pre>
 
-2. If at least one file was uploaded response with [[Client-Server_Protocol_EN#open|open]] and *select*. If some files failed to upload append *error* and *errorData*:
+2. If at least one file was uploaded response with _open_ and *select*. If some files failed to upload append *error* and *errorData*:
 
 <pre><code class="javascript">
 {
@@ -868,7 +867,7 @@ Arguments:
 * *cut* : _1_ if you move or not set if copy
 
 Response:
-If copy/move was successful response [[Client-Server_Protocol_EN#open|open]] with file tree. If some files/directories were not copied or moved than add *error* and *errorData* to response.
+If copy/move was successful response _open_ with file tree. If some files/directories were not copied or moved than add *error* and *errorData* to response.
 
 *Important!* Command must stop execution if any error occurred. It is not allowed to rewrite files/directories with the same names.
 
@@ -881,7 +880,7 @@ Arguments:
 * *current* : hash of directory from where to delete
 * *targets* : array of hashes of files/directories to delete
 
-Response: [[Client-Server_Protocol_EN#open|open]] with directory tree, on errors add *error* and *errorData*.
+Response: _open_ with directory tree, on errors add *error* and *errorData*.
 
 h4. duplicate
 
@@ -896,7 +895,7 @@ Arguments:
 * *current* : hash of directory where to make a copy
 * *target* : hash of file/directory which to copy
 
-Response: [[Client-Server_Protocol_EN#open|open]] (if directory was duplicated response open with tree), *select* - hash of duplicated object.
+Response: _open_ (if directory was duplicated response open with tree), *select* - hash of duplicated object.
 
 h4. read
 
@@ -925,7 +924,7 @@ Arguments (send using POST):
 * *target* : hash of file in which content will be saved
 * *content* : new content of the file
 
-Response: *file* - object the same as _cdc_ object in [[Client-Server_Protocol_EN#open|open]] command
+Response: *file* - object the same as _cdc_ object in _open_ command
 <pre><code class="javascript">
 {
     "file" : {
@@ -951,7 +950,7 @@ Arguments:
 * *current* : hash of directory where archive is located
 * *target* : hash of archive
 
-Response: [[Client-Server_Protocol_EN#open|open]] with directory tree
+Response: _open_ with directory tree
 
 h4. archive
 
@@ -963,11 +962,11 @@ Arguments:
 * *current* : hash of directory where files/directories that we add to archive is located
 * *targets* : array of hashes of files/directories to add to archive
 
-Response: [[Client-Server_Protocol_RU#open|open]], *select* - hash of new archive
+Response: _open_, *select* - hash of new archive
 
 h4. tmb
 
-Background command. Creates thumbnails for images that don't have them yet. Amount of thumbnails to create per request is configured in [[Connector_Configuration_EN|connector]] with option _tmbAtOnce_. By default - 5.
+Background command. Creates thumbnails for images that don't have them yet. Amount of thumbnails to create per request is configured in connector with option _tmbAtOnce_. By default - 5.
 
 Arguments:
 * *cmd* : tmb
@@ -998,6 +997,6 @@ Arguments:
 * *width* : new width for image
 * *height* : new height for image
 
-Response: [[Client-Server_Protocol_EN#open|open]], *select* - hash of image path. 
+Response: _open_, *select* - hash of image path. 
 
 In order for the contextual menu _Resize_ to appear for a given file, its _cdc_ entry must contain both _resize_ and _dim_.  _resize_ must be set to _true_ and _dim_ must be a string containing the file's width and height (eg. "600x400"). If _resize_ is specified without _dim_ the contextual menu will appear, but will not function correctly. 

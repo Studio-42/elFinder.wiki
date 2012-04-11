@@ -26,7 +26,7 @@ Include language file if you need other language than English:
 <script src="js/i18n/elfinder.ru.js" type="text/javascript" charset="utf-8"></script>
 </code></pre>
 
-h2. Initialize file manager
+h3. Initialize file manager
 
 1. Using jQuery plugin:
 <pre><code class="html">

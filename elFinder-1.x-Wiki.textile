@@ -165,3 +165,231 @@ $(selector).elfinder({
   ...
 }) 
 </code></pre>
+
+h2. Connector configuration
+
+h3. PHP
+
+Simple example of connector inclusion and passing options:
+<pre><code class="php">
+<?php
+
+// Include connector
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinder.class.php';
+
+$opts = array(
+   'root'        => '/var/www/localhost/elfinder/files',
+   'URL'         => 'http://localhost/elfinder/files',
+   'lang'        => 'ru',
+   'debug'       => false,
+   'arc'         => '7za',
+   'fileURL'     => false,
+   'imgLib'      => 'mogrify',
+   'dotFiles'    => true,
+   'dirSize'     => true,
+   'uploadAllow' => array('image/png'),
+   'uploadDeny'  => array('image', 'text'),
+   'uploadOrder' => 'deny,allow',
+   'disabled'    => array('edit', 'rename'),
+   'tmbDir'      => '_tmb',
+   'defaults'    => array(
+      'read'        => true,
+      'write'       => true,
+      'rm'          => true
+   ),
+);
+
+$fm = new elFinder($opts); 
+$fm->run();
+
+?>
+</code></pre>
+_More detailed see source:src/connectors/php/connector.php_
+
+h4. Options
+
+|_.Parameter|_.Type|_.Description|
+|root|String|Path to root directory. Required parameter|
+|URL|String|URL of root directory. Required parameter|
+|rootAlias|String|Alias for root directory|
+|disabled|Array|List of disabled commands|
+|dotFiles|Boolean|Show dot files. Default: *true*|
+|dirSize|Boolean|Calculate directory sizes|
+|fileMode|Octal|mode for new files|
+|dirMode|Octal|mode for new directories|
+|mimeDetect|String|MIME-type detection method (possible values: *finfo*, *php*, *linux* (file -ib), *bsd* (file -Ib), *internal* (based on file extensions))|
+|uploadAllow|Array|List of mime-types allowed to upload. Can be set exactly *image/jpeg* or to group *application*|
+|uploadDeny|Array|List of mime-types disallowed to upload|
+|uploadOrder|String|Order of upload rules execution. *allow,deny* only what is allowed, except what is disallowed (AND). *deny,allow* what is not disallowed or allowed (OR)|
+|imgLib|String|Library for thumbnail creation (possible values: *imagick, mogrify, gd*). If not set will try detect automatically|
+|tmbDir|String|Thumbnail direcroty. If not set thumbnails will be disabled|
+|tmbCleanProb|Integer|How often to clean thumbnails. Possible values: from *0* to *200*. 0 - never, 200 - on each client init request|
+|tmbAtOnce|Integer|How many thumbnails to create per background request. Default: *5*|
+|tmbSize|Integer|Thumbnail size in pixels|
+|fileURL|Boolean|Show real URLs to files in client. Default: *true*|
+|dateFormat|String|Time format. Default: *j M Y H:i*|
+|logger|Object|Object-logger|
+|defaults|Array|Default access for files/directories. Default: *array( 'read' => true, 'write' => true, 'rm' => true )*|
+|perms|Array|Permission for files/directories. More information on this page|
+|archiveMimes|Array|List of file archives allowed to create. If not set will allow all detected archvies|
+|archivers|Array|Information about archivers. If not set will try detect all available|
+|debug|Boolean|Send debug information to client|
+
+
+h4. File upload
+
+File upload allowance is controlled by MIME-type. It works the same as "Access Control":http://httpd.apache.org/docs/2.2/howto/access.html in Apache web-server.
+
+Example:
+
+1. Types not set in uploadAllow won't be upload. Allow upload all text files, except RTF and allow XML
+<pre><code class="php">
+'uploadAllow'  => array('text', 'application/xml'),
+'uploadDeny'   => array('text/rtf'),
+'uploadOrder'  => 'allow,deny'
+</code></pre>
+
+2. Deny all application upload except XML
+<pre><code class="php">
+'uploadAllow'  => array('application/xml'),
+'uploadDeny'   => array('application'),
+'uploadOrder'  => 'deny,allow'
+</code></pre>
+
+3. Also you can use special key _all_. Deny everything except images and flash
+<pre><code class="php">
+'uploadAllow'  => array('image', 'application/x-shockwave-flash'),
+'uploadDeny'   => array('all'),
+'uploadOrder'  => 'deny,allow'
+</code></pre>
+
+
+h4. Access control
+
+Default access to files/directories is controlled by option *defaults*
+<pre><code class="php">
+'defaults' => array(
+   'read'  => true,
+   'write' => true,
+   'rm'    => true
+)
+</code></pre>
+
+Individual file/directory access rules controlled by *perms* option which contains array. Keys of array are regular expressions for paths to files/directories, values are arrays of permissions.
+
+Examples:
+
+1. Disallow delete jpeg/png/gif:
+<pre><code class="php">
+'perms' => array(
+  '/\.(jpg|gif|png)$/i' => array(
+    'read'  => true,
+    'write' => true,
+    'rm'    => false
+  )
+)
+</code></pre>
+
+2. Disallow write to text files (also you won't be able to rename them):
+<pre><code class="php">
+'perms' => array(
+   '/\.(txt|html|php|py|pl|sh|xml)$/i' => array(
+      'read'  => true,
+      'write' => false,
+      'rm'    => true
+   )
+)
+</code></pre>
+
+3. User directory. Read - all, write and delete only in personal directory:
+<pre><code class="php">
+'defaults' => array(
+   'read'  => true,
+   'write' => false,
+   'rm'    => false
+),
+'perms' => array(
+   '/^user_dir\/.*/' => array(
+      'read'  => true,
+      'write' => true,
+      'rm'    => true
+   )
+)
+</code></pre>
+
+h4. Disable commands
+
+Option *disabled* allows to turn off almost any command, except base ones needed for normal work of file manager.
+
+Example:
+
+Disable renaming all files and editing text files:
+<pre><code class="php">
+disabled => array('rename', 'edit')
+</code></pre>
+
+h3. Python
+
+h4. Options (python)
+
+|_.Parameter|_.Type|_.Default value|_.Description|
+|root|String|''|Path to root directory. Required parameter|
+|URL|String|''|URL of root directory. Required parameter|
+|rootAlias|String|'Home'|Alias for root directory|
+|fileURL|Boolean|True|Show real URLs to files in client|
+|dotFiles|Boolean|False|Show dot files|
+|dirSize|Boolean|True|Calculate directory sizes|
+|fileMode|Octal|0644|mode for new files|
+|dirMode|Octal|0755|mode for new directories|
+|imgLib|String|'auto'|Image library for thumbnails creation, _False_ - disable|
+|tmbDir|String|'.tmb'|Thumbnail directory, if not set thumbnails will be disabled|
+|tmbAtOnce|Integer|5|ow many thumbnails to create per background request|
+|tmbSize|Integer|48|Thumbnail size in pixels|
+|uploadMaxSize|Integer|256|Max upload size|
+|uploadAllow|List|[]|List of mime-types allowed to upload. Can be set exactly _image/jpeg_ or to group _application_|
+|uploadDeny|List|[]|List of mime-types disallowed to upload|
+|uploadOrder|List|['deny', 'allow']|Order of upload rules execution. _['allow','deny']_ -  only what is allowed, except what is disallowed (AND), ['deny', 'allow'] - what is not disallowed or allowed (OR)|
+|defaults|Dict|{ 'read': True, 'write': True, 'rm': True }|Default access for files/directories|
+|perms|Dict|{}|Permissions for individual files/directories|
+|archiveMimes|Dict|{}|List of file archives allowed to create. If not set will allow all detected archives|
+|archivers|Dict|{}|Information about archivers. If not set will try detect all available|
+|disabled|List|[]|List of disabled commands|
+|debug|Boolean|False|Send debug information to client|
+
+h4. Example (python)
+
+Python-connector configuration is similar to [[Connector_Configuration_EN#PHP|php-connector]], where you can get more detailed examples. Only differences are languages syntax and some data types used in options.
+
+<pre><code class="python">
+#!/usr/bin/env python
+
+import elFinder
+
+elFinder.connector({
+    'root': '/Users/troex/Sites/git/elfinder/files',
+    'URL': 'http://localhost/~troex/git/elfinder/files',
+    'debug': True,                   # send debug information
+    'dirSize': True,                 # calculate directory sizes
+    'dotFiles': True,                # show files beginning with dot
+    'perms': {
+        '^/upload/.*': {             # you can only upload into this directory
+            'read': False,
+            'write': False,
+            'rm': False
+        },
+        'backup': {                  # restrict any data changes
+            'read': True,
+            'write': False,
+            'rm': False
+        },
+        '^/secure': {                # no access to this directory
+            'read': False,
+            'write': False,
+            'rm': False
+        }
+    },
+    'uploadDeny': ['image', 'application'],      # deny upload images and applications
+    'uploadAllow': ['image/png', 'image/jpeg'],  # allow upload jpg and png
+    'uploadOrder': ['deny', 'allow']
+}).run()
+</code></pre>

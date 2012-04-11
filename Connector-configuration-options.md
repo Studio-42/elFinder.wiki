@@ -90,24 +90,38 @@ Array of arrays with per root settings. This is the only required option.
 $opts = array(
     'roots'  => array(
         array(
-            'driver' => 'LocalFileSystem',
-            'path'   => '/path/to/files/',
-            'URL'    => 'http://localhost/to/files/'
+            'driver'     => 'LocalFileSystem',
+            'path'       => '/path/to/files/',
+            'startPath'  => '/path/to/files/test',
+            'URL'        => 'http://localhost/to/files/'
+            'alias'      => 'Home',
+            'mimeDetect' => 'internal',
+            'imgLib'     => 'gd',
+            'tmbPath'    => 'thumbnails',
+            'tmbCrop'    => false,
+            'defaults'   => array('read' => false, 'write' => true),
+            'attributes' => array(
+                array( // hide readmes
+                    'pattern' => '/README/',
+                    'read' => false,
+                    'write' => false,
+                    'hidden' => true,
+                    'locked' => false
+                ),
+                array( // restrict access to png files
+                    'pattern' => '/\.png$/',
+                    'write' => false,
+                    'locked' => true
+                )
+            ),
         ),
-        array(
+        array( // another root
             'driver' => 'MySQL',
             'host'   => 'localhost',
             'user'   => 'eluser',
             'pass'   => 'elpass',
             'db'     => 'elfinder'
             'path'   => 1,
-        ),
-        array(
-            'driver' => 'FTP',
-            'host'   => '192.168.1.1',
-            'user'   => 'eluser',
-            'pass'   => 'elpass',
-            'path'   => '/'
         )
     )
 );

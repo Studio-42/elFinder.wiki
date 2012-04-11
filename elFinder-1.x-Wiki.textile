@@ -399,7 +399,7 @@ elFinder designed in a such way that that it could easily integrated into existi
 
 h3. elRTE
 
-During "elRTE":http://www.elrte.ru/ initialization pass function that will open file manager in dialog window and return _editorCallback_ function, which accepts URL to file as only argument:
+During "elRTE":http://elrte.org/ initialization pass function that will open file manager in dialog window and return _editorCallback_ function, which accepts URL to file as only argument:
 <pre><code class="javascript">
 $('selector').elrte({
    // ... elrte options
@@ -478,13 +478,526 @@ $('#finder').elfinder({
 
 h3. Drupal
 
-Plugin homepage: http://drupal.org/project/elfinder
-Download: http://sourceforge.net/projects/drupal-elfinder/
+Plugin homepage: "http://drupal.org/project/elfinder":http://drupal.org/project/elfinder
+Download: "http://sourceforge.net/projects/drupal-elfinder/":http://sourceforge.net/projects/drupal-elfinder/
 
 h3. WordPress
 
-Plugin homepage: http://wordpress.org/extend/plugins/wp-elfinder/
+Plugin homepage: "http://wordpress.org/extend/plugins/wp-elfinder/":http://wordpress.org/extend/plugins/wp-elfinder/
 
 h3. web2py
 
-Homepage: http://code.google.com/p/elfinder-web2py/
+Homepage: "http://code.google.com/p/elfinder-web2py/":http://code.google.com/p/elfinder-web2py/
+
+
+
+h2. Client-Server protocol API 1.x
+
+
+_Connector_ is server-side script (PHP, Python). _Client_ is user-side script witch works in a browser (JavaScript). When user makes any actions with files _client_ sends request to the server (_connector_) and gets response. _Connector_ receive data from _client_ using GET or POST (only when _upload_ and _edit_) request. _Connector_ always return "JSON":http://www.json.org/ object to _client_.
+
+Only always required parameter for connector is *cmd* - name of the [[Client-Server_Protocol_EN#Command-list|command]]: @http://localhost/connector.php?cmd=open@
+
+General parameters often used when sending request to connector:
+* *current* : (String) hash from the path of a current working directory
+* *target* : (String) hash from the path to a file that take action
+* *targets* : (Array) array of hashes of files/directories which take action
+
+For any command request connector can send next parameters:
+* *error* : (String) string containing error message
+* *errorData* : (Object) object with non-fatal errors, keys - filenames, values - error message
+* *select* : (Array) array of hashes of files/directories which will be selected after action by client (upload, mkdir, mkfile и т.д.)
+* *debug* : (Object) object contains debug information
+
+Commands of client not always match connector commands:
+* *reload*, *back* client commands use connector command *open*
+* *list*, *icons*, *quicklook*, *copy*, *cut* client commands work without request to connector
+
+Any connector command which get invalid argument from client stops it execution and returns *error* message, except *open* command which returns error message and contents ot root directory.
+
+*Important!* paths to files are not send in plain text, they are encoded using hash function from path (md5 or any other hash-function).
+
+h3. File manager initialization
+
+Arguments sent by client to connector (client -> server):
+* *cmd* : open
+* *init* : true
+* *tree* : true
+
+Example: @http://localhost:8001/~troex/cgi/connector.py?cmd=open&init=true&tree=true@
+
+Response (server -> client): see [[Client-Server_Protocol_EN#open|open]] command description, additionally response contains:
+
+* *disabled* : (Array) list of disabled commands
+* *params*: (Object) 
+** *dotFiles* : (Boolean) allow hidden files begining with dot
+** *uplMaxSize* : (String) max upload size (example: *128M*)
+** *archives* : (Array) list of mime-type archives which can be created by connector
+** *extract* : (Array) list of mime-type archives which connector can extract
+** *url* : (String) URL where file root is located
+
+Example of correct answer:
+
+!elFinder-init.png!
+
+JSON:
+<pre><code class="javascript">
+{
+    "cwd": {
+        "name"  : "Home",
+        "hash"  : "b4473c8c08d1d499ecd7112f3398f125",
+        "rel"   : "Home",
+        "date"  : "30 Jan 2010 14:25",
+        "mime"  : "directory",
+        "size"  : 0,
+        "read"  : true,
+        "write" : true,
+        "rm"    : false
+    },
+    "cdc": [
+    {
+        "name"  : "test",
+        "hash"  : "ac4b61565950a73395c871f9c3fc7362",
+        "date"  : "Today 14:11",
+        "mime"  : "directory",
+        "size"  : 102,
+        "read"  : true,
+        "write" : true,
+        "rm"    : true
+    },
+    {
+        "name"  : "link to README", 
+        "hash"  : "4fc059e61577f0267fbd6c1c5bafb1b4", 
+        "url"   : "http://localhost:8001/~troex/git/elfinder/files/wiki/README.txt", 
+        "date"  : "Today 16:50", 
+        "mime"  : "text/plain", 
+        "size"  : 10, 
+        "read"  : true, 
+        "write" : true, 
+        "rm"    : true, 
+        "link"  : "8d331825ebfbe1ddae14d314bf81a712", 
+        "linkTo": "Home/README.txt", 
+        "parent": "b4473c8c08d1d499ecd7112f3398f125"
+    }, 
+    {
+        "name"  : "logo.png", 
+        "hash"  : "a696323d7fd86513754004ba8bc12967", 
+        "url"   : "http://localhost:8001/~troex/git/elfinder/files/wiki/logo.png", 
+        "date"  : "11 Nov 2009 21:57", 
+        "mime"  : "image/png", 
+        "size"  : 18782, 
+        "read"  : true, 
+        "write" : true, 
+        "rm"    : true,
+        "resize": true,      
+        "dim"   : "200x150",
+        "tmb"   : "http://localhost:8001/~troex/git/elfinder/.tmb/a696323d7fd86513754004ba8bc12967.png"
+    }, 
+    {
+        "name"  : "README.txt",
+        "hash"  : "8d331825ebfbe1ddae14d314bf81a712",
+        "url"   : "http://localhost:8001/~troex/git/elfinder/files/wiki/README.txt",
+        "date"  : "Today 14:25",
+        "mime"  : "text/plain",
+        "size"  : 1171,
+        "read"  : true,
+        "write" : true,
+        "rm"    : true
+    }
+    ],
+    "tree": {
+        "name"  : "Home",
+        "hash"  : "b4473c8c08d1d499ecd7112f3398f125",
+        "read"  : true,
+        "write" : true,
+        "dirs"  : [
+        {
+            "name"  : "test",
+            "hash"  : "ac4b61565950a73395c871f9c3fc7362",
+            "read"  : true,
+            "write" : true,
+            "dirs"  : [
+            {
+                "name"  : "test2",
+                "hash"  : "b3615611cf9f8f6a8821ef20eda450b5",
+                "read"  : true,
+                "write" : true,
+                "dirs"  : []
+            }
+            ]
+        }
+        ],
+    },
+    "disabled"  : [],
+    "params"    : {
+        "url"        : "http://localhost:8001/~troex/git/elfinder/files/wiki",
+        "dotFiles"   : true,
+        "uplMaxSize" : "15M",
+        "extract"    : [
+            "application/x-7z-compressed",
+            "application/x-tar",
+            "application/x-gzip",
+            "application/x-bzip2",
+            "application/zip"
+        ],
+        "archives"   : [
+            "application/x-7z-compressed",
+            "application/x-tar",
+            "application/x-gzip",
+            "application/x-bzip2",
+            "application/zip"
+        ]
+    }
+}
+</code></pre>
+
+h3. Command list
+
+*open* - open directory or send file to browser
+*mkdir* - create new directory
+*mkfile* - create new text file
+*rename* - rename directory or file
+*upload* - upload files
+*ping* - service command, needed for Safari (file upload)
+*paste* - make a copy or move files/directories to selected destination
+*rm* - delete files/directories
+*duplicate* - duplicate file/directory
+*read* - get text file content
+*edit* - save text file content
+*extract* - extract archive
+*archive* - compress files/directories into archive
+*tmb* - create thumbnails for images that don't have them
+*resize* - resize image
+
+h3. Command description
+
+h4. open
+
+Open directory or send file to browser.
+
+1. Directory open
+
+Arguments:
+* *cmd* : open
+* *target* : hash of directory to open
+* *tree* : Optional argument, if set additionally include file tree in response
+
+Response must contain (Object) _cwd_ and (Array) _cdc_, additionally can contain (Object) _tree_ and/or (Boolean) _tmb_, example:
+<pre><code class="javascript">
+{
+    "cwd" : { // (Object) Current Working Directory - information about current directory
+        "name"  : "Home",                             // (String)  directory name
+        "hash"  : "b4473c8c08d1d499ecd7112f3398f125", // (String)  hash from absolute path to current dir
+        "mime"  : "directory",                        // (String)  always set to "directory"
+        "rel"   : "Home",                             // (String)  relative path to current directory
+        "size"  : 0,                                  // (Number)  directory size in bytes
+        "date"  : "30 Jan 2010 14:25",                // (String)  modification time (mtime)
+        "read"  : true,                               // (Boolean) read access
+        "write" : true,                               // (Boolean) write access
+        "rm"    : false                               // (Boolean) delete access
+    },
+    "cdc" : [ // (Array) (of Objects) Current Directory Content - info about current dir content
+    {
+        "name"  : "link to README",                   // (String)  file/dir name
+        "hash"  : "4fc059e61577f0267fbd6c1c5bafb1b4", // (String)  hash
+        "url"   : "http://localhost:8001/~troex/git/elfinder/files/wiki/README.txt", // (String) URL
+        "date"  : "Today 16:50",                      // (String)  modification time (mtime)
+        "mime"  : "text/plain",                       // (String)  MIME-type of file or "directory"
+        "size"  : 10,                                 // (Number)  file/dir size in bytes
+        "read"  : true,                               // (Boolean) read access
+        "write" : true,                               // (Boolean) write access
+        "rm"    : true,                               // (Boolean) delete access
+        "link"  : "8d331825ebfbe1ddae14d314bf81a712", // (String)  only for links, hash of file to
+                                                      //           which point link
+        "linkTo": "Home/README.txt",                  // (String)  only for links, relative path to
+                                                      //           file on which points links
+        "parent": "b4473c8c08d1d499ecd7112f3398f125", // (String)  only for links, hash of directory
+                                                      //           in which is linked file is located
+        "resize": true,                               // (Boolean) only for images, if true will
+                                                      //           enable Resize contextual menu
+        "dim"   : "600x400",                          // (String)  only for images, dimension of image
+                                                      //           must be set if resize is set to true.
+        "tmb"   : "http://localhost:8001/~troex/git/elfinder/files/.tmb/4fc059e61577f0267fbd6c1c5bafb1b4.png"
+                                                      // (String) only for images
+                                                      // URL to thumbnail
+    },
+    {
+        // ...
+    }
+    ],
+    "tree" : { // (Object) directory tree. Optional parameter, only if "tree" was requested
+	"name"  : "Home",                             // (String)  dir name
+        "hash"  : "b4473c8c08d1d499ecd7112f3398f125", // (String)  hash
+        "read"  : true,                               // (Boolean) read access
+        "write" : true,                               // (Boolean) write access
+        "dirs"  : [                                   // (Array) (of Objects) array of child directories
+        {
+            "name"  : "test",
+            "hash"  : "ac4b61565950a73395c871f9c3fc7362",
+            "read"  : true,
+            "write" : true,
+            "dirs"  : [
+            {
+                // ...
+            },
+            {
+                // ...
+            }
+            ]
+        }
+    },
+    "tmb" : true // (Boolean) Optional parameter, if true, will cause client to initiate _tmb_ commands.
+
+}
+</code></pre>
+
+* Important!* if invalid *target* argument was requestd, connector will root directory content (_cdc, cdw_) and error message (_error_).
+
+2. File open (send file contents to browser).
+
+Аргументы:
+* *cmd* : open
+* *target* : hash of file
+* *current* : hash of current directory where file is located
+
+Response:
+
+File must be send to browser with valid headers.
+
+
+h4. mkdir
+
+Create new directory.
+
+Arguments:
+* *cmd* : mkdir
+* *current* : hash of current directory where new directory will be created
+* *name* : name of new directory
+
+Response: [[Client-Server_Protocol_EN#open|open]] with directory _tree_ and *select* - hash of new directory
+
+<pre><code class="javascript">
+{
+    // open
+    "cwd"   : {
+        // ...
+    },
+    "cdc"   : [
+        // ...
+    ],
+    "tree"  : {
+        // ...
+    },
+    "select": [ "ac4b61565950a73395c871f9c3fc7362" ] // (String) hash of new directory
+}
+</code></pre>
+
+
+h4. mkfile
+
+Create new text file.
+
+Arguments:
+* *cmd* : mkfile
+* *current* : hash of current directory where new file will be created
+* *name* : name of new file
+
+Response: [[Client-Server_Protocol_EN#open|open]] and *select* - hash of new file
+
+h4. rename
+
+Rename file/directory.
+
+Arguments:
+* *cmd* : rename
+* *current* : hash of directory where file is located
+* *target* : hash of file/directory which to rename
+* *name* : new name
+
+Response: [[Client-Server_Protocol_EN#open|open]] (if directory was renamed then return open with _tree_) and *select* - hash of renamed file/directory
+
+h4. upload
+
+File upload.
+
+Arguments (send using POST):
+* *cmd* : upload
+* *current* : hash of directory where to upload files
+* *upload* : array of files to upload (_upload[]_)
+
+Response:
+
+1. If no files where uploaded return:
+<pre><code class="javascript">
+{
+    "error" : "Unable to upload files"
+}
+</code></pre>
+
+2. If at least one file was uploaded response with [[Client-Server_Protocol_EN#open|open]] and *select*. If some files failed to upload append *error* and *errorData*:
+
+<pre><code class="javascript">
+{
+    // open
+    "select"    : [ "8d331825ebfbe1ddae14d314bf81a712" ], // (Array)  array of hashes of files that were uploaded
+    "error"     : "Some files was not uploaded",          // (String) return if not all files where uploaded
+    "errorData" : {                                       // (Object) warnings which files were not uploaded
+        "some-file.exe" : "Not allowed file type"         // (String) "file name": "error"
+    }
+}
+</code></pre>
+
+h4. ping
+
+Service command needed to workaround Safari bug while uploading http://www.webmasterworld.com/macintosh_webmaster/3300569.htm
+
+Arguments:
+* *cmd* : ping
+
+Response: send empty page with headers @Connection: close@
+
+h4. paste
+
+Copy or move file/directory.
+
+Arguments:
+* *cmd* : paste
+* *src* : hash of source directory where files/directories which to copy is located 
+* *dst* : hash of destination directory where to copy 
+* *targets* : array of hashes copied files/directories
+* *cut* : _1_ if you move or not set if copy
+
+Response:
+If copy/move was successful response [[Client-Server_Protocol_EN#open|open]] with file tree. If some files/directories were not copied or moved than add *error* and *errorData* to response.
+
+*Important!* Command must stop execution if any error occurred. It is not allowed to rewrite files/directories with the same names.
+
+h4. rm
+
+Delete file or directory (recursive).
+
+Arguments:
+* *cmd* : rm
+* *current* : hash of directory from where to delete
+* *targets* : array of hashes of files/directories to delete
+
+Response: [[Client-Server_Protocol_EN#open|open]] with directory tree, on errors add *error* and *errorData*.
+
+h4. duplicate
+
+Create copy of file/directory. Name of the copy must be unique and formed next way (*basename + " copy _NUM_" + ext*):
+* readme.txt
+* readme copy.txt
+* readme copy 1.txt
+* readme copy 2.txt
+
+Arguments:
+* *cmd* : duplicate
+* *current* : hash of directory where to make a copy
+* *target* : hash of file/directory which to copy
+
+Response: [[Client-Server_Protocol_EN#open|open]] (if directory was duplicated response open with tree), *select* - hash of duplicated object.
+
+h4. read
+
+Read text file and response with its contents.
+
+Arguments:
+* *cmd* : read
+* *current* : hash of directory in which file is located
+* *target* : hash of the file
+
+Response: *content* - content of the file
+
+<pre><code class="javascript">
+{
+    "content": "Hello world!" // (String) file content 
+}
+</code></pre>
+
+h4. edit
+
+Save submitted text to file.
+
+Arguments (send using POST):
+* *cmd* : edit
+* *current* : hash of directory where to save file
+* *target* : hash of file in which content will be saved
+* *content* : new content of the file
+
+Response: *file* - object the same as _cdc_ object in [[Client-Server_Protocol_EN#open|open]] command
+<pre><code class="javascript">
+{
+    "file" : {
+        "name"  : "README.txt",
+        "hash"  : "8d331825ebfbe1ddae14d314bf81a712",
+        "url"   : "http://localhost:8001/~troex/git/elfinder/files/wiki/README.txt",
+        "date"  : "Today 14:25",
+        "mime"  : "text/plain",
+        "size"  : 1171,
+        "read"  : true,
+        "write" : true,
+        "rm"    : true
+    }
+}
+</code></pre>
+
+h4. extract
+
+Extract archive.
+
+Arguments:
+* *cmd* : extract
+* *current* : hash of directory where archive is located
+* *target* : hash of archive
+
+Response: [[Client-Server_Protocol_EN#open|open]] with directory tree
+
+h4. archive
+
+Create archive from files/directories.
+
+Arguments:
+* *cmd* : archive
+* *type* : mime-type of archive to create
+* *current* : hash of directory where files/directories that we add to archive is located
+* *targets* : array of hashes of files/directories to add to archive
+
+Response: [[Client-Server_Protocol_RU#open|open]], *select* - hash of new archive
+
+h4. tmb
+
+Background command. Creates thumbnails for images that don't have them yet. Amount of thumbnails to create per request is configured in [[Connector_Configuration_EN|connector]] with option _tmbAtOnce_. By default - 5.
+
+Arguments:
+* *cmd* : tmb
+* *current* : hash of directory where images don't have thumbnails yet
+
+Response:
+<pre><code class="javascript">
+{
+    "current": "b4473c8c08d1d499ecd7112f3398f125", // (String) hash of directory for which thumbnails were created
+    "images" : {                                   // (Object)
+        "a696323d7fd86513754004ba8bc12967":        // (String) hash of image path
+            "http://localhost:8001/~troex/git/elfinder/files/.tmb/a696323d7fd86513754004ba8bc12967.png"
+                                                   // (String) thumbnail URL
+    }, 
+    "tmb": true  // (Boolean) true if more thumbnails can be created in current directory
+                 //           or not set if all images have thumbnails
+}
+</code></pre>
+
+h4. resize
+
+Resize image.
+
+Arguments:
+* *cmd* : resize
+* *current* : hash of directory where image is located
+* *target* : hash of image path
+* *width* : new width for image
+* *height* : new height for image
+
+Response: [[Client-Server_Protocol_EN#open|open]], *select* - hash of image path. 
+
+In order for the contextual menu _Resize_ to appear for a given file, its _cdc_ entry must contain both _resize_ and _dim_.  _resize_ must be set to _true_ and _dim_ must be a string containing the file's width and height (eg. "600x400"). If _resize_ is specified without _dim_ the contextual menu will appear, but will not function correctly. 

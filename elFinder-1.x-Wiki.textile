@@ -53,3 +53,115 @@ h3. Initialize file manager
 </code></pre>
 
 
+h2. Hotkeys
+
+|_.PC|_.Mac|_.Action|
+|Ctrl+A|Cmd+A|Select all files|
+|Ctrl+C|Cmd+C|Copy|
+|Ctrl+X|Cmd+X|Cut|
+|Ctrl+V|Cmd+V|Paste|
+|Delete|Cmd+Backspace|Remove selected files|
+|Ctrl+I|Cmd+I|Selected files or current directory info|
+|Ctrl+N|Cmd+N|Create new directory|
+|Ctrl+U|Cmd+U|Open upload files form|
+|\2.Enter|Open selected file/folder|
+|\2.Space|Open/close QuickLook window|
+|\2.Left or Up|Select previous file|
+|\2.Righr or Down|Select next file|
+|\2.Ctrl+Right|Open selected file/folder|
+|\2.Ctrl+Left|Return into previous folder|
+|\2.Shift+Arrows|Set/Unset files selection|
+|\2.Drag|Move|
+|\2.Darg+Shift|Copy|
+|\2.Ctrl+Click|Set/Unset files selection|
+|\2.F2|Rename|
+
+
+h2. Client Configuration
+
+elFinder can be configured in different ways:
+
+1. during initialization:
+<pre><code class="javascript">$(selector).elfinder({
+  option1: value1,
+  option2: value2
+})</code></pre>
+
+2. before initialization and after elFinder files include (you can configure all options this way):
+<pre><code class="javascript">
+var opts = {
+  option1: value1,
+  option2: value2,
+  option3: value3
+}
+elFinder.prototype.options = $.extend({}, elFinder.prototype.options, opts)
+</code></pre>
+
+or just some options:
+
+<pre><code class="javascript">elFinder.prototype.options.option1 = value1;</code></pre>
+
+h3. Options
+
+|_.option|_.type|_.description|
+|url|String|connector URL. The only required option|
+|lang|String|Interface language. Require to include file _js/i18n/elfinder.LANG.js_, where _LANG_ is two-letter language code, for example _ru_|
+|cssClass|String|Additional CSS class for container|
+|wrap|Integer|Number of symbols to show in a row when splitting long filenames in "icons" view. By default - *14*. Do not split log filenames - *0*|
+|places|String|Folder name for "favorites". Can be localized. By default - *Places*. You can set this to empty string *""* to disable "favorites"|
+|placesFirst|Boolean|Place "favorites" before file tree in navigation panel. By default - *true*|
+|editorCallback|Function or null|Callback function for WYSIWYG editor (CKEditor, TinyMCE, elRTE etc...). This function will get argument (String) - URL of selected file|
+|cutURL|String|Cut string from the URL when calling editorCallback, to cut base url use special value *root*|
+|closeOnEditorCallback|Boolean|Close elFinder after calling editorCallback? By default - *true*. (useless for CKEditor, TinyMCE)|
+|view|String|Default directory view. Possible values: *icons*, *list*. By default - *icons*|
+|width|Integer or String|Width of file manager. By default not set, but takes value from CSS file source:src/css/elfinder.css|
+|height|Integer|Height of file manager. By default not set, also can be set in CSS|
+|disableShortcuts|Boolean|Disable shortcut keys (except arrows and space). By default - *false*|
+|rememberLastDir|Boolean|Open last visited directory after page reload or after browser restart|
+|cookie|Object|Set cookie (stores current view, last visited directory, "favorites"). By default - *{expires : 30, domain  : '', path    : '/', secure  : false}*|
+|toolbar|Array|Groups of icons in toolbar. By default - all available buttons/commands. For more info visit docs|
+|contextmenu|Object|Contents of context menu. By default - all available commands. For more info visit docs|
+|dialog|Object|jQueryUI dialog options with which elFinder will be opened. If docked == true - elFinder will be opened with "undock" feature (make it dialog window)|
+|docked|Boolean|Allow "undock" feature (can be refered in docks as "docked mode")|
+|autoReload|Integer|Amount of munites after which to update current directory contents. By default - *0* (disabled)|
+
+h3. Toolbar
+
+By default all buttons/commands are present in toolbar. If command is disabled in connector button wouldn't show in toolbar, even if it is configured in client.
+
+Option *toolbar* (Array) groups
+Опция *toolbar* (Array) - two-dimensional array. First level - of icons, groups are visualy seperated in toolbar. Second level - buttons inside group. Groups of icons and icons in group will be shown in the same order as in config.
+
+List of all available buttons: _back, reload, open, select, quicklook, info, rename, copy, cut, paste, rm, mkdir, mkfile, upload, duplicate, edit, archive, extract, resize, icons, list, help._
+
+Example:
+<pre><code class="javascript">
+$(selector).elfinder({
+  toolbar : [
+    ['back', 'reload'],
+    ['select', 'open'],
+    ['mkdir', 'mkfile', 'upload']
+  ],
+  ...
+})
+</code></pre>
+
+
+h3. Context menu
+
+Context menu can be redefined by option *contextmenu* (Object).
+
+Example:
+<pre><code class="javascript">
+$(selector).elfinder({
+  contextmenu : {
+    // Commands that can be executed for current directory
+    cwd : ['reload', 'delim', 'mkdir', 'mkfile', 'upload', 'delim', 'paste', 'delim', 'info'], 
+    // Commands for only one selected file
+    file : ['select', 'open', 'delim', 'copy', 'cut', 'rm', 'delim', 'duplicate', 'rename'], 
+    // Coommands for group of selected files
+    group : ['copy', 'cut', 'rm', 'delim', 'archive', 'extract', 'delim', 'info'] 
+  },
+  ...
+}) 
+</code></pre>

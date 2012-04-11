@@ -78,7 +78,8 @@ $opts = array(
 
 
 ## roots
-Array of arrays with per root settings. This is the only required option.
+Array of arrays with per root settings. This is the only required option.  
+[[Multiple Roots]]
 
 **Data type:** array  
 **Default value:** `array()`  
@@ -227,7 +228,8 @@ Open this path on initial request instead of root path
 
 <a name="URL"></a>
 ## URL
-URL that points to `path` directory (also called 'root URL'). If not set client will not see full path to files (replacement for old `fileURL` option), also all files downloads will be handled by connector.
+URL that points to `path` directory (also called 'root URL'). If not set client will not see full path to files (replacement for old `fileURL` option), also all files downloads will be handled by connector.  
+[[Disable real file path from being shown]]
 
 **Data type:** string  
 **Default value:** `''`
@@ -402,7 +404,7 @@ Default file/directory permissions. Setting `hidden`, `locked` here - take no ef
 
 <a name="attributes"></a>
 ## attributes
-File permission attributes
+File permission attributes. [[Simple file permissions control]]
 
 **Data type:** array  
 **Default value:** `array()`

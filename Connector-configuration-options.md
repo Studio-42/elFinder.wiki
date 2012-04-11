@@ -380,7 +380,7 @@ Mimetypes not allowed to upload. Same values accepted as in `uploadAllow`
 
 <a name="uploadOrder"></a>
 ## uploadOrder
-Order to proccess `uploadAllow` and `uploadDeny` options. Logic is the same as Apache web server options `Allow, Deny, Order` http://httpd.apache.org/docs/2.2/mod/mod_authz_host.html#order
+Order to proccess `uploadAllow` and `uploadDeny` options. Logic is the same as Apache web server options `Allow, Deny, Order` [http://httpd.apache.org/docs/2.2/mod/mod_authz_host.html#order](http://httpd.apache.org/docs/2.2/mod/mod_authz_host.html#order)
 
 **Data type:** array  
 **Default value:** `array('deny', 'allow')`

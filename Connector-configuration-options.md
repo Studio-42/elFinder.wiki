@@ -117,6 +117,7 @@ See more options below
 
 # Root options
 
+* [driver](#wiki-driver) - Volume driver  
 * [path](#wiki-path) - Root directory path  
 * [startPath](#wiki-startPath) - Open this path on initial request instead of root path  
 * [URL](#wiki-URL) - URL that points to `path` directory (also called 'root URL')  
@@ -153,6 +154,14 @@ See more options below
 * [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
+
+
+<a name="driver"></a>
+## driver
+Volume driver. Set storage engine for current root, can be one of `LocalFileSystem`, `MySQL`, `FTP`
+
+**Data type:** string  
+**Default value:** `'LocalFileSystem'`
 
 
 <a name="path"></a>
@@ -458,3 +467,45 @@ Manual config for archivers. Leave empty for auto detect
 
 **Data type:** array  
 **Default value:** `array()`
+
+
+# Volume driver specific options
+
+
+
+## MySQL
+
+```
+array(
+    'driver'        => 'MySQL',
+    'host'          => 'localhost',
+    'socket'        => '/tmp/mysql.sock',
+    'user'          => 'eluser',
+    'pass'          => 'elpass',
+    'db'            => 'elfinder',
+    'files_table'   => 'elfinder_file',
+    'path'          => 1,
+    'tmpPath'       => '/tmp'
+)
+```
+
+
+## FTP
+
+```
+array(
+    'driver'        => 'FTP',
+    'host'          => 'localhost',
+    'user'          => 'eluser',
+    'pass'          => 'elpass',
+    'port'          => 21,
+    'mode'          => 'passive',
+    'path'          => '/',
+    'timeout'       => 10,
+    'owner'         => true,
+    'tmbPath'       => '',
+    'tmpPath'       => '',
+    'dirMode'       => 0755,
+    'fileMode'      => 0644
+)
+```

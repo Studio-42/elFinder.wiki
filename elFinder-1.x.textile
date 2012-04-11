@@ -1,3 +1,5 @@
+h1. elFinder 1.x Wiki
+
 *This page contains all wiki information about elFinder 1.x version which is now deprecated* 
 
 h2. Install

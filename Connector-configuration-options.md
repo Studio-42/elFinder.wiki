@@ -187,10 +187,6 @@ Root `path` alias for volume root. If not set will use directory name of `path`
 **Default value:** `''`
 
 
-**Data type:** undefined  
-**Default value:** `undefined`
-
-
 <a name="mimeDetect"></a>
 ## mimeDetect
 Method to detect files mimetypes. Can be `auto`, `internal`, `finfo`, `mime_content_type`
@@ -443,6 +439,9 @@ File modification time format
 <a name="cryptLib"></a>
 ## cryptLib
 Library to crypt/uncrypt files names (not implemented yet)
+
+**Data type:** undefined  
+**Default value:** `undefined`
 
 
 <a name="archiveMimes"></a>

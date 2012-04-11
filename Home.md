@@ -31,4 +31,4 @@ _Feel free to help us by populating this wiki._
 * [[Adding file description to Properties dialog]]
 
 ## elFinder 1.x (old version)
-elFinder 1.x wiki is still available [from here](http://elrte.org/redmine/projects/elfinder/wiki).
+[[elFinder 1.x]] wiki is still available

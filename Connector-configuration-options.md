@@ -90,38 +90,24 @@ Array of arrays with per root settings. This is the only required option.
 $opts = array(
     'roots'  => array(
         array(
-            'driver'     => 'LocalFileSystem',
-            'path'       => '/path/to/files/',
-            'startPath'  => '/path/to/files/test',
-            'URL'        => 'http://localhost/to/files/'
-            'alias'      => 'Home',
-            'mimeDetect' => 'internal',
-            'imgLib'     => 'gd',
-            'tmbPath'    => 'thumbnails',
-            'tmbCrop'    => false,
-            'defaults'   => array('read' => false, 'write' => true),
-            'attributes' => array(
-                array( // hide readmes
-                    'pattern' => '/README/',
-                    'read' => false,
-                    'write' => false,
-                    'hidden' => true,
-                    'locked' => false
-                ),
-                array( // restrict access to png files
-                    'pattern' => '/\.png$/',
-                    'write' => false,
-                    'locked' => true
-                )
-            ),
+            'driver' => 'LocalFileSystem',
+            'path'   => '/path/to/files/',
+            'URL'    => 'http://localhost/to/files/'
         ),
-        array( // another root
+        array(
             'driver' => 'MySQL',
             'host'   => 'localhost',
             'user'   => 'eluser',
             'pass'   => 'elpass',
             'db'     => 'elfinder'
             'path'   => 1,
+        ),
+        array(
+            'driver' => 'FTP',
+            'host'   => '192.168.1.1',
+            'user'   => 'eluser',
+            'pass'   => 'elpass',
+            'path'   => '/'
         )
     )
 );
@@ -168,6 +154,51 @@ See more options below
 * [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
+
+## General usage example
+
+```php
+<?php
+
+$opts = array(
+    'roots'  => array(
+        array(
+            'driver'     => 'LocalFileSystem',
+            'path'       => '/path/to/files/',
+            'startPath'  => '/path/to/files/test',
+            'URL'        => 'http://localhost/to/files/'
+            'alias'      => 'Home',
+            'mimeDetect' => 'internal',
+            'imgLib'     => 'gd',
+            'tmbPath'    => 'thumbnails',
+            'tmbCrop'    => false,
+            'defaults'   => array('read' => false, 'write' => true),
+            'attributes' => array(
+                array( // hide readmes
+                    'pattern' => '/README/',
+                    'read' => false,
+                    'write' => false,
+                    'hidden' => true,
+                    'locked' => false
+                ),
+                array( // restrict access to png files
+                    'pattern' => '/\.png$/',
+                    'write' => false,
+                    'locked' => true
+                )
+            ),
+        ),
+        array( // another root
+            'driver' => 'MySQL',
+            'host'   => 'localhost',
+            'user'   => 'eluser',
+            'pass'   => 'elpass',
+            'db'     => 'elfinder'
+            'path'   => 1,
+        )
+    )
+);
+```
 
 
 <a name="driver"></a>

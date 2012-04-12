@@ -1,4 +1,4 @@
-It is possible to use newer elFinder 2.x UI part (JavaScript) with old elFinder 1.x connector.
+elFinder 2.x connector uses new JSON protocol but it is still possible to use new elFinder 2.x UI part (JavaScript) with old elFinder 1.x connector through proxy transport class.
 
 Backward compatibility was tested with next connectors:
 

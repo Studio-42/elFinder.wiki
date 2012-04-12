@@ -10,13 +10,13 @@ Backward compatibility was tested with next connectors:
 
 Download and extract elFinder 2.x, make changes to `elfinder.html` as described below:
 
-1. Include special proxy class
+### 1. Include special proxy class
 
 ```html
 <script src="js/proxy/elFinderSupportVer1.js" type="text/javascript" charset="utf-8"></script>
 ```
 
-2. Define `transport` option and point `url` to elFinder 1.x connector:
+### 2. Define `transport` option and point `url` to elFinder 1.x connector:
 
 ```javascript
 $().ready(function() {

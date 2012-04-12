@@ -227,7 +227,7 @@ $.each(disabled, function(i, cmd) {
 });
 
 var options = {
-	url  : 'php/connector.php',
+	url : 'php/connector.php',
 	commands : myCommands
 }
 ```

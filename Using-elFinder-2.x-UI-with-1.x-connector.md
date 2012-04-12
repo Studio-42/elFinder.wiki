@@ -15,7 +15,8 @@ Download and extract elFinder 2.x, make changes to `elfinder.html` as described 
 ```html
 <script src="js/proxy/elFinderSupportVer1.js" type="text/javascript" charset="utf-8"></script>
 ```
-1. Define `transport` option and point `url` to elFinder 1.x connector:
+
+2. Define `transport` option and point `url` to elFinder 1.x connector:
 
 ```javascript
 $().ready(function() {

@@ -220,15 +220,15 @@ commands : [
 
 ```javascript
 // say you want to disable only a couple of commands
-var cmds = elFinder.prototype._options.commands;
+var myCommands = elFinder.prototype._options.commands;
 var disabled = ['extract', 'archive'];
 $.each(disabled, function(i, cmd) {
-	(idx = $.inArray(cmd, cmds)) !== -1 && cmds.splice(idx,1);
+	(idx = $.inArray(cmd, myCommands)) !== -1 && myCommands.splice(idx,1);
 });
 
 var options = {
 	url  : 'php/connector.php',
-	commands : cmds
+	commands : myCommands
 }
 ```
 

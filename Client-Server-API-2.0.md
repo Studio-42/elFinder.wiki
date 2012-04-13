@@ -146,15 +146,16 @@ Returns information about requested directory and its content, option can return
 Arguments:
 
 * **init** : (true|false|not set), optional parameter. Если == @true@, сообщает коннектору, что данный запрос - запрос инициализации и в возвращаемые данные будет включен массив @options@ и параметр @api@ (число или строка >= 2). Также этот параметр влияет на обработку параметра @target@ - хэш директории, содержимое, которой должно быть возвращено. Если @init == true@ и @target@ не установлен или такой директории не существует, то коннектор вернет данные для корневой директории тома по умолчанию. В противном случае - вернет ошибку "FIle not found".
-* **target** : (string), обязательный параметр. Хэш открываемой директории. Может быть не указан только если *init* == @true@
-* **tree** : (true|false), необязательный параметр. Если true, к возвращаемым данным будет добавлена информация о директориях всех томов начиная от корневых директорий на заданную в настройках тома глубину.
+* **target** : (string) Хэш открываемой директории. Required if init == false or not set
+* **tree** : (true|false), Optional. If true, response will contains roots directories subfolders trees.
 
 Answer:
 
-* **api** : (Number) Номер версии протокола, должно быть >= 2
+* **api** : (Number) Номер версии протокола, должно быть >= 2, ATTETION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - Информация о текущей директории. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **files** : (Array) Массив объектов - файлов в текущей директории. Если аргумент *tree* == true, то добавляются папки из дерева директорий на заданную глубину. Порядок файлов роли не играет.
 * **options** : (Object) Дополнительная информация о текущем томе и директории
+* **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
 
 ```javascript
 {

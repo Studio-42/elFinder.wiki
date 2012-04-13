@@ -245,6 +245,7 @@ h3. ls
 Ответ: 
 * *list* : (Array) Files list.
 
+---
 
 h3. mkdir
 

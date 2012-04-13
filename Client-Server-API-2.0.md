@@ -151,24 +151,31 @@ Arguments:
 
 Answer:
 
-* **api** : (Number) Номер версии протокола, должно быть >= 2, ATTETION - return api ONLY for init request!
+* **api** : (Number) Номер версии протокола, должно быть >= 2, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - Информация о текущей директории. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **files** : (Array) Массив объектов - файлов в текущей директории. Если аргумент *tree* == true, то добавляются папки из дерева директорий на заданную глубину. Порядок файлов роли не играет.
-* **options** : (Object) Дополнительная информация о текущем томе и директории
+[[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
+* **options** : (Object) Дополнительная информация о текущем томе и директории
 
 ```javascript
 {
   options : {
-    "path"          : "files/folder42",                                 // (String) Путь к текущей директории
-    "url"           : "http://localhost/elfinder/files/folder42/",      // (String) URL текущей директории
-    "tmbURL"        : "http://localhost/elfinder/files/folder42/.tmb/", // (String) URL директории с превью файлов изображений
+    "path"          : "files/folder42",                                 // (String) Current folder path
+    "url"           : "http://localhost/elfinder/files/folder42/",      // (String) Current folder URL
+    "tmbURL"        : "http://localhost/elfinder/files/folder42/.tmb/", // (String) Thumbnails folder URL
     "separator"     : "/",                                              // (String) Разделитель пути для текущего тома
-    "disabled"      : [],                                               // (Array)  Список команд, отключеных для этого тома
+    "disabled"      : [],                                               // (Array) List of commands not allowed (disabled) on this volume
     "copyOverwrite" : 1,                                                // (Number) Разрешена или нет перезапись файлов с одинаковыми именами на текущем томе
     "archivers"     : {                                                 // (Object) Настройки архиваторов
-      "create"  : [],                                                   // (Array)  Список mime типов архивов, которые могут быть созданы
-      "extract" : []                                                    // (Array)  Список mime типов архивов, которые могут быть распакованы
+      "create"  : [
+        0 : "application/x-tar",
+        1 : "application/x-gzip"
+      ],                                                   // (Array)  Список mime типов архивов, которые могут быть созданы
+      "extract" : [
+        0 : "application/x-tar",
+        1 : "application/x-gzip"
+      ]                                                    // (Array)  Список mime типов архивов, которые могут быть распакованы
     }
   }
 }
@@ -191,6 +198,9 @@ Answer:
         "imgLib"     : "gd"                // (String) Библиотека для работы с изображениями
       }
 
+    ],
+    "mountErrors" : [                      // (Array) List of errors for not mounted volumes
+      0 : "Root folder has not read and write permissions."
     ]
   }
 }
@@ -198,34 +208,32 @@ Answer:
 
 h3. file
 
-Вывести файл в браузер.
-Аргументы:
+Output file into browser.
+Arguments:
 * *cmd* : file
-* *target* : hash файла,
-* *download* : Послать заголовок, чтобы браузер предложил сохранить файл на диск
+* *target* : file's hash,
+* *download* : Send headers to force download file instead of open it in browser.
 
-Ответ: 
-Содержимое файла будет ввыведено в браузер
 
 h3. tree
 
-Вернуть дочерние директории на заданную в опциях коннектора глубину
-Аргументы:
+Return folder's subfolders on required (in connector options) deep.
+Arguments:
 * *cmd* : tree
-* *target* : hash родительской директории,
+* *target* : folder's hash
 
-Ответ: 
-* *tree* : (Array) Массив дочерних директорий. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
+Response: 
+* *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
 
 h3. parents
 
-Вернуть все родительские директории и их прямых потомков.
-Аргументы:
+Return all parents folders and its subfolders on required (in connector options) deep.
+Arguments:
 * *cmd* : parents
-* *target* : hash дочерней директории,
+* *target* : folder's hash,
 
 Ответ: 
-* *tree* : (Array) Массив директорий. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
+* *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
 
 h3. ls
 
@@ -235,7 +243,7 @@ h3. ls
 * *target* : hash директории,
 
 Ответ: 
-* *list* : (Array) Список имен файлов
+* *list* : (Array) Files list.
 
 
 h3. mkdir

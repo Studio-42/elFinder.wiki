@@ -115,25 +115,26 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 * **open** - open directory
 * **file** - output file contents to the browser (download)
-* **tree**  - add to return child directories (not a command but option? **todo**)
-* **parents** - add to return parent directories (not a command but option? **todo**)
-* **ls** - list files in directory (not a command but option? **todo**)
+* **tree**  - return child directories
+* **parents** - return parent directories and its childs
+* **ls** - list files in directory
 * **tmb** - create thumbnails for selected files
-* **size** - return size for selected files
+* **size** - return size for selected files or total folder(s) size
 * **dim** - return image dimensions
 * **mkdir** - create directory
 * **mkfile** - create text file
 * **rm** - delete file
 * **rename** - rename file
 * **duplicate** - create copy of file
-* **paste** - copy or more files
+* **paste** - copy or move files
 * **upload** - upload file
 * **get** - return text file contents
 * **put** - save text file
 * **archive** - create archive
 * **extract** - extract archive
 * **search** - search for files
-* **info** - return info for selected files
+* **info** - return info for files. (used by client "places" ui)
+* **resize** - modify image file (resize/crop/rotate)
 
 
 ## Command description

@@ -9,7 +9,7 @@ $('selector').elrte({
         getfile: {
           oncomplete: 'destroy' // destroy elFinder after file selection
         }
-      }
+      },
       getFileCallback: callback // pass callback to file manager
     });
   }
@@ -30,7 +30,7 @@ $('selector').elrte({
           getfile: {
             oncomplete : 'close' // close/hide elFinder
           }
-        }
+        },
         getFileCallback: callback // pass callback to file manager
       });
     } else {

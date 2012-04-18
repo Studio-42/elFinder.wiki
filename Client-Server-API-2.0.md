@@ -135,6 +135,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **search** - search for files
 * **info** - return info for files. (used by client "places" ui)
 * **resize** - modify image file (resize/crop/rotate)
+* **netmount** - mount network volume during user session. Only ftp now supports.
 
 
 ## Command description
@@ -157,6 +158,7 @@ Answer:
 [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
 * **options** : (Object) Дополнительная информация о текущем томе и директории
+* **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
 
 ```javascript
 {

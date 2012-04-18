@@ -467,3 +467,19 @@ h3. resize
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash пути изображения
 
 Чтобы была возможность изменять размер изображения, в _cdc_ записи файла должен быть указан параметр _resize_ и _dim_.  _resize_ должен быть установлен в _true_ и _dim_ содержать строку с размерами высоты и ширины (пр. "600x400"). Если _resize_ указан без _dim_ то диалог изменения размера не будет работать корректно.
+
+h3. netmount
+
+Mount network volume during user session.
+
+Arguments:
+* *protocol* : network protocol. Now only ftp supports. Required.
+* *host* : host name. Required.
+* *path* : root folder path.
+* *port* : port.
+* *user* : user name. Required.
+* *pass* : password. Required.
+* *alias* : mount point name. For future usage. Now not used on client side.
+* *options* : additional options for driver. For future usage. Now not used on client side.
+
+

@@ -26,21 +26,7 @@ CKEDITOR.editorConfig = function( config )
 
 ## Update the elFinder page being called by CKEditor
 
-Replace next code in `elfinder.html`
-
-```html
-<!-- elFinder initialization (REQUIRED) -->
-<script type="text/javascript" charset="utf-8">
-    $().ready(function() {
-        var elf = $('#elfinder').elfinder({
-            url : 'php/connector.php'  // connector URL (REQUIRED)
-            // lang: 'ru',             // language (OPTIONAL)
-        }).elfinder('instance');
-    });
-</script>
-```
-
-with this
+Edit `elfinder.html`, to get next code
 
 ```html
 <script type="text/javascript" charset="utf-8">
@@ -66,7 +52,6 @@ with this
     });
 </script>
 ```
-
 
 ### Discussion
 

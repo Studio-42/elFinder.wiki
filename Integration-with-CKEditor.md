@@ -26,7 +26,7 @@ CKEDITOR.editorConfig = function( config )
 
 ## Update the elFinder page being called by CKEditor
 
-Edit `elfinder.html`, to get next code
+Edit `elfinder.html` to get next code
 
 ```html
 <script type="text/javascript" charset="utf-8">

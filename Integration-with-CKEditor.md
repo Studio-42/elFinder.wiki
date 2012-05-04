@@ -1,8 +1,8 @@
-## Configure CKEditor to use the elFilemanager
+## Configure CKEditor to use the elFinder file manager
 
 You must tell CKEditor you where the file manager is.
 
-By code on the fly
+### Method 1 - during init
 
 ```javascript
 CKEDITOR.replace( 'editor1', {
@@ -11,7 +11,7 @@ CKEDITOR.replace( 'editor1', {
 });
 ```
 
-or by editing the `config.js` file
+### Method 2 - by editing the `config.js` file
 
 ```javascript
 CKEDITOR.editorConfig = function( config )
@@ -26,8 +26,9 @@ CKEDITOR.editorConfig = function( config )
 
 ## Update the elFinder page being called by CKEditor
 
-Replace this code
-```
+Replace next code in `elfinder.html`
+
+```html
 <!-- elFinder initialization (REQUIRED) -->
 <script type="text/javascript" charset="utf-8">
     $().ready(function() {
@@ -41,16 +42,16 @@ Replace this code
 
 with this
 
-```
+```html
 <script type="text/javascript" charset="utf-8">
-// Helper function to get parameters from the query string.
+    // Helper function to get parameters from the query string.
     function getUrlParam(paramName) {
         var reParam = new RegExp('(?:[\?&]|&amp;)' + paramName + '=([^&]+)', 'i') ;
         var match = window.location.search.match(reParam) ;
         
         return (match && match.length > 1) ? match[1] : '' ;
     }
-        
+
     $().ready(function() {
         var funcNum = getUrlParam('CKEditorFuncNum');
 

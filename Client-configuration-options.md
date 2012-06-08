@@ -342,7 +342,18 @@ For more info refer [[Client event API]].
 
 ```javascript
 handlers : {
-	upload : function(event) { console.log(event.data); },
+	// extract archive files on upload
+	upload : function(event, instance) {
+		var uploadedFiles = event.data.added;
+		var archives = ['application/zip', 'application/x-gzip', 'application/x-tar', 'application/x-bzip2'];
+		for (i in uploadedFiles) {
+			var file = uploadedFiles[i];
+			if (jQuery.inArray(file.mime, archives) >= 0) {
+				instance.exec('extract', file.hash);
+			}
+		}
+	},
+
 	open   : function(event) { console.log(event.data); }
 }
 ```

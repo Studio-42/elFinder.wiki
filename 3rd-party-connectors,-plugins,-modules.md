@@ -29,8 +29,10 @@ http://elfinderconnectornet.codeplex.com/
 https://github.com/alphalemon/ElFinderBundle
 
 
-**Yii framework**  
+**Yii framework**
+http://www.yiiframework.com/extension/ezzeelfinder  
 http://www.yiiframework.com/extension/elfinder-widget/
+
 
 
 **XOOPS module xelFinder**  

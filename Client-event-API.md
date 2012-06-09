@@ -13,7 +13,7 @@ $('selector').elfinder({
             console.log(event.data.selected); // selected files hashes list
         }
     }
-})
+});
 ``` 
 
 ### After elFinder init:

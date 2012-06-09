@@ -126,7 +126,7 @@ validName: /^[^\s]$/
 Default view mode. Can be `icons` and `list`.
 
 **Data type:** string  
-**Default value:** `icons`  
+**Default value:** `'icons'`  
 
 
 <a name="sort"></a>

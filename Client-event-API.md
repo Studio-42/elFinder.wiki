@@ -14,7 +14,7 @@ $('selector').elfinder({
         }
     }
 });
-``` 
+```
 
 ### After elFinder init:
 

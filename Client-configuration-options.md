@@ -19,6 +19,7 @@ $('#elfinder').elfinder(options);
 * [rememberLastDir](#wiki-rememberLastDir) - Remeber last opened dir to open it after reload or in next session  
 * [onlyMimes](#wiki-onlyMimes) - Display only certain files based on their mime type  
 * [validName](#wiki-validName) - Used to validate file names  
+* [defaultView](#wiki-defaultView) - Default view mode  
 * [sort](#wiki-sort) - How to sort files in a directory view  
 * [sortDirect](#wiki-sortDirect) - Sort order  
 * [width](#wiki-width) - The width of the elFinder main interface  
@@ -119,6 +120,13 @@ Used to validate file names. By default, no empty names or '..' allowed.
 // disable names with spaces
 validName: /^[^\s]$/
 ```
+
+<a name="defaultView"></a>
+## defaultView
+Default view mode. Can be `icons` and `list`.
+
+**Data type:** string  
+**Default value:** `icons`  
 
 
 <a name="sort"></a>

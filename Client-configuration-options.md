@@ -134,7 +134,7 @@ Default view mode. Can be `icons` and `list`.
 How to sort files in a directory view.
 
 **Data type:** string  
-**Default value:** `nameDirsFirst`  
+**Default value:** `'nameDirsFirst'`  
 **Available options:**  
 `'nameDirsFirst'` - sort by name, directory first  
 `'kindDirsFirst'` - sort by kind, name, directory first  

@@ -16,7 +16,7 @@ $('selector').elrte({
 });
 ```
 
-[Demo 1](http://jsbin.com/ezayif/2)
+[Demo 1](http://jsbin.com/otedag)
 
 ## Option 2 - Create dialog only once and reuse it if needed again
 

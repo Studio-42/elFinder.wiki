@@ -37,6 +37,7 @@ Send debug to client.
 **Default value:** `false`
 
 
+<a name="bind"></a>
 ## bind
 Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key => value)` pairs where:  
 `key` is a space separated list of actions to bind to;  

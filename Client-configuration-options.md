@@ -413,6 +413,12 @@ uiOptions : {
 	navbar : {
 		minWidth : 150,
 		maxWidth : 500
+	},
+
+	// current working directory options
+	cwd : {
+		// display parent directory in listing as ".."
+		oldSchool : false
 	}
 }
 ```

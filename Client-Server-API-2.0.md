@@ -146,15 +146,15 @@ Returns information about requested directory and its content, option can return
 
 Arguments:
 
-* **init** : (true|false|not set), optional parameter. Если == @true@, сообщает коннектору, что данный запрос - запрос инициализации и в возвращаемые данные будет включен массив @options@ и параметр @api@ (число или строка >= 2). Также этот параметр влияет на обработку параметра @target@ - хэш директории, содержимое, которой должно быть возвращено. Если @init == true@ и @target@ не установлен или такой директории не существует, то коннектор вернет данные для корневой директории тома по умолчанию. В противном случае - вернет ошибку "FIle not found".
-* **target** : (string) Хэш открываемой директории. Required if init == false or not set
-* **tree** : (true|false), Optional. If true, response will contains roots directories subfolders trees.
+* **init** : (true|false|not set), optional parameter. If @true@ indicates that this request is an initialization request and its response includes the array @options@ and the parameter @api@ (number or string >= 2). Also, this option affects the processing parameter @target@ - hash of the directory contents, which must be returned. If @init == true@ and @target@ not set or that directory doesn't exist, then the data connector returns the root directory of the default volume. Otherwise it returns the error "File not found".
+* **target** : (string) Hash of directory to open. Required if init == false or not set
+* **tree** : (true|false), optional. If true, response will contains roots directories subfolders trees.
 
 Answer:
 
-* **api** : (Number) Номер версии протокола, должно быть >= 2, ATTENTION - return api ONLY for init request!
-* **cwd** : (Object) Current Working Directory - Информация о текущей директории. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
-* **files** : (Array) Массив объектов - файлов в текущей директории. Если аргумент *tree* == true, то добавляются папки из дерева директорий на заданную глубину. Порядок файлов роли не играет.
+* **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
+* **cwd** : (Object) Current Working Directory - information about the current directory. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+* **files** : (Array) array of objects - files in current directory. If parameter *tree* == true, then added to the folder of the directory tree to a given depth. The order of files is not important.
 [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
 * **options** : (Object) Дополнительная информация о текущем томе и директории
@@ -481,5 +481,4 @@ Arguments:
 * *pass* : password. Required.
 * *alias* : mount point name. For future usage. Now not used on client side.
 * *options* : additional options for driver. For future usage. Now not used on client side.
-
 

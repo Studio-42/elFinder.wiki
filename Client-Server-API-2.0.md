@@ -208,7 +208,7 @@ Answer:
 }
 ```
 
-h3. file
+### file
 
 Output file into browser.
 Arguments:
@@ -217,7 +217,7 @@ Arguments:
 * *download* : Send headers to force download file instead of open it in browser.
 
 
-h3. tree
+### tree
 
 Return folder's subfolders on required (in connector options) deep.
 Arguments:
@@ -227,7 +227,7 @@ Arguments:
 Response: 
 * *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
 
-h3. parents
+### parents
 
 Return all parents folders and its subfolders on required (in connector options) deep.
 Arguments:
@@ -237,7 +237,7 @@ Arguments:
 Ответ: 
 * *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
 
-h3. ls
+### ls
 
 Вернуть список имен файлов в заданой директории.
 Аргументы:
@@ -249,7 +249,7 @@ h3. ls
 
 ---
 
-h3. mkdir
+### mkdir
 
 Создать новую директорию.
 
@@ -261,7 +261,7 @@ h3. mkdir
 Ответ: 
 * *added* : (Array) Массив с единственным объектом - новой директорией. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 
-h3. mkfile
+### mkfile
 
 Создать новый пустой файл.
 
@@ -274,7 +274,7 @@ h3. mkfile
 * *added* : (Array) Массив с единственным объектом - новым файлом. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 
 
-h3. rename
+### rename
 
 Переименование директории/файла
 
@@ -286,7 +286,7 @@ h3. rename
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]] (если переименовали директорию, то open возвращается с деревом директорий) и *select* - hash переименованной директории/файла
 
-h3. upload
+### upload
 
 Загрузка файлов
 
@@ -317,7 +317,7 @@ h3. upload
 }
 </code></pre>
 
-h3. ping
+### ping
 
 Служебная команда, необходима для исправления бага Safari при загрузке файлов http://www.webmasterworld.com/macintosh_webmaster/3300569.htm
 
@@ -326,7 +326,7 @@ h3. ping
 
 Ответ: отсылает пустую страницу с заголовком @Connection: close@
 
-h3. paste
+### paste
 
 Копирует или перемещает директории/файлы
 
@@ -342,7 +342,7 @@ h3. paste
 
 *Внимание!* Команда должна прекращать копирование при первой же ошибке. Не допускается перезапись файлов/директорий с одинаковыми именами.
 
-h3. rm
+### rm
 
 Удаление файлов и рекурсивное удаление директорий
 
@@ -353,7 +353,7 @@ h3. rm
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий, при ошибках *error* и *errorData*.
 
-h3. duplicate
+### duplicate
 
 Создает копию директории/файла. Имя копии формируется следующим образом: базовое_имя_файла copy+порядковый номер.расширение (если есть)
 
@@ -364,7 +364,7 @@ h3. duplicate
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]] (если скопировали директорию, то open возвращается с деревом директорий), *select* - hash пути дубликата.
 
-h3. read
+### read
 
 Возвращает содержимое текстового файла.
 
@@ -381,7 +381,7 @@ h3. read
 }
 </code></pre>
 
-h3. edit
+### edit
 
 Сохраняет полученный текст в файл.
 
@@ -408,7 +408,7 @@ h3. edit
 }
 </code></pre>
 
-h3. extract
+### extract
 
 Распаковывает архив.
 
@@ -419,7 +419,7 @@ h3. extract
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий
 
-h3. archive
+### archive
 
 Упаковывает директории/файлы в архив.
 
@@ -431,7 +431,7 @@ h3. archive
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash нового архива
 
-h3. tmb
+### tmb
 
 Фоновая команда. Создает миниатюрки для картинок, не имеющих их. Кол-во создаваемых за раз миниатюрок, указывается в [[Connector_Configuration_RU|конфиге коннектора]] опцией _tmbAtOnce_. По умолчанию - 5.
 
@@ -453,7 +453,7 @@ h3. tmb
 }
 </code></pre>
 
-h3. resize
+### resize
 
 Изменение размера изображения.
 
@@ -468,7 +468,7 @@ h3. resize
 
 Чтобы была возможность изменять размер изображения, в _cdc_ записи файла должен быть указан параметр _resize_ и _dim_.  _resize_ должен быть установлен в _true_ и _dim_ содержать строку с размерами высоты и ширины (пр. "600x400"). Если _resize_ указан без _dim_ то диалог изменения размера не будет работать корректно.
 
-h3. netmount
+### netmount
 
 Mount network volume during user session.
 

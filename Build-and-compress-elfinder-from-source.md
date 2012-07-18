@@ -24,10 +24,12 @@ Get the latest sources from github: `git clone git://github.com/Studio-42/elFind
 
 Enter elFinder directory `cd elFinder`
 
-Set npm paths for nodejs (this is needed for nodejs to find npm modules)
+Set npm paths for nodejs (this is needed for nodejs to find npm modules):
 
     export NODE_PATH=`npm root`
 
 Run `jake -C ./build elfinder`, elFinder will be build inside _build_ directory (make sure you have created this directory before running jake), css and js files will be minified.
+
+After build you can pack release by running `jake -C ./build release`
 
 For more info run `jake` and `jake --tasks`

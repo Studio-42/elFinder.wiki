@@ -30,6 +30,6 @@ Set npm paths for nodejs (this is needed for nodejs to find npm modules):
 
 Run `jake -C ./build elfinder`, elFinder will be build inside _build_ directory (make sure you have created this directory before running jake), css and js files will be minified.
 
-After build you can pack release by running `jake -C ./build release`
+After build you can pack release by running `jake -C ./build release`, you will find .tar.gz and .zip files in `./build/pkg` directory
 
 For more info run `jake` and `jake --tasks`

@@ -2,7 +2,7 @@
 
 ## jQuery and jQuery UI
 
-jQuery 1.6.1 or higher is required. If you use custom jQuery UI build than make sure _selectable_, _draggable_ and _droppable_ are included.
+jQuery 1.6.1 or higher is required. If you use custom jQuery UI build than make sure _selectable_, _draggable_, _droppable_, _resizable_, _dialog_ and _slider_ are included.
 
 ```html
 <link rel="stylesheet" type="text/css" media="screen" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.14/themes/smoothness/jquery-ui.css" />

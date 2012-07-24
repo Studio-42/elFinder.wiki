@@ -1,6 +1,6 @@
 ## Configure CKEditor to use the elFinder file manager
 
-You must tell CKEditor you where the file manager is.
+You must tell CKEditor where the file manager is.
 
 ### Method 1 - during init
 

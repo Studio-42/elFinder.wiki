@@ -23,6 +23,7 @@ Name of commands on the client side not always match connector side:
 
 * client commands **reload**, **back**, **forward**, **home** - implemented in connector using **open** command
 * client command **open** calls connector's **open** command for directory and **file** command for a file (if _URL_ option is missing in client options)
+* client command **cut**, **copy**, **paste** - implemented in connector using **copy**
 * client commands which change the look of file manager and displays detailed info do not require request to connector.
 
 ### File paths (hashes)

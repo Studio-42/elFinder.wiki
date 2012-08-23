@@ -39,4 +39,11 @@ http://www.yiiframework.com/extension/elfinder-widget/
 https://github.com/nao-pon/xelfinder  
 http://xoops.hypweb.net/modules/xpwiki/6058.html
 
+
+
+**Nokia N9 port**  
+https://github.com/saidinesh5/puppy-file-server/  
+http://garageresearch.blogspot.in/p/puppy-file-server.html
+
+
 **TODO** better order or group this data

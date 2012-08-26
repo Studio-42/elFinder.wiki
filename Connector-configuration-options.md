@@ -78,6 +78,7 @@ $opts = array(
 [[Logging]] example
 
 
+<a name="roots"></a>
 ## roots
 Array of arrays with per root settings. This is the only required option.  
 [[Multiple Roots]]

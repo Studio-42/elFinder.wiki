@@ -239,7 +239,7 @@ URL that points to `path` directory (also called 'root URL'). If not set client 
 
 <a name="alias"></a>
 ## alias
-Root `path` alias for volume root. If not set will use directory name of `path`
+Root `path` alias for volume root. If not set will use directory name of `path`. Warning: when this option is set it will also rewrite return path for `getFileCallback`
 
 **Data type:** string  
 **Default value:** `''`

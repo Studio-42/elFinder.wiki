@@ -6,6 +6,7 @@ https://github.com/Studio-42/elfinder-python
 
 **Django connector for elFinder 2.x**  
 https://github.com/mikery/django-elfinder
+https://github.com/yawd/yawd-elfinder
 
 
 **Ruby/Rails gem**  

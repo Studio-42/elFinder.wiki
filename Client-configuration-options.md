@@ -10,6 +10,19 @@ $('#elfinder').elfinder(options);
 
 **Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the `js/elFinder.options.js` file.
 
+## Localization
+
+You can use localization to change volume folder name (similar to `alias` option but without overwriting return path) like:
+
+```javascript
+elFinder.prototype.i18.en.messages.volumes_media = 'User media files';
+// or
+elFinder.prototype.i18.ru.messages.volumes_files = 'мое папко';
+```
+
+In `volumes_FILES` - `FILES` must match your root folder name.
+
+
 ## Contents
 
 * [url](#wiki-url) - Connector URL  

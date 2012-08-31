@@ -20,7 +20,7 @@ elFinder.prototype.i18.en.messages.volumes_media = 'User media files';
 elFinder.prototype.i18.ru.messages.volumes_files = 'мое папко';
 ```
 
-In `volumes_FILES` - `FILES` must match your root folder name.
+where `files` or `media` is name of your volume root folder.
 
 
 ## Contents

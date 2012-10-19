@@ -7,19 +7,19 @@
 
 **Client** - JavaScript application which works in client's browser.
 
-**Connector** - application which works on server (server-side). Connector executes commands which initiate client and returns info to the client. 
+**Connector** - application which works on server (server-side). Connector executes commands were initiated by the client and returns result to the client. 
 
-**Volume** - One of the root folders (can be just one or multiple). Each volume mounted using driver (class) which implements logic of data storage (local filesystem, remote filesystem, database, etc.). If volume is not available for reading, but available for writing, than it will be mounted as "drop box". If volume is not readable and not writable than it will not be mounted.
+**Volume** - One of the root folders (can be just one or multiple). Each volume mounted using driver (class) which implements logic of data storage (local filesystem, remote filesystem, database, etc.). If volume is not available for reading, but available for writing, then it will be mounted as "drop box". If volume is neither readable nor writable, then it will not be mounted.
 
 **Default volume** - First volume available for reading.
 
 The initiator of the connection is always the client, there is no long polling between client and server.  
 Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.  
-Connector must always return correct header `Content-Type: application/json`, except **file** and **upload** commands.  
+Connector must always return correct header `Content-Type: application/json`, except for **file** and **upload** commands.  
 Client passes commands to connector using HTTP GET or POST methods.  
 Connector always expects **cmd** argument (name of the command) from client, example: `http://localhost/connector.php?cmd=open`.
 
-Name of commands on the client side not always match connector side:
+Name of commands on the client side doesn't always match with the connector side:
 
 * client commands **reload**, **back**, **forward**, **home** - implemented in connector using **open** command
 * client command **open** calls connector's **open** command for directory and **file** command for a file (if _URL_ option is missing in client options)
@@ -28,9 +28,9 @@ Name of commands on the client side not always match connector side:
 
 ### File paths (hashes)
 
-For executing most of the commands, passing file paths is required to determinate on which files/directories to action.  
+For executing most of the commands, passing files path is required to determinate on which files/directories to act upon.  
 Paths are **NEVER** passed in clear text format. Passing paths in clear text format will lead to unwanted disclosure of information and can stop client side from working at all.  
-All paths between client and connector passed in encrypted format called **hash**.
+All paths between client and connector are passed in encrypted format called **hash**.
 
 _Old 1.0 API used MD5 for encryption - it made connector more complicated and caused problems with performance, so it's not recommended to use it anymore._
 
@@ -48,7 +48,7 @@ Using this algorithm even without encryption, client cannot get real file paths 
 
 ### Errors
 
-In case of fatal error (unable to give client correct information), connector must return JSON answer with **error** key. **error** value can be type of string or array.
+In case of fatal error (unable to give client correct information), connector must return JSON answer with **error** key. **error** value can be of type string or array.
 Error messages are passed as keys, which will be translated by client. List of available keys can be found in `/js/i18n/elfinder.en.js` starting with `err`.
 
 Examples:
@@ -82,7 +82,7 @@ Any other data send with `error` parameter will be ignored on client side.
 
 ### Information about file/directory
 
-In most cases connector return information about files or directories. Info about each file/directory is represented as object with parameters, it is called **object format**. Example:
+In most cases connector returns information about files or directories. Info about each file/directory is represented as object with parameters, it is called **object format**. Example:
 
 ```javascript
 {
@@ -235,57 +235,57 @@ Arguments:
 * *cmd* : parents
 * *target* : folder's hash,
 
-Ответ: 
+Response: 
 * *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
 
 ### ls
 
-Вернуть список имен файлов в заданой директории.
-Аргументы:
+Return a list of file names in the target directory.
+arguments:
 * *cmd* : ls
-* *target* : hash директории,
+* *target* : hash of directory,
 
-Ответ: 
+Response: 
 * *list* : (Array) Files list.
 
 ---
 
 ### mkdir
 
-Создать новую директорию.
+Create a new directory.
 
-Аргументы:
+arguments:
 * *cmd* : mkdir
-* *target* : hash целевой директории,
-* *name* : имя новой директории
+* *target* : hash of target directory,
+* *name* : New directory name
 
-Ответ: 
-* *added* : (Array) Массив с единственным объектом - новой директорией. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+Response: 
+* *added* : (Array) Array with a single object - a new directory. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 
 ### mkfile
 
-Создать новый пустой файл.
+Create a new blank file.
 
-Аргументы:
+Arguments:
 * *cmd* : mkfile
-* *target* : hash целевой директории,
-* *name* : имя нового файла
+* *target* : hash of target directory,
+* *name* : New file name
 
-Ответ: 
-* *added* : (Array) Массив с единственным объектом - новым файлом. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+Response: 
+* *added* : (Array) Array with a single object - a new file. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 
 
 ### rename
 
-Переименование директории/файла
+Renaming a directory/file
 
-Аргументы:
+Arguemnts:
 * *cmd* : rename
-* *current* : hash директории, где файл находится
-* *target* : hash директории/файла для переименования
-* *name* : новое имя директории/файла
+* *current* : hash of the directory where the file is located
+* *target* : hash directory/file renaming
+* *name* : New name of the directory/file
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]] (если переименовали директорию, то open возвращается с деревом директорий) и *select* - hash переименованной директории/файла
+Response: [[Client-Server_Protocol_v2_RU#open|open]] (если переименовали директорию, то open возвращается с деревом директорий) и *select* - hash переименованной директории/файла
 
 ### upload
 

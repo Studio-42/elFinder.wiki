@@ -26,7 +26,7 @@ http://code.google.com/p/elfinderintegration/
 http://elfinderconnectornet.codeplex.com/
 
 
-**Elfinder.NET connector for elfinder 2.x**  
+**ElFinder.NET connector for elfinder 2.x**  
 http://elfinder.codeplex.com/
 
 

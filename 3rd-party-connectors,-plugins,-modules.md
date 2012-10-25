@@ -25,6 +25,9 @@ http://code.google.com/p/elfinderintegration/
 **elFinder .Net connector**  
 http://elfinderconnectornet.codeplex.com/
 
+**Elfinder.NET connector for elfinder 2.x**
+http://elfinder.codeplex.com/
+
 
 **Symfony2 Bundle**  
 https://github.com/alphalemon/ElFinderBundle

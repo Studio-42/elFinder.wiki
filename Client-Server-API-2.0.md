@@ -169,7 +169,7 @@ Answer:
     "tmbURL"        : "http://localhost/elfinder/files/folder42/.tmb/", // (String) Thumbnails folder URL
     "separator"     : "/",                                              // (String) Разделитель пути для текущего тома
     "disabled"      : [],                                               // (Array) List of commands not allowed (disabled) on this volume
-    "copyOverwrite" : 1,                                                // (Number) Разрешена или нет перезапись файлов с одинаковыми именами на текущем томе
+    "copyOverwrite" : 1,                                                // (Number) Whether or not to overwrite files with the same name on the current volume
     "archivers"     : {                                                 // (Object) Настройки архиваторов
       "create"  : [
         0 : "application/x-tar",

@@ -14,8 +14,8 @@ Install them using next commands (or see install guides for each of them on the 
 
 ```
 npm install jake
-npm install uglify-js
-npm install csso
+npm install uglify-js@1
+npm install csso@1
 ```
 
 ## Building elFinder

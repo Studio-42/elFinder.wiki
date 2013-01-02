@@ -158,7 +158,7 @@ Answer:
 * **files** : (Array) array of objects - files in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important.
 [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
-* **options** : (Object) Дополнительная информация о текущем томе и директории
+* **options** : (Object) Optionally. Further information about the folder and its volume
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
 
 ```javascript

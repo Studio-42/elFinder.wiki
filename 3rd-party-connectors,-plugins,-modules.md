@@ -31,7 +31,7 @@ http://elfinder.codeplex.com/
 
 
 **Symfony2 Bundle**  
-https://github.com/alphalemon/ElFinderBundle
+https://github.com/alphalemon/ElFinderBundle  
 https://github.com/avocode/ElFinderBundle - 2.1 branch
 
 

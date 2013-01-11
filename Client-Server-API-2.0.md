@@ -345,12 +345,15 @@ Response: [[Client-Server_Protocol_v2_RU#open|open]] (если переимен�
 
 ### rm
 
-Удаление файлов и рекурсивное удаление директорий
+Recursively removes files and directories.
 
-Аргументы:
+Arguments:
 * *cmd* : rm
 * *current* : hash директории, из которой удалем файлы
-* *targets* : массив hash'ей удаляемых директорий/файлов
+* *targets* : (Array) array of file and directory hashes to delete
+
+Response:
+* *removed* : (Array) array of file and directory hashes that were successfully deleted
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий, при ошибках *error* и *errorData*.
 

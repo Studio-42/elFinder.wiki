@@ -285,7 +285,7 @@ Arguemnts:
 * *target* : hash directory/file renaming
 * *name* : New name of the directory/file
 
-Response: [[Client-Server_Protocol_v2_RU#open|open]] (если переименовали директорию, то open возвращается с деревом директорий) и *select* - hash переименованной директории/файла
+Response: [[Client-Server_Protocol_v2_RU#open|open]] (if you renamed it, then open back with a directory tree) and select - hash rename the directory / file
 
 ### upload
 

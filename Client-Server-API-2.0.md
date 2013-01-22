@@ -289,14 +289,18 @@ Response: [[Client-Server_Protocol_v2_RU#open|open]] (если переимен�
 
 ### upload
 
-Загрузка файлов
+Process file upload requests.   Client may request the upload of multiple files at once.
 
-Аргументы (передаются методом POST):
+Arguments (HTTP POST):
 * *cmd* : upload
-* *current* : hash директории, в которую загружаем файлы
-* *upload* : массив файлов (_upload[]_)
+* *target* : hash of the directory to upload to
+* *upload[]* : array of multipart files to upload
 
-Ответ:
+Response:
+
+An array of successfully uploaded files if success, an error otherwise.
+
+* *added* : array of files that were successfully uploaded
 
 1. Если ни одного файла не удалось загрузить, возвращаем только
 <pre><code class="javascript">

@@ -5,9 +5,9 @@
 
 ## General description
 
-**Client** - JavaScript application which works in client's browser.
+**Client** - JavaScript application which runs in the client's browser.
 
-**Connector** - application which works on server (server-side). Connector executes commands were initiated by the client and returns result to the client. 
+**Connector** - application which runs on the server (server-side). Connector executes commands initiated by the client and returns result to the client.
 
 **Volume** - One of the root folders (can be just one or multiple). Each volume mounted using driver (class) which implements logic of data storage (local filesystem, remote filesystem, database, etc.). If volume is not available for reading, but available for writing, then it will be mounted as "drop box". If volume is neither readable nor writable, then it will not be mounted.
 
@@ -24,17 +24,17 @@ Name of commands on the client side doesn't always match with the connector side
 * client commands **reload**, **back**, **forward**, **home** - implemented in connector using **open** command
 * client command **open** calls connector's **open** command for directory and **file** command for a file (if _URL_ option is missing in client options)
 * client command **cut**, **copy**, **paste** - implemented in connector using **copy**
-* client commands which change the look of file manager and displays detailed info do not require request to connector.
+* client commands which change the look of the file manager and display detailed info do not require a request to the connector.
 
 ### File paths (hashes)
 
-For executing most of the commands, passing files path is required to determinate on which files/directories to act upon.  
+For executing most of the commands, passing files path is required to determine which files/directories to act upon.  
 Paths are **NEVER** passed in clear text format. Passing paths in clear text format will lead to unwanted disclosure of information and can stop client side from working at all.  
 All paths between client and connector are passed in encrypted format called **hash**.
 
 _Old 1.0 API used MD5 for encryption - it made connector more complicated and caused problems with performance, so it's not recommended to use it anymore._
 
-New 2.x PHP connector uses next algorithm to create hash from file path:
+New 2.x PHP connector uses the following algorithm to create hash from file path:
 
 * remove root path from file path
 * encrypt resulting path so it could be later decrypted (not implemented yet, but stub is present)
@@ -43,13 +43,15 @@ New 2.x PHP connector uses next algorithm to create hash from file path:
 * add prefix - unique volume id (must start with `[a-z]`)
 * resulting string must be valid HTML `id` attribute (that is why base64 is used).
 
-Using this algorithm even without encryption, client cannot get real file paths on the server only relative to root paths. This hash algorithm is recommended but you can use your own implementation until it matches 2 rules: "resulting string must be valid HTML `id` attribute", "hash must be decryptable by connector".
-
+Using this algorithm even without encryption, client cannot get real file paths on the server only relative to root paths. This hash algorithm is recommended but you can use your own implementation so long as it matches these 2 rules: 
+* hash must be valid for storage in the `id` attribute of an HTML tag
+* hash must be reversible by connector
 
 ### Errors
 
-In case of fatal error (unable to give client correct information), connector must return JSON answer with **error** key. **error** value can be of type string or array.
-Error messages are passed as keys, which will be translated by client. List of available keys can be found in `/js/i18n/elfinder.en.js` starting with `err`.
+In case of a fatal error (unable to give client correct information), the connector must return a JSON answer with **error** key. **error** value can be of type string or array.
+
+Error messages are passed as keys, which will be translated by the client. List of available keys can be found in `/js/i18n/elfinder.en.js` starting with `err`.
 
 Examples:
 
@@ -77,23 +79,25 @@ If some required parameter is missing:
 {"error" : ["errCmdParams", "command_name"]} // "Invalid parameters for command "command_name"."
 ```
 
-Any other data send with `error` parameter will be ignored on client side.
+Any other data sent with `error` parameter will be ignored on client side.
 
 
 ### Information about file/directory
 
-In most cases connector returns information about files or directories. Info about each file/directory is represented as object with parameters, it is called **object format**. Example:
+In most cases the connector returns information about files and/or directories. Info about each file/directory is represented as an object with parameters. This is called the **object format**. 
+
+Example:
 
 ```javascript
 {
     "name"   : "Images",             // (String) name of file/dir. Required
     "hash"   : "l0_SW1hZ2Vz",        // (String) hash of current file/dir path, first symbol must be letter, symbols before _underline_ - volume id, Required. 
-    "phash"  : "l0_Lw",               // (String) hash of parent directory. Required except roots dirs.
+    "phash"  : "l0_Lw",              // (String) hash of parent directory. Required except roots dirs.
     "mime"   : "directory",          // (String) mime type. Required.
     "ts"     : 1334163643,           // (Number) file modification time in unix timestamp. Required.
     "date"   : "30 Jan 2010 14:25",  // (String) last modification time (mime). Depricated but yet supported. Use ts instead.
     "size"   : 12345,                // (Number) file size in bytes
-    "childs" : 1,                    // (Number) Only for directories. Marks if directory has child directories inside it. 0 (or not set) - no, 1 - yes. Do not need to calculate amount.
+    "dirs"   : 1,                    // (Number) Only for directories. Marks if directory has child directories inside it. 0 (or not set) - no, 1 - yes. Do not need to calculate amount.
     "read"   : 1,                    // (Number) is readable
     "write"  : 1,                    // (Number) is writable
     "locked" : 0,                    // (Number) is file locked. If locked that object cannot be deleted and renamed
@@ -136,18 +140,18 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **search** - search for files
 * **info** - return info for files. (used by client "places" ui)
 * **resize** - modify image file (resize/crop/rotate)
-* **netmount** - mount network volume during user session. Only ftp now supports.
+* **netmount** - mount network volume during user session. Only ftp now supported.
 
 
 ## Command description
 
 ### open
 
-Returns information about requested directory and its content, option can return directory tree, and options of current volume.
+Returns information about requested directory and its content, optionally can return directory tree as **files**, and **options** for the current volume.
 
 Arguments:
 
-* **init** : (true|false|not set), optional parameter. If **true** indicates that this request is an initialization request and its response must include the array **options** and the value **api** (number or string >= 2). Also, this option affects the processing of parameter **target** hash value. If **init == true** and **target** is not set or that directory doesn't exist, then the data connector must return the root directory of the default volume. Otherwise it must return error "File not found".
+* **init** : (true|false|not set), optional parameter. If **true** indicates that this request is an initialization request and its response must include the value **api** (number or string >= 2) and should include the **options** object, but will still work without it. Also, this option affects the processing of parameter **target** hash value. If **init == true** and **target** is not set or that directory doesn't exist, then the data connector must return the root directory of the default volume. Otherwise it must return error "File not found".
 * **target** : (string) Hash of directory to open. Required if **init == false** or **init** is not set
 * **tree** : (true|false), optional. If true, response must contain subfolders trees of roots directories.
 
@@ -155,7 +159,7 @@ Answer:
 
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - information about the current directory. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
-* **files** : (Array) array of objects - files in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important.
+* **files** : (Array) array of objects - files in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
 [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
 * **options** : (Object) Optionally. Further information about the folder and its volume
@@ -215,7 +219,7 @@ Output file into browser.
 Arguments:
 * *cmd* : file
 * *target* : file's hash,
-* *download* : Send headers to force download file instead of open it in browser.
+* *download* : Send headers to force download file instead of opening it in the browser.
 
 
 ### tree

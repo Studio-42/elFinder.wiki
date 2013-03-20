@@ -219,7 +219,7 @@ Output file into browser.
 Arguments:
 * *cmd* : file
 * *target* : file's hash,
-* *download* : Send headers to force download file instead of opening it in the browser.
+* *download* : Send headers to force download file instead of opening it in the browser (may need to set Content-Disposition, Content-Location and Content-Transfer-Encoding).
 
 
 ### tree

@@ -49,7 +49,7 @@ Using this algorithm even without encryption, client cannot get real file paths 
 
 ### Errors
 
-In case of a fatal error (unable to give client correct information), the connector must return a JSON answer with **error** key. **error** value can be of type string or array.
+In case of a fatal error (unable to give client correct information), the connector must return a JSON response with **error** key. **error** value can be of type string or array.
 
 Error messages are passed as keys, which will be translated by the client. List of available keys can be found in `/js/i18n/elfinder.en.js` starting with `err`.
 
@@ -155,7 +155,7 @@ Arguments:
 * **target** : (string) Hash of directory to open. Required if **init == false** or **init** is not set
 * **tree** : (true|false), optional. If true, response must contain subfolders trees of roots directories.
 
-Answer:
+Response:
 
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - information about the current directory. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]

@@ -174,35 +174,35 @@ Answer:
     "separator"     : "/",                                              // (String) Разделитель пути для текущего тома
     "disabled"      : [],                                               // (Array) List of commands not allowed (disabled) on this volume
     "copyOverwrite" : 1,                                                // (Number) Whether or not to overwrite files with the same name on the current volume
-    "archivers"     : {                                                 // (Object) Настройки архиваторов
+    "archivers"     : {                                                 // (Object) Archive settings
       "create"  : [
         0 : "application/x-tar",
         1 : "application/x-gzip"
-      ],                                                   // (Array)  Список mime типов архивов, которые могут быть созданы
+      ],                                                   // (Array)  List of the mime type of archives which can be created
       "extract" : [
         0 : "application/x-tar",
         1 : "application/x-gzip"
-      ]                                                    // (Array)  Список mime типов архивов, которые могут быть распакованы
+      ]                                                    // (Array)  List of the mime types that can be extracted / unpacked
     }
   }
 }
 ```
 
-* *debug* : (Object) Отладочная информация, если указана соответствующая опция коннектора.
+* *debug* : (Object) Debug information, if you specify the corresponding connector option.
 
 ```javascript
 {
   "debug":{
-    "connector":"php",                     // (String) Тип коннектора
-    "phpver"   : "5.3.6",                  // (String) Версия php
-    "time"     : 0.0749430656433,          // (Number) Время выполнения скрипта
-    "memory"   : "3348Kb / 2507Kb / 128M", // (String) Используемая/пиковая/доступная память
-    "volumes"  : [                         // (Array)  Отладка по томам
+    "connector":"php",                     // (String) Connector type
+    "phpver"   : "5.3.6",                  // (String) php version
+    "time"     : 0.0749430656433,          // (Number) Execution time
+    "memory"   : "3348Kb / 2507Kb / 128M", // (String) Used / Free / Available Memory
+    "volumes"  : [                         // (Array)  Debugging by volume
       {
-        "id"         : "l1_",              // (String) ID тома
-        "driver"     : "localfilesystem",  // (String) Тип драйвера (имя класса)
-        "mimeDetect" : "internal",         // (String) Метод определения mime типов
-        "imgLib"     : "gd"                // (String) Библиотека для работы с изображениями
+        "id"         : "l1_",              // (String) ID of the Volume
+        "driver"     : "localfilesystem",  // (String) Driver type (class name)
+        "mimeDetect" : "internal",         // (String) Method for determining mime type
+        "imgLib"     : "gd"                // (String) Library for working with images
       }
 
     ],
@@ -306,50 +306,51 @@ An array of successfully uploaded files if success, an error otherwise.
 
 * *added* : array of files that were successfully uploaded
 
-1. Если ни одного файла не удалось загрузить, возвращаем только
+1. If the files could not be loaded, return the following:
 <pre><code class="javascript">
 {
     "error" : "Unable to upload files"
 }
 </code></pre>
 
-2. Если хотя бы один файл был загружен, ответ [[Client-Server_Protocol_v2_RU#open|open]] и *select*. Если не были загружены не все файлы от выведутся сообщения об ошибках *error* и *errorData*:
+2. If at least one file has been uploaded, the response is [[Client-Server_Protocol_v2_RU # open | open]] and * select *. If not all files are uploaded, failures will be put in * error * and * errorData *:
 
 <pre><code class="javascript">
 {
     // open
-    "select"    : [ "8d331825ebfbe1ddae14d314bf81a712" ], // (Array)  массив hash'ей путей загруженных файлов
-    "error"     : "Some files was not uploaded",          // (String) если не все файлы были загружены
-    "errorData" : {                                       // (Object) инф. о файлах, которые не удалось загрузить
-        "some-file.exe" : "Not allowed file type"         // (String) "имя файла": "ошибка"
+    "select"    : [ "8d331825ebfbe1ddae14d314bf81a712" ], // (Array)  An array of hashes of the loaded paths
+    "error"     : "Some files was not uploaded",          // (String) If not all files have been uploaded
+    "errorData" : {                                       // (Object) Info about the files that could not be uploaded
+        "some-file.exe" : "Not allowed file type"         // (String) "filename": "error"
     }
 }
 </code></pre>
 
 ### ping
 
-Служебная команда, необходима для исправления бага Safari при загрузке файлов http://www.webmasterworld.com/macintosh_webmaster/3300569.htm
+Utility command needed to fix a bug when uploading files from Safari.
+http://www.webmasterworld.com/macintosh_webmaster/3300569.htm
 
-Аргументы:
+Arguments:
 * *cmd* : ping
 
-Ответ: отсылает пустую страницу с заголовком @Connection: close@
+Response: sends a blank response with the header @Connection: close@
 
 ### paste
 
-Копирует или перемещает директории/файлы
+Copies or moves a directory / files
 
-Аргументы:
+Arguments:
 * *cmd* : paste
-* *src* : hash директории, из которой перемещаем/копируем файлы
-* *dst* : hash директории, в которую перемещаем/копируем файлы
-* *targets* : массив hash'ей копируемых директорий/файлов
-* *cut* : _1_ если файлы перемещаются, аргумент отсутствует если файлы копируются
+* *src* : hash of the directory from which the files will be copied / moved (the source)
+* *dst* : hash of the directory to which the files will be copied / moved (the destination)
+* *targets* : An array of hashes for the files to be copied / moved
+* *cut* : _1_ if the files are moved, missing if the files are copied
 
-Ответ:
-Если копирование/перемещение прошло успешно, возвращает [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий, если нет, то к ответу добавляются сообдения об ошибках *error* и *errorData*
+Response:
+If the copy / move is successful, it returns [[Client-Server_Protocol_v2_RU#open|open]] from the directory tree.  If not, *error* and *errorData* are added to the response.
 
-*Внимание!* Команда должна прекращать копирование при первой же ошибке. Не допускается перезапись файлов/директорий с одинаковыми именами.
+* Caution * The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name.
 
 ### rm
 
@@ -357,53 +358,54 @@ Recursively removes files and directories.
 
 Arguments:
 * *cmd* : rm
-* *current* : hash директории, из которой удалем файлы
+* *current* : hash of the directory from which to delete files
 * *targets* : (Array) array of file and directory hashes to delete
 
 Response:
 * *removed* : (Array) array of file and directory hashes that were successfully deleted
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий, при ошибках *error* и *errorData*.
+Response: [[Client-Server_Protocol_v2_RU#open|open]] A tree of directories removed with *error* or *errorData*.
 
 ### duplicate
 
-Создает копию директории/файла. Имя копии формируется следующим образом: базовое_имя_файла copy+порядковый номер.расширение (если есть)
+Creates a copy of the directory / file.  Copy name is generated as follows:
+basedir_name_filecopy+serialnumber.extension (if any)
 
-Аргументы:
+Arguments:
 * *cmd* : duplicate
-* *current* : hash директории, в которой создаем дубликат
-* *target* : hash директории/файла, для которого создаем дубликат
+* *current* : hash of the directory in which to create a duplicate
+* *target* : hash of the directory / file that is being duplicated
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]] (если скопировали директорию, то open возвращается с деревом директорий), *select* - hash пути дубликата.
+Response: [[Client-Server_Protocol_v2_RU#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
 
 ### read
 
-Возвращает содержимое текстового файла.
+Returns the context of a text file.
 
 Аргументы:
 * *cmd* : read
-* *current* : hash директории, в которой читаем файл
-* *target* : hash файла
+* *current* : hash of the directory where the file is stored
+* *target* : hash of the file
 
-Ответ: *content* - содержимое текстового файла
+Response: *content* - text file contents
 
 <pre><code class="javascript">
 {
-    "content": "Hello world!" // (String) содержимое текстового фала 
+    "content": "Hello world!" // (String) contents of the text file 
 }
 </code></pre>
 
 ### edit
 
-Сохраняет полученный текст в файл.
+Stores text in a file.
 
-Аргументы (передаются методом POST):
+Arguments (passed in via HTTP POST):
 * *cmd* : edit
-* *current* : hash директории, в которой сохраняется файл
-* *target* : hash файла
-* *content* : новое содержимое файла
+* *current* : hash of the directory where the file is stored
+* *target* : hash of the file
+* *content* : new contents of the file
 
-Ответ: *file* - объект, аналогичный описывающему файл в секции _cdc_ команды [[Client-Server_Protocol_v2_RU#open|open]]
+Response: *file* - an object file similar to the one described in _cdc_ command [[Client-Server_Protocol_v2_RU#open|open]]
 <pre><code class="javascript">
 {
     "file" : {
@@ -422,63 +424,63 @@ Response:
 
 ### extract
 
-Распаковывает архив.
+Unpacks an archive.
 
-Аргументы:
+Arguments:
 * *cmd* : extract
-* *current* : hash директории, в которой находится файл
-* *target* : hash файла архива
+* *current* : hash of the directory where the file is located
+* *target* : hash of the archive file
 
 Ответ: [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий
 
 ### archive
 
-Упаковывает директории/файлы в архив.
+Packs directories / files into an archive.
 
-Аргументы:
+Arguments:
 * *cmd* : archive
-* *type* : mime-тип создаваемого архива
-* *current* : hash директории, в которой находятся добавляемые в архив директории/файлы
-* *targets* : массив хэшей директорий/файлов
+* *type* : mime-type for the archive
+* *current* : hash of the directory that are added to the archive directory / files
+* *targets* : an array of hashes of the directory / files
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash нового архива
+Response: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash of the new archive
 
 ### tmb
 
-Фоновая команда. Создает миниатюрки для картинок, не имеющих их. Кол-во создаваемых за раз миниатюрок, указывается в [[Connector_Configuration_RU|конфиге коннектора]] опцией _tmbAtOnce_. По умолчанию - 5.
+Background command. Creates thumbnails for images that do not have them. Number of thumbnails created at a time is specified in the [[Connector_Configuration_RU|конфиге коннектора]] option _tmbAtOnce_. Default is 5.
 
-Аргументы:
+Arguments:
 * *cmd* : tmb
-* *current* : hash пути к директории, в которой создаем миниатюрки
+* *current* : hash path to the directory in which to create thumbnails
 
-Ответ:
+Response:
 <pre><code class="javascript">
 {
-    "current": "b4473c8c08d1d499ecd7112f3398f125", // (String) hash пути к директории, в которой были созданы миниатюрки
+    "current": "b4473c8c08d1d499ecd7112f3398f125", // (String) hash path to a directory, in which the thumbnails were created
     "images" : {                                   // (Object)
-        "a696323d7fd86513754004ba8bc12967":        // (String) hash пути файла
+        "a696323d7fd86513754004ba8bc12967":        // (String) has of the file path
             "http://localhost:8001/~troex/git/elfinder/files/.tmb/a696323d7fd86513754004ba8bc12967.png"
-                                                   // (String) URL миниатюрки
+                                                   // (String) Thumbnail URL
     }, 
-    "tmb": true  // (Boolean) возвращает true если ещё остались картинки для которых не были созданы миниатюрки,
-                 // иначе параметр отсутствует
+    "tmb": true  // (Boolean) returns true if there are still pictures that don't have thumbnails.
+                 // Otherwise, returns false.
 }
 </code></pre>
 
 ### resize
 
-Изменение размера изображения.
+Change the size of an image.
 
 Аргументы:
 * *cmd* : resize
-* *current* : hash директории, в которой находится файл
-* *target* : hash пути изображения
-* *width* : новая ширина изображения
-* *height* : новая высота изображения
+* *current* : hash of the directory where the file is located
+* *target* : has of the image path
+* *width* : new image width
+* *height* : new image height
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash пути изображения
+Ответ: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash of the image path
 
-Чтобы была возможность изменять размер изображения, в _cdc_ записи файла должен быть указан параметр _resize_ и _dim_.  _resize_ должен быть установлен в _true_ и _dim_ содержать строку с размерами высоты и ширины (пр. "600x400"). Если _resize_ указан без _dim_ то диалог изменения размера не будет работать корректно.
+To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
 
 ### netmount
 

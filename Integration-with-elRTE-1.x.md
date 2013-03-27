@@ -57,7 +57,7 @@ write this:
 getFileCallback: function(file) { callback(file.path); }
 ```
 
-I have found the above two suggestions cause errors and this line works:
+### UPDATE I have found the above two suggestions cause errors and this line works:
 
 ```javascript
 getFileCallback: function(file) { callback(file.url); }

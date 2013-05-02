@@ -158,9 +158,9 @@ Arguments:
 Response:
 
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
-* **cwd** : (Object) Current Working Directory - information about the current directory. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+* **cwd** : (Object) Current Working Directory - information about the current directory. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
 * **files** : (Array) array of objects - files in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
-[[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+[[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
 * **options** : (Object) Optionally. Further information about the folder and its volume
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
@@ -230,7 +230,7 @@ Arguments:
 * *target* : folder's hash
 
 Response: 
-* *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
+* *tree* : (Array) Folders list. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]] 
 
 ### parents
 
@@ -240,7 +240,7 @@ Arguments:
 * *target* : folder's hash,
 
 Response: 
-* *tree* : (Array) Folders list. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]] 
+* *tree* : (Array) Folders list. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]] 
 
 ### ls
 
@@ -264,7 +264,7 @@ arguments:
 * *name* : New directory name
 
 Response: 
-* *added* : (Array) Array with a single object - a new directory. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+* *added* : (Array) Array with a single object - a new directory. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
 
 ### mkfile
 
@@ -276,7 +276,7 @@ Arguments:
 * *name* : New file name
 
 Response: 
-* *added* : (Array) Array with a single object - a new file. [[Client-Server_Protocol_v2_RU#Информация-об-отдельном-файле|Формат объекта]]
+* *added* : (Array) Array with a single object - a new file. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
 
 
 ### rename
@@ -289,7 +289,7 @@ Arguemnts:
 * *target* : hash directory/file renaming
 * *name* : New name of the directory/file
 
-Response: [[Client-Server_Protocol_v2_RU#open|open]] (if you renamed it, then open back with a directory tree) and select - hash rename the directory / file
+Response: [[Client-Server-API-2.0#open|open]] (if you renamed it, then open back with a directory tree) and select - hash rename the directory / file
 
 ### upload
 
@@ -313,7 +313,7 @@ An array of successfully uploaded files if success, an error otherwise.
 }
 </code></pre>
 
-2. If at least one file has been uploaded, the response is [[Client-Server_Protocol_v2_RU # open | open]] and * select *. If not all files are uploaded, failures will be put in * error * and * errorData *:
+2. If at least one file has been uploaded, the response is [[Client-Server-API-2.0 # open | open]] and * select *. If not all files are uploaded, failures will be put in * error * and * errorData *:
 
 <pre><code class="javascript">
 {
@@ -348,7 +348,7 @@ Arguments:
 * *cut* : _1_ if the files are moved, missing if the files are copied
 
 Response:
-If the copy / move is successful, it returns [[Client-Server_Protocol_v2_RU#open|open]] from the directory tree.  If not, *error* and *errorData* are added to the response.
+If the copy / move is successful, it returns [[Client-Server-API-2.0#open|open]] from the directory tree.  If not, *error* and *errorData* are added to the response.
 
 * Caution * The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name.
 
@@ -364,7 +364,7 @@ Arguments:
 Response:
 * *removed* : (Array) array of file and directory hashes that were successfully deleted
 
-Response: [[Client-Server_Protocol_v2_RU#open|open]] A tree of directories removed with *error* or *errorData*.
+Response: [[Client-Server-API-2.0#open|open]] A tree of directories removed with *error* or *errorData*.
 
 ### duplicate
 
@@ -376,7 +376,7 @@ Arguments:
 * *current* : hash of the directory in which to create a duplicate
 * *target* : hash of the directory / file that is being duplicated
 
-Response: [[Client-Server_Protocol_v2_RU#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
+Response: [[Client-Server-API-2.0#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
 
 ### read
 
@@ -405,7 +405,7 @@ Arguments (passed in via HTTP POST):
 * *target* : hash of the file
 * *content* : new contents of the file
 
-Response: *file* - an object file similar to the one described in _cdc_ command [[Client-Server_Protocol_v2_RU#open|open]]
+Response: *file* - an object file similar to the one described in _cdc_ command [[Client-Server-API-2.0#open|open]]
 <pre><code class="javascript">
 {
     "file" : {
@@ -431,7 +431,7 @@ Arguments:
 * *current* : hash of the directory where the file is located
 * *target* : hash of the archive file
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]] с деревом директорий
+Ответ: [[Client-Server-API-2.0#open|open]] с деревом директорий
 
 ### archive
 
@@ -443,7 +443,7 @@ Arguments:
 * *current* : hash of the directory that are added to the archive directory / files
 * *targets* : an array of hashes of the directory / files
 
-Response: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash of the new archive
+Response: [[Client-Server-API-2.0#open|open]], *select* - hash of the new archive
 
 ### tmb
 
@@ -478,7 +478,7 @@ Change the size of an image.
 * *width* : new image width
 * *height* : new image height
 
-Ответ: [[Client-Server_Protocol_v2_RU#open|open]], *select* - hash of the image path
+Ответ: [[Client-Server-API-2.0#open|open]], *select* - hash of the image path
 
 To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
 

@@ -158,9 +158,9 @@ Arguments:
 Response:
 
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
-* **cwd** : (Object) Current Working Directory - information about the current directory. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
+* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
 * **files** : (Array) array of objects - files in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
-[[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
+[[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
 * **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
 * **options** : (Object) Optionally. Further information about the folder and its volume
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
@@ -230,7 +230,7 @@ Arguments:
 * *target* : folder's hash
 
 Response: 
-* *tree* : (Array) Folders list. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]] 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
 
 ### parents
 
@@ -240,7 +240,7 @@ Arguments:
 * *target* : folder's hash,
 
 Response: 
-* *tree* : (Array) Folders list. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]] 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
 
 ### ls
 
@@ -264,7 +264,7 @@ arguments:
 * *name* : New directory name
 
 Response: 
-* *added* : (Array) Array with a single object - a new directory. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
+* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
 
 ### mkfile
 
@@ -276,7 +276,7 @@ Arguments:
 * *name* : New file name
 
 Response: 
-* *added* : (Array) Array with a single object - a new file. [[Client-Server-API-2.0#information-about-filedirectory|Client-Server-API-2.0#information-about-filedirectory]]
+* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
 
 
 ### rename

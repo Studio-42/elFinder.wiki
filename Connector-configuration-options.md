@@ -138,7 +138,7 @@ See more options below
 * [copyJoin](#wiki-copyJoin) - Merge new and old content on paste  
 * [copyFrom](#wiki-copyFrom) - Allow to copy from this volume to other ones  
 * [copyTo](#wiki-copyTo) - Allow to copy from other volumes to this one  
-* [uploadOverwrite](#wiki-uploadOverwrite) - Replace files on upload or give them new names  
+* [uploadOverwrite](#wiki-uploadOverwrite) - Replace files with the same name on upload or give them new names  
 * [uploadAllow](#wiki-uploadAllow) - Mimetypes allowed to upload  
 * [uploadDeny](#wiki-uploadDeny) - Mimetypes not allowed to upload  
 * [uploadOrder](#wiki-uploadOrder) - Order to proccess `uploadAllow` and `uploadDeny` options  
@@ -352,7 +352,7 @@ Allow to copy from other volumes to this one
 
 <a name="uploadOverwrite"></a>
 ## uploadOverwrite
-Replace files on upload or give them new names. `true` - replace old files, `false` give new names like `original_name-number.ext`
+Replace files with the same name on upload or give them new names. `true` - replace old files, `false` give new names like `original_name-number.ext`
 
 **Data type:** boolean  
 **Default value:** `true`

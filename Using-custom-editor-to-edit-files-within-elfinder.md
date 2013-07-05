@@ -50,9 +50,9 @@ In file 'elfinder.html':
 
 `<script src="http://tinymce.cachefly.net/4.0/tinymce.min.js"></script>`
 
-2) inside the '$().ready(function()' after elfinder options add:
+2) inside the '$().ready(function()' after elfinder options "$('#finder').elfinder({});" add:
 
-`tinymce.init({})`;
+`tinymce.init({});`
 
 3) inside the 'elfinder options':
 ```javascript

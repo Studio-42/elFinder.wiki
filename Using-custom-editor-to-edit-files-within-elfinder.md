@@ -78,4 +78,4 @@ In file 'elfinder.html':
   }
 ```
 
-With this method you don't have to download something because you get tinyMCE from CDN site.
+With this method you don't have to download tinyMCE because you get it from CDN site.

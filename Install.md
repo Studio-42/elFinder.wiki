@@ -50,4 +50,4 @@ Create elFinder on you page.
 
 More [[client configuration options]] available.
 
-See the full [html example](https://github.com/Studio-42/elFinder/blob/2.x/build/elfinder.html).
+See the full [html example](https://github.com/Studio-42/elFinder/blob/2.x/elfinder.html).

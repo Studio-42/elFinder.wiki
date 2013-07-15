@@ -47,6 +47,15 @@ _OR_
 
 Callback will be called with next parameters `$cmd, $result, $args, $elfinder`.
 
+_OR_ (Plugin action on any hook point)  
+`key` is "`Cmd`.`HookPoint`"  
+"`Cmd`.`HookPoint`" is "upload.presave" only now.  
+`value` is "`Domain`.`Name`.`Method Name`"  
+`Domain` is "Plugin" only now;  
+`Name` is Plugin name  
+`Method Name` is Plugin class's method for calling on "`Cmd`.`HookPoint`".  
+If you need Multiple `value`. `value` accepts Data type Array.
+
 **Data type:** array  
 **Default value:** `array()`  
 **Example:**  
@@ -69,7 +78,11 @@ public function mySimpleCallback($cmd, $result, $args, $elfinder) {
 
 $opts = array(
     'bind' => array(
-        'mkdir mkfile rename duplicate upload rm paste' => 'mySimpleCallback'
+        'mkdir mkfile rename duplicate upload rm paste' => 'mySimpleCallback',
+        'upload.presave' => array(
+            'Plugin.AutoResize.onUpLoadPreSave',
+            'Plugin.Watermark.onUpLoadPreSave'
+        )
     ),
     'roots' => array(...)
 );
@@ -77,6 +90,22 @@ $opts = array(
 
 [[Logging]] example
 
+<a name="plugin"></a>
+## plugin
+Configure plugin options of All volumes default value. When this config is omitted, the default value which plugin has is applied.
+
+```php
+$opts = array(
+    'plugin' => array(
+        'Plugin Name' = array(
+            'Option Name' => Option Value,
+        ),
+    ),
+    'roots' => array(...)
+);
+```
+
+Options for each plugin.
 
 <a name="roots"></a>
 ## roots
@@ -157,6 +186,7 @@ See more options below
 * [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
+* [plugin] (#wiki-roots-plugin) - Configure plugin options of each volume  
 
 ## General usage example
 
@@ -513,6 +543,14 @@ Allowed archive's mimetypes to create. Leave empty for all available types
 <a name="archivers"></a>
 ## archivers
 Manual config for archivers. Leave empty for auto detect
+
+**Data type:** array  
+**Default value:** `array()`
+
+
+<a name="roots-plugin"></a>
+## plugin
+Configure plugin options of each volume
 
 **Data type:** array  
 **Default value:** `array()`

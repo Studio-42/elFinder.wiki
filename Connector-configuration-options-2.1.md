@@ -94,6 +94,10 @@ $opts = array(
 ## plugin
 Configure plugin options of All volumes default value. When this config is omitted, the default value which plugin has is applied.
 
+**Data type:** array  
+**Default value:** `array()`  
+**Example:**  
+
 ```php
 $opts = array(
     'plugin' => array(
@@ -104,8 +108,6 @@ $opts = array(
     'roots' => array(...)
 );
 ```
-
-Options for each plugin.
 
 <a name="roots"></a>
 ## roots

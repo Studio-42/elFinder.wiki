@@ -5,7 +5,7 @@ _Feel free to help us by populating this wiki._
 
 * [[Install]]
 * [[Client configuration options]]
-* [[Connector configuration options]]
+* [[Connector configuration options]] ([[2.1(draft)|Connector-configuration-options-2.1]])
 * [[Build and compress elFinder from source]] - this is what makes *min* files
  * [Nightly builds <small>by nao-pon</small>](https://github.com/nao-pon/elFinder-nightly) (not official) - Although it is not stable, but it's always new.
 * [[Client-Server API 2.0]] (draft, need help improving and translating)

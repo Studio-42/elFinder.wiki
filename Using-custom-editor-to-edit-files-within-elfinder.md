@@ -10,9 +10,10 @@ tinyMCE.init({});
 var opts = {
   commandsOptions : {
     edit : {
+      mimes : ['text/plain', 'text/html', 'text/javascript'], //types to edit
       editors : [
         {
-          mimes : ['text/html'],  // add here other mimes if required
+          mimes : ['text/html'],  //types to edit with tinyMCE
           load : function(textarea) {
             tinyMCE.execCommand('mceAddControl', true, textarea.id);
           },

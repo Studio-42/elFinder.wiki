@@ -10,10 +10,9 @@ tinyMCE.init({});
 var opts = {
   commandsOptions : {
     edit : {
-      mimes : ['text/plain', 'text/html', 'text/javascript'], //types to edit
       editors : [
         {
-          mimes : ['text/html'],  //types to edit with tinyMCE
+          mimes : ['text/html'],  // add here other mimes if required
           load : function(textarea) {
             tinyMCE.execCommand('mceAddControl', true, textarea.id);
           },
@@ -59,9 +58,10 @@ In file 'elfinder.html':
 ```javascript
   commandsOptions : {
     edit : {
+      mimes : ['text/plain', 'text/html', 'text/javascript'], //types to edit
       editors : [
         {
-          mimes : ['text/html'],  // add here other mimes if required
+          mimes : ['text/html'],  //types to edit with tinyMCE
           load : function(textarea) {
             tinymce.execCommand('mceAddEditor', false, textarea.id);
           },

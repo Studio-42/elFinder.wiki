@@ -18,6 +18,7 @@ _Feel free to help us by populating this wiki._
 * [[Disable real file path from being shown]]
 * [[Integration with elRTE 1.x]]
 * [[Integration with TinyMCE 3.x]]
+* [[Integration with TinyMCE 4.x]]
 * [[Integration with CKEditor]]
 * [[Integration with Codeigniter 2]]
 * [[Using custom editor to edit files within elFinder]]

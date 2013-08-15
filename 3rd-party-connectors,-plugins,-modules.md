@@ -13,9 +13,14 @@ https://github.com/yawd/yawd-elfinder
 https://github.com/phallstrom/el_finder  
 https://github.com/phallstrom/el_finder-rails-example
 
+
 **Java Servlet**  
 Developers wanted!  
 https://github.com/Studio-42/elfinder-servlet
+
+
+**Grails**  
+https://github.com/snimavat/grails-elfinder-connector
 
 
 **ASP.NET Integration**  

@@ -15,7 +15,7 @@ https://github.com/phallstrom/el_finder-rails-example
 
 
 **Java Servlet**  
-https://github.com/bluejoe2008/elfinder-2.x-servlet 
+https://github.com/bluejoe2008/elfinder-2.x-servlet
 https://github.com/Studio-42/elfinder-servlet
 
 

@@ -1,16 +1,15 @@
 In the TinyMCE init code, add the following line:
 
 ```javascript
-file_browser_callback : 'elFinderBrowser'
+file_browser_callback : elFinderBrowser
 ```
 
 Then add the following function (change the `elfinder_url` to the correct path on your system):
 
 ```javascript
 function elFinderBrowser (field_name, url, type, win) {
-  var elfinder_url = '/elfinder/elfinder.html';    // use an absolute path!
   tinymce.activeEditor.windowManager.open({
-    file: elfinder_url,
+    file: '/elfinder/elfinder.html',// use an absolute path!
     title: 'elFinder 2.0',
     width: 900,  
     height: 450,
@@ -42,8 +41,6 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
       top.tinymce.activeEditor.windowManager.close();
     }
   }
-
-  tinyMCEPopup.onInit.add(FileBrowserDialogue.init, FileBrowserDialogue);
 
   $().ready(function() {
     var elf = $('#elfinder').elfinder({

@@ -348,7 +348,25 @@ Arguments:
 * *cut* : _1_ if the files are moved, missing if the files are copied
 
 Response:
-If the copy / move is successful, it returns [[Client-Server-API-2.0#open|open]] from the directory tree.  If not, *error* and *errorData* are added to the response.
+If the copy / move is successful:
+* *added* : (Array) array of file and directory objects pasted
+* *removed* : (Array) array of file and directory hashes that were successfully deleted
+
+``` javascript
+{
+    "added": [{
+        "mime": "text\/plain",
+        "ts": 1380910690,
+        "read": 1,
+        "write": 1,
+        "size": 51,
+        "hash": "l2_dW50aXRsZWQgZm9sZGVyL1JlYWQgVGhpcyBjb3B5IDEudHh0",
+        "name": "Read This copy 1.txt",
+        "phash": "l2_dW50aXRsZWQgZm9sZGVy"
+    }],
+    "removed": ["l2_UmVhZCBUaGlzIGNvcHkgMS50eHQ"]
+}
+```
 
 * Caution * The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name.
 

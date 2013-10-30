@@ -137,7 +137,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[put|Client-Server-API-2.0#put]]** - save text file
 * **[[archive|Client-Server-API-2.0#archive]]** - create archive
 * **[[extract|Client-Server-API-2.0#extract]]** - extract archive
-* **search** - search for files
+* **[[search|Client-Server-API-2.0#search]]** - search for files
 * **info** - return info for files. (used by client "places" ui)
 * **[[resize|Client-Server-API-2.0#resize]]** - modify image file (resize/crop/rotate)
 * **[[netmount|Client-Server-API-2.0#netmount]]** - mount network volume during user session. Only ftp now supported.
@@ -252,7 +252,18 @@ arguments:
 Response: 
 * *list* : (Array) Files list.
 
----
+### search
+
+Return a list of files and folders list, that match the search string.
+arguments:
+* *cmd* : search
+* *q* : search string,
+
+Response: 
+* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
+
+--
+[[back to command list|Client-Server-API-2.0#command-list]]
 
 ### mkdir
 

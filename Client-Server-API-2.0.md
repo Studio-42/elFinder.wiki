@@ -252,18 +252,7 @@ arguments:
 Response: 
 * *list* : (Array) Files list.
 
-### search
-
-Return a list of files and folders list, that match the search string.
-arguments:
-* *cmd* : search
-* *q* : search string,
-
-Response: 
-* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
-
---
-[[back to command list|Client-Server-API-2.0#command-list]]
+---
 
 ### mkdir
 
@@ -461,6 +450,20 @@ Arguments:
 * *target* : hash of the archive file
 
 Ответ: [[Client-Server-API-2.0#open|open]] с деревом директорий
+
+
+### search
+
+Return a list of files and folders list, that match the search string.
+arguments:
+* *cmd* : search
+* *q* : search string,
+
+Response: 
+* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
+
+--
+[[back to command list|Client-Server-API-2.0#command-list]]
 
 ### archive
 

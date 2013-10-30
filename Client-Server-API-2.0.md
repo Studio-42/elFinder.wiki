@@ -118,29 +118,29 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **open** - open directory
-* **file** - output file contents to the browser (download)
-* **tree**  - return child directories
-* **parents** - return parent directories and its childs
-* **ls** - list files in directory
-* **tmb** - create thumbnails for selected files
+* **[[open|Client-Server-API-2.0#open]]** - open directory
+* **[[file|Client-Server-API-2.0#file]]** - output file contents to the browser (download)
+* **[[tree|Client-Server-API-2.0#tree]]**  - return child directories
+* **[[parents|Client-Server-API-2.0#parents]]** - return parent directories and its childs
+* **[[ls|Client-Server-API-2.0#ls]]** - list files in directory
+* **[[tmb|Client-Server-API-2.0#tmb]]** - create thumbnails for selected files
 * **size** - return size for selected files or total folder(s) size
 * **dim** - return image dimensions
-* **mkdir** - create directory
-* **mkfile** - create text file
-* **rm** - delete file
-* **rename** - rename file
-* **duplicate** - create copy of file
-* **paste** - copy or move files
-* **upload** - upload file
-* **get** - return text file contents
-* **put** - save text file
-* **archive** - create archive
-* **extract** - extract archive
+* **[[mkdir|Client-Server-API-2.0#mkdir]]** - create directory
+* **[[mkfile|Client-Server-API-2.0#mkfile]]** - create text file
+* **[[rm|Client-Server-API-2.0#rm]]** - delete file
+* **[[rename|Client-Server-API-2.0#rename]]** - rename file
+* **[[duplicate|Client-Server-API-2.0#duplicate]]** - create copy of file
+* **[[paste|Client-Server-API-2.0#paste]]** - copy or move files
+* **[[upload|Client-Server-API-2.0#upload]]** - upload file
+* **[[get|Client-Server-API-2.0#get]]** - return text file contents
+* **[[put|Client-Server-API-2.0#put]]** - save text file
+* **[[archive|Client-Server-API-2.0#archive]]** - create archive
+* **[[extract|Client-Server-API-2.0#extract]]** - extract archive
 * **search** - search for files
 * **info** - return info for files. (used by client "places" ui)
-* **resize** - modify image file (resize/crop/rotate)
-* **netmount** - mount network volume during user session. Only ftp now supported.
+* **[[resize|Client-Server-API-2.0#resize]]** - modify image file (resize/crop/rotate)
+* **[[netmount|Client-Server-API-2.0#netmount]]** - mount network volume during user session. Only ftp now supported.
 
 
 ## Command description
@@ -396,7 +396,7 @@ Arguments:
 
 Response: [[Client-Server-API-2.0#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
 
-### read
+### get
 
 Returns the context of a text file.
 
@@ -413,7 +413,7 @@ Response: *content* - text file contents
 }
 </code></pre>
 
-### edit
+### put
 
 Stores text in a file.
 

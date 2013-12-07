@@ -1,13 +1,13 @@
-Sometimes you need to describe files, for example, if you integrating elFinder with enterprise document management system. This howto will show how to extend elFinder to show file description gotten from external source.
+Sometimes you need to describe files, for example if you are integrating elFinder with an enterprise document management system. This howto will show how to extend elFinder to show a file description gotten from external source.
 
-1. Add command for getting/setting description to volume driver.
+1. Add command for getting/setting description to volume driver.  In this example using a file named elFinderVolumeMyDrive.class.php.
 
 ```php
 <?php
 
 class elFinderVolumeMyDriver extends elFinderVolumeLocalFileSystem {
   public function desc($target, $newdesc = NULL) {
-    $path = $this->decode($target);
+      $path = $this->decode($target);  // get readable path from hash
 
       $description = GetYourCoolDescription($target);
 
@@ -24,9 +24,9 @@ class elFinderVolumeMyDriver extends elFinderVolumeLocalFileSystem {
 
 }
 ```
-Replace GetYourCoolDescription($target) and WriteYourCoolDescription($target, $newdesc) with real code for getting/setting description from external source.
+Replace GetYourCoolDescription($target) and WriteYourCoolDescription($target, $newdesc) with real code for getting/setting the description from external source.
 
-2. Register command in connector
+2. Register the command in the elFinder object.  In this example using a file named myelFinder.class.php.
 
 ```php
 <?php
@@ -62,36 +62,66 @@ class myelFinder extends elFinder {
     return array('desc' => $desc);
   }
 ```
-3. Initialize connector with extended volume driver
+
+3. Include these extended files (elFinder subclass and custom volume driver) in the connector.
 
 ```php
 <?php
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderConnector.class.php';
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinder.class.php';
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeDriver.class.php';
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeLocalFileSystem.class.php';
+// don't forget our new included files
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeMyDrive.class.php';
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elmyFinder.class.php';
 
 $opts = array( 
  'roots' => array(
-
     array(
-      'driver' => 'MyDriver',
+      'driver' => 'MyDriver',  // use my custom volume driver
       'path' => '/tmp/myfiles',
       'URL' => 'http://example.com/my-files/',
     ),
  ),
 );
 
-$fm = new myelFinder($opts);
+$connector = new elFinderConnector(new elmyFinder($opts), true);  // instantiate using our custom elFinder object
+$connector->run();
 ```
 
-4. Clone js/commands/info.js end extend it with following code which is using new connector command to get/set description
+4. Edit js/commands/info.js and extend it with following code using the new connector command to get/set description
 
 ```javascript
-var desc = '<div id="elfinder-fm-file-desc">' + msg.calc + '</div>';
-        
-if (editDesc)  {
-      
+// add a 'desc' item to the 'msg' variable near the top of the file
+        msg = {
+            calc : fm.i18n('calc') ,
+            size : fm.i18n('size') ,
+            unknown : fm.i18n('unknown') ,
+            path : fm.i18n('path') ,
+            aliasfor : fm.i18n('aliasfor') ,
+            modify : fm.i18n('modify') ,
+            perms : fm.i18n('perms') ,
+            locked : fm.i18n('locked') ,
+            dim : fm.i18n('dim') ,
+            kind : fm.i18n('kind') ,
+            files : fm.i18n('files') ,
+            folders : fm.i18n('folders') ,
+            items : fm.i18n('items') ,
+            yes : fm.i18n('yes') ,
+            no : fm.i18n('no') ,
+            link : fm.i18n('link') ,
+            desc: fm.i18n('desc') // our new property
+        };
+```
+```javascript
+// add the dialog control markup after the 3 'content.push' lines in the middle of the file
+var editDesc = true;
+var desc = '<div id="elfinder-fm-file-desc">' + msg.calc + '</div>';        
+if (editDesc)  {    
 	desc  = '<textarea cols="20" rows="5" id="elfinder-fm-file-desc" class="ui-widget ui-widget-content" disabled="true" >' + msg.calc + '</textarea><input type="button" id="elfinder-fm-file-desc-btn-save" value="' + fm.i18n('btnSave') + '" />';
 }
 
-content.push(row.replace(l, Drupal.t('Description')).replace(v , desc));
+content.push(row.replace(l, 'Description').replace(v , desc));
         
 fm.request({
 	data : {
@@ -112,10 +142,27 @@ fm.request({
 	}
 });
 ```
-
+```javascript
+// just above the 'Load Thumbnail' code
+    if (editDesc) {
+      var inputDesc = $('#elfinder-fm-file-desc', dialog);
+      var btnSave = $('#elfinder-fm-file-desc-btn-save', dialog).button();
+      
+      btnSave.click(function() {
+        fm.lockfiles({files : [file.hash]});
+        fm.request({
+          data   : {cmd : 'desc', target : file.hash, content : inputDesc.val()},
+          notify : {type : 'desc', cnt : 1}
+          })
+					.always(function() {
+						fm.unlockfiles({files : [file.hash]})
+					});
+      });
+    }
+```
 Full extended info command source code can be found at [http://drupalcode.org/project/elfinder.git/blob/refs/heads/7.x-2.x:/js/info.js](http://drupalcode.org/project/elfinder.git/blob/refs/heads/7.x-2.x:/js/info.js)
 
-4. Initialize client as following:
+4. Finally, initialize the client using the following:
 
 ```html
 <script type="text/javascript" src="elfinder.min.js"></script>

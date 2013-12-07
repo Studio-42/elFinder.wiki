@@ -1,6 +1,6 @@
 `edit` command supports any (I hope) WYSIWYG.
 
-Here is simple example for TinyMCE:
+## Here is simple example for TinyMCE v3.x:
 
 ```javascript
 // init 
@@ -40,9 +40,7 @@ var opts = {
 
 This is just example to get the idea how it works (I'm not TinyMCE guru so maybe somebody can fix the code).
 
-Others WYSIWYGs examples are welcome.
-
-## tinyMCE 4.0.1 as custom editor
+## And here is simple example for TinyMCE v 4.x as custom editor
 
 In file 'elfinder.html':
 
@@ -80,3 +78,5 @@ In file 'elfinder.html':
 ```
 
 With this method you don't have to download tinyMCE because you get it from CDN site.
+
+Others WYSIWYGs examples are welcome.

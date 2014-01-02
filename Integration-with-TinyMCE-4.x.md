@@ -35,10 +35,10 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
     },
     mySubmit: function (URL) {
       // pass selected file path to TinyMCE
-      top.tinymce.activeEditor.windowManager.getParams().setUrl(URL);
+      parent.tinymce.activeEditor.windowManager.getParams().setUrl(URL);
 
       // close popup window
-      top.tinymce.activeEditor.windowManager.close();
+      parent.tinymce.activeEditor.windowManager.close();
     }
   }
 

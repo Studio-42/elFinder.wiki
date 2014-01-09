@@ -422,7 +422,11 @@ Arguments (passed in via HTTP POST):
 * *target* : hash of the file
 * *content* : new contents of the file
 
-Response: *changed*: array of files that were successfully uploaded
+Response:
+
+An array of successfully uploaded files if success, an error otherwise.
+
+* *added* : array of files that were successfully uploaded
 
 ### extract
 

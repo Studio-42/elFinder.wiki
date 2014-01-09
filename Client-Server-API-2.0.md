@@ -419,7 +419,6 @@ Stores text in a file.
 
 Arguments (passed in via HTTP POST):
 * *cmd* : edit
-* *current* : hash of the directory where the file is stored
 * *target* : hash of the file
 * *content* : new contents of the file
 

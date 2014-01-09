@@ -422,22 +422,7 @@ Arguments (passed in via HTTP POST):
 * *target* : hash of the file
 * *content* : new contents of the file
 
-Response: *file* - an object file similar to the one described in _cdc_ command [[Client-Server-API-2.0#open|open]]
-<pre><code class="javascript">
-{
-    "file" : {
-        "name"  : "README.txt",
-        "hash"  : "8d331825ebfbe1ddae14d314bf81a712",
-        "url"   : "http://localhost:8001/~troex/git/elfinder/files/wiki/README.txt",
-        "date"  : "Today 14:25",
-        "mime"  : "text/plain",
-        "size"  : 1171,
-        "read"  : true,
-        "write" : true,
-        "rm"    : true
-    }
-}
-</code></pre>
+Response: *changed*: array of files that were successfully uploaded
 
 ### extract
 

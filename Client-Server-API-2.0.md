@@ -426,7 +426,7 @@ Response:
 
 An array of successfully uploaded files if success, an error otherwise.
 
-* *added* : array of files that were successfully uploaded
+* *changed* : array of files that were successfully uploaded
 
 ### extract
 

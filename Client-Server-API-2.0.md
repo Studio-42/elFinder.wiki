@@ -165,8 +165,7 @@ Response:
 * Optional
  * **uplMaxSize** : (String) Allowed upload max size. For example "32M" 
  * **options** : (Object) Further information about the folder and its volume
-
-```javascript
+ ```javascript
 {
   options : {
     "path"          : "files/folder42",                                 // (String) Current folder path
@@ -187,7 +186,7 @@ Response:
     }
   }
 }
-```
+ ```
 
 * *debug* : (Object) Debug information, if you specify the corresponding connector option.
 
@@ -216,11 +215,14 @@ Response:
 
 ### file
 
-Output file into browser.
+Output file into browser. This command applies to download and preview actions.
+
 Arguments:
 * *cmd* : file
 * *target* : file's hash,
-* *download* : Send headers to force download file instead of opening it in the browser (may need to set Content-Disposition, Content-Location and Content-Transfer-Encoding).
+* *download* : Send headers to force download file instead of opening it in the browser.
+May need to set Content-Disposition, Content-Location and Content-Transfer-Encoding.
+Content-Disposition should have 'inline' for preview action or 'attachments' for download.
 
 
 ### tree
@@ -234,8 +236,7 @@ Response:
 * *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
 
 ### parents
-
-Return all parents folders and its subfolders on required (in connector options) deep.
+Return all parent folders and its subfolders on required (in connector options) deep.
 Arguments:
 * *cmd* : parents
 * *target* : folder's hash,

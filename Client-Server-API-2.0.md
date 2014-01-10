@@ -159,11 +159,12 @@ Response:
 
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
-* **files** : (Array) array of objects - files in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
+* **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
 [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
-* **uplMaxSize** : (String) Optionally. Allowed upload max size. For example "32M" 
-* **options** : (Object) Optionally. Further information about the folder and its volume
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
+* Optional
+ * **uplMaxSize** : (String) Allowed upload max size. For example "32M" 
+ * **options** : (Object) Further information about the folder and its volume
 
 ```javascript
 {

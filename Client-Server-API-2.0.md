@@ -100,7 +100,7 @@ Example:
     "dirs"   : 1,                    // (Number) Only for directories. Marks if directory has child directories inside it. 0 (or not set) - no, 1 - yes. Do not need to calculate amount.
     "read"   : 1,                    // (Number) is readable
     "write"  : 1,                    // (Number) is writable
-    "locked" : 0,                    // (Number) is file locked. If locked that object cannot be deleted and renamed
+    "locked" : 0,                    // (Number) is file locked. If locked that object cannot be deleted,  renamed or moved
     "tmb"    : 'bac0d45b625f8d4633435ffbd52ca495.png' // (String) Only for images. Thumbnail file name, if file do not have thumbnail yet, but it can be generated than it must have value "1"
     "alias"  : "files/images",       // (String) For symlinks only. Symlink target path.
     "thash"  : "l1_c2NhbnMy",        // (String) For symlinks only. Symlink target hash.

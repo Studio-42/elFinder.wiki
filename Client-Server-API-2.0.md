@@ -118,23 +118,23 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **[[open|Client-Server-API-2.0#wiki-open]]** - open directory
-* **[[file|Client-Server-API-2.0#wiki-file]]** - output file contents to the browser (download)
+* **[[open|Client-Server-API-2.0#wiki-open]]** - open directory and initializes data when no directory is defined (first iteration)
+* **[[file|Client-Server-API-2.0#wiki-file]]** - output file contents to the browser (download/preview)
 * **[[tree|Client-Server-API-2.0#wiki-tree]]**  - return child directories
-* **[[parents|Client-Server-API-2.0#wiki-parents]]** - return parent directories and its childs
+* **[[parents|Client-Server-API-2.0#wiki-parents]]** - return parent directories and its subdirectory childs
 * **[[ls|Client-Server-API-2.0#wiki-ls]]** - list files in directory
 * **[[tmb|Client-Server-API-2.0#wiki-tmb]]** - create thumbnails for selected files
 * **size** - return size for selected files or total folder(s) size
 * **dim** - return image dimensions
 * **[[mkdir|Client-Server-API-2.0#wiki-mkdir]]** - create directory
 * **[[mkfile|Client-Server-API-2.0#wiki-mkfile]]** - create text file
-* **[[rm|Client-Server-API-2.0#wiki-rm]]** - delete file
+* **[[rm|Client-Server-API-2.0#wiki-rm]]** - delete files/directories
 * **[[rename|Client-Server-API-2.0#wiki-rename]]** - rename file
 * **[[duplicate|Client-Server-API-2.0#wiki-duplicate]]** - create copy of file
 * **[[paste|Client-Server-API-2.0#wiki-paste]]** - copy or move files
 * **[[upload|Client-Server-API-2.0#wiki-upload]]** - upload file
-* **[[get|Client-Server-API-2.0#wiki-get]]** - return text file contents
-* **[[put|Client-Server-API-2.0#wiki-put]]** - save text file
+* **[[get|Client-Server-API-2.0#wiki-get]]** - output plain/text file contents (preview)
+* **[[put|Client-Server-API-2.0#wiki-put]]** - save text file content
 * **[[archive|Client-Server-API-2.0#wiki-archive]]** - create archive
 * **[[extract|Client-Server-API-2.0#wiki-extract]]** - extract archive
 * **[[search|Client-Server-API-2.0#wiki-search]]** - search for files
@@ -150,17 +150,15 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 Returns information about requested directory and its content, optionally can return directory tree as **files**, and **options** for the current volume.
 
 Arguments:
-
 * **init** : (true|false|not set), optional parameter. If **true** indicates that this request is an initialization request and its response must include the value **api** (number or string >= 2) and should include the **options** object, but will still work without it. Also, this option affects the processing of parameter **target** hash value. If **init == true** and **target** is not set or that directory doesn't exist, then the data connector must return the root directory of the default volume. Otherwise it must return error "File not found".
 * **target** : (string) Hash of directory to open. Required if **init == false** or **init** is not set
 * **tree** : (true|false), optional. If true, response must contain subfolders trees of roots directories.
 
 Response:
-
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
-* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
+* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 * **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
-[[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
+[[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
 * Optional
  * **uplMaxSize** : (String) Allowed upload max size. For example "32M" 
@@ -221,28 +219,68 @@ Arguments:
 * *cmd* : file
 * *target* : file's hash,
 * *download* : Send headers to force download file instead of opening it in the browser.
+
+
 May need to set Content-Disposition, Content-Location and Content-Transfer-Encoding.
 Content-Disposition should have 'inline' for preview action or 'attachments' for download.
 
 
 ### tree
 
-Return folder's subfolders on required (in connector options) deep.
+Return folder's subfolders.
+
 Arguments:
 * *cmd* : tree
 * *target* : folder's hash
 
 Response: 
-* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]] 
 
 ### parents
-Return all parent folders and its subfolders on required (in connector options) deep.
+
+Returns all parent folders and its subfolders on required (in connector options) deep.
+This command is invoked when a directory is reloaded in the client. Data provided by 'parents' command should enable the correct drawing of tree hierarchy directories.
+
 Arguments:
 * *cmd* : parents
 * *target* : folder's hash,
 
 Response: 
-* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]] 
+
+Example:
+
+With the present hierarchy
+<pre>
+/root1
+  /dir1
+    /dir11
+      /dir111            
+    /dir12
+      /dir121
+  /dir2
+    /dir22
+    /dir23
+      /dir231
+/root2
+</pre> 
+
+Should 'dir111' be reloaded, 'parents' data should return:
+* 'dir111' parent directories
+* for each parent directory, its subdirectories (no more depth is needed)
+* should multiroot nodes be implemented, its root nodes (and optionally children)
+ 
+This way, client-side component will render the following reloaded hierarchy
+<pre>
+/root1
+  /dir1
+    /dir11
+      /dir111      
+    /dir12
+  /dir2
+/root2
+</pre>
+
 
 ### ls
 
@@ -254,19 +292,18 @@ arguments:
 Response: 
 * *list* : (Array) Files list.
 
----
 
 ### mkdir
 
 Create a new directory.
 
-arguments:
+Arguments:
 * *cmd* : mkdir
 * *target* : hash of target directory,
 * *name* : New directory name
 
 Response: 
-* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
+* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 
 ### mkfile
 
@@ -278,7 +315,7 @@ Arguments:
 * *name* : New file name
 
 Response: 
-* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]]
+* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 
 
 ### rename
@@ -287,11 +324,12 @@ Renaming a directory/file
 
 Arguemnts:
 * *cmd* : rename
-* *current* : hash of the directory where the file is located
 * *target* : hash directory/file renaming
 * *name* : New name of the directory/file
 
-Response: [[Client-Server-API-2.0#open|open]] (if you renamed it, then open back with a directory tree) and select - hash rename the directory / file
+Response: 
+* *added* : (Array) array of file and directory objects renamed. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
+* *removed* : (Array) array of file and directory 'hashes' that were successfully remoevd
 
 ### upload
 
@@ -303,10 +341,9 @@ Arguments (HTTP POST):
 * *upload[]* : array of multipart files to upload
 
 Response:
-
 An array of successfully uploaded files if success, an error otherwise.
 
-* *added* : array of files that were successfully uploaded
+* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 
 1. If the files could not be loaded, return the following:
 <pre><code class="javascript">
@@ -350,9 +387,11 @@ Arguments:
 * *cut* : _1_ if the files are moved, missing if the files are copied
 
 Response:
+
 If the copy / move is successful:
-* *added* : (Array) array of file and directory objects pasted
-* *removed* : (Array) array of file and directory hashes that were successfully deleted
+
+* *added* : (Array) array of file and directory objects pasted. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
+* *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
 
 ``` javascript
 {
@@ -378,13 +417,11 @@ Recursively removes files and directories.
 
 Arguments:
 * *cmd* : rm
-* *current* : hash of the directory from which to delete files
 * *targets* : (Array) array of file and directory hashes to delete
 
 Response:
-* *removed* : (Array) array of file and directory hashes that were successfully deleted
+* *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
 
-Response: [[Client-Server-API-2.0#open|open]] A tree of directories removed with *error* or *errorData*.
 
 ### duplicate
 
@@ -400,14 +437,16 @@ Response: [[Client-Server-API-2.0#open|open]] (if you copy a directory, then ope
 
 ### get
 
-Returns the context of a text file.
+Returns the context of a plain/text file (preview)
 
-Аргументы:
+Arguments:
 * *cmd* : read
 * *current* : hash of the directory where the file is stored
 * *target* : hash of the file
 
-Response: *content* - text file contents
+Response: 
+
+* *content* - text file contents (raw string)
 
 <pre><code class="javascript">
 {
@@ -425,10 +464,9 @@ Arguments (passed in via HTTP POST):
 * *content* : new contents of the file
 
 Response:
-
 An array of successfully uploaded files if success, an error otherwise.
 
-* *changed* : array of files that were successfully uploaded
+* *changed* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 
 ### extract
 
@@ -450,10 +488,8 @@ arguments:
 * *q* : search string,
 
 Response: 
-* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.0#information-about-filedirectory]] 
+* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]] 
 
---
-[[back to command list|Client-Server-API-2.0#command-list]]
 
 ### archive
 
@@ -489,6 +525,17 @@ Response:
 }
 </code></pre>
 
+### info
+
+Returns information about **places** nodes
+
+Arguments:
+* *cmd* : info
+* *targets[]* : hash paths of the places nodes
+
+Response:
+* *files*: (Array of data) places directories info data [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
+
 ### resize
 
 Change the size of an image.
@@ -517,3 +564,6 @@ Arguments:
 * *pass* : password. Required.
 * *alias* : mount point name. For future usage. Now not used on client side.
 * *options* : additional options for driver. For future usage. Now not used on client side.
+
+--
+[[back to command list|Client-Server-API-2.0#wiki-command-list]]

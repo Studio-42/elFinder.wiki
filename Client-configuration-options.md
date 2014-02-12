@@ -109,7 +109,7 @@ Remeber last opened dir to open it after reload or in next session. This is stor
 
 <a name="useBrowserHistory"></a>
 ## useBrowserHistory
-Use browser native history with supported browsers. This option give URI hash that holder position hash of elFinder.
+Use browser native history by hash-change with supported browsers. This option give URI hash that holder position hash of elFinder.
 
 **Data type:** boolean  
 **Default value:** `true`

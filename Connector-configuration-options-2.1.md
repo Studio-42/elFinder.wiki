@@ -169,6 +169,7 @@ See more options below
 * [copyJoin](#wiki-copyJoin) - Merge new and old content on paste  
 * [copyFrom](#wiki-copyFrom) - Allow to copy from this volume to other ones  
 * [copyTo](#wiki-copyTo) - Allow to copy from other volumes to this one  
+* [tmpPath](#wiki-tmpPath) - (temporary) Directory for uploads
 * [uploadOverwrite](#wiki-uploadOverwrite) - Replace files with the same name on upload or give them new names  
 * [uploadAllow](#wiki-uploadAllow) - Mimetypes allowed to upload  
 * [uploadDeny](#wiki-uploadDeny) - Mimetypes not allowed to upload  
@@ -305,7 +306,7 @@ Image manipulations library. Can be `auto`, `imagick` or `gd`
 
 <a name="tmbPath"></a>
 ## tmbPath
-Directory for thumbnails
+Directory for thumbnails.  If this is a simple filename, it will be prefixed with the root directory path.  If you choose to use a location outside of the root directory, you should use a full pathname as a relative path using ellipses will get mangled and may not work (create thumbnails because tmbPath is NOT writable) on some server OS's.
 
 **Data type:** string  
 **Default value:** `'.tmb'`
@@ -382,6 +383,14 @@ Allow to copy from other volumes to this one
 
 **Data type:** boolean  
 **Default value:** `true`
+
+
+<a name="tmpPath"></a>
+## tmpPath
+Temporary directory used for uploads.  The default tmpPath is to use 'tmbPath'.  If you choose to use another location, set 'tmpPath' to a full pathname.
+
+**Data type:** string  
+**Default value:** `''`  // defaults to 'tmbPath'
 
 
 <a name="uploadOverwrite"></a>

@@ -41,6 +41,8 @@ http://elfinder.codeplex.com/
 https://github.com/alphalemon/ElFinderBundle  
 https://github.com/avocode/ElFinderBundle - 2.1 branch
 
+**Laravel4 Package**  
+https://github.com/barryvdh/laravel-elfinder
 
 **Yii framework**  
 http://www.yiiframework.com/extension/ezzeelfinder  

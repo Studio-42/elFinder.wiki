@@ -38,8 +38,8 @@ http://elfinder.codeplex.com/
 
 
 **Symfony2 Bundle**  
+https://github.com/helios-ag/FMElfinderBundle
 https://github.com/alphalemon/ElFinderBundle  
-https://github.com/avocode/ElFinderBundle - 2.1 branch
 
 **Laravel4 Package**  
 https://github.com/barryvdh/laravel-elfinder

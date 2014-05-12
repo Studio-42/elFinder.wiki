@@ -39,6 +39,7 @@ http://elfinder.codeplex.com/
 
 **Symfony2 Bundle**  
 https://github.com/helios-ag/FMElfinderBundle
+
 https://github.com/alphalemon/ElFinderBundle  
 
 **Laravel4 Package**  

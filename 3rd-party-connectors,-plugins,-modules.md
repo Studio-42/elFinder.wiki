@@ -44,6 +44,7 @@ https://github.com/alphalemon/ElFinderBundle
 
 **Laravel4 Package**  
 https://github.com/barryvdh/laravel-elfinder
+
 https://github.com/ahmadazimi/laravel-media-manager
 
 **Yii framework**  

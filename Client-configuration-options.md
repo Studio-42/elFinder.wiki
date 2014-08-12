@@ -552,9 +552,8 @@ Timeout for upload using iframe.
 
 <a name="sync"></a>
 ## sync
-Sync content by refreshing cwd every N seconds.
-
-**todo:** fix it, probably broken.
+Sync content by refreshing cwd every N milliseconds.
+Value must be bigger than 1000.
 
 **Data type:** number  
 **Default value:** `0` (do not sync)

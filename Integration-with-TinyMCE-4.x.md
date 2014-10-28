@@ -16,7 +16,7 @@ function elFinderBrowser (field_name, url, type, win) {
     resizable: 'yes'
   }, {
     setUrl: function (url) {
-      win.document.getElementById(field_name).value = url.url;
+      win.document.getElementById(field_name).value = url;
     }
   });
   return false;

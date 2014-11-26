@@ -274,7 +274,7 @@ commandsOptions : {
 	// configure value for "getFileCallback" used for editor integration
 	getfile : {
 		// send only URL or URL+path if false
-		onlyURL  : true,
+		onlyURL  : false,
 
 		// allow to return multiple files info
 		multiple : false,

@@ -1,0 +1,598 @@
+This is a list of the available options for elFinder client (javascript) part, along with their default values. Options are specified by passing an object with certain properties into the first argument of `$.elfinder()`. Example:
+
+```javascript
+var options = {
+	url  : 'php/connector.php',
+	lang : 'en'
+}
+$('#elfinder').elfinder(options);
+```
+
+**Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the `js/elFinder.options.js` file.
+
+## Localization
+
+You can use localization to change volume folder name (similar to `alias` option but without overwriting return path) like:
+
+```javascript
+elFinder.prototype.i18.en.messages.volumes_media = 'User media files';
+// or
+elFinder.prototype.i18.ru.messages.volumes_files = 'мое папко';
+```
+
+where `files` or `media` is name of your volume root folder.
+
+
+## Contents
+
+* [url](#wiki-url) - Connector URL  
+* [lang](#wiki-lang) - The interface lang to use  
+* [customData](#wiki-customData) - Data to append to all requests and to upload files  
+* [cssClass](#wiki-cssClass) - Additional css class for filemanager node  
+* [rememberLastDir](#wiki-rememberLastDir) - Remeber last opened dir to open it after reload or in next session
+* [reloadClearHistory](#reloadClearHistory) - Clear historys(elFinder) on reload(not browser) function
+* [useBrowserHistory](#wiki-useBrowserHistory) - Use browser native history with supported browsers
+* [onlyMimes](#wiki-onlyMimes) - Display only certain files based on their mime type  
+* [validName](#wiki-validName) - Used to validate file names  
+* [defaultView](#wiki-defaultView) - Default view mode  
+* [sort](#wiki-sort) - How to sort files in a directory view  
+* [sortDirect](#wiki-sortDirect) - Sort order  
+* [width](#wiki-width) - The width of the elFinder main interface  
+* [height](#wiki-height) - The height of the elFinder main interface (in pixels)  
+* [clientFormatDate](#wiki-clientFormatDate) - Format dates using client  
+* [UTCDate](#wiki-UTCDate) - Show datetime in UTC timezone  
+* [dateFormat](#wiki-dateFormat) - File modification datetime format  
+* [fancyDateFormat](#wiki-fancyDateFormat) - File modification datetime format for last two days (today, yesterday)  
+* [commands](#wiki-commands) - Active commands list  
+* [commandsOptions](#wiki-commandsOptions) - Commands options used to interact with external callbacks, editors, plugins  
+* [getFileCallback](#wiki-getFileCallback) - Callback function for "getfile" command  
+* [handlers](#wiki-handlers) - Event listeners to bind on elFinder init  
+* [ui](#wiki-ui) - UI plugins to load  
+* [uiOptions](#wiki-uiOptions) - Specifies the configuration for the elFinder UI  
+* [contextmenu](#wiki-contextmenu) - The configuration for the right-click context menu  
+* [resizable](#wiki-resizable) - Whether or not the elFinder interface will be resizable  
+* [notifyDelay](#wiki-notifyDelay) - Timeout before open notifications dialogs  
+* [dragUploadAllow](#wiki-dragUploadAllow) - Allow to drag and drop to upload files  
+* [allowShortcuts](#wiki-allowShortcuts) - Allow shortcuts  
+* [loadTmbs](#wiki-loadTmbs) - Amount of thumbnails to create per one request  
+* [showFiles](#wiki-showFiles) - Lazy load  
+* [showThreshold](#wiki-showThreshold) - Lazy load  
+* [requestType](#wiki-requestType) - The AJAX request type  
+* [urlUpload](#wiki-urlUpload) - Separate URL to upload file to  
+* [iframeTimeout](#wiki-iframeTimeout) - Timeout for upload using iframe  
+* [sync](#wiki-sync) - Sync content by refreshing cwd every N seconds  
+* [cookie](#wiki-cookie) - Cookie option for browsers that does not support localStorage  
+* [debug](#wiki-debug) - Debug config  
+
+
+***
+
+
+<a name="url"></a>
+## url
+Connector URL. This is the only required option. Can be absolute or relative
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="lang"></a>
+## lang
+The interface lang to use. Can currently be one of the following: `ar`, `bg`, `ca`, `cs`, `de`, `en`, `es`, `fr`, `hu`, `jp`, `nl`, `pl`, `pt_BR`, `ru`, `zh_CN`. You will also need to include corresponding language file from `js/i18n` directory.
+
+**Data type:** string  
+**Default value:** `'en'`
+
+
+<a name="customData"></a>
+## customData
+Data to append to all requests and to upload files. These can be any extra data that must be passed to the connector script. For example, you could use these to pass authentication information.
+
+**Data type:** object  
+**Default value:** `{}`
+
+
+<a name="cssClass"></a>
+## cssClass
+Additional css class for filemanager node. This will be applied to the main filemanager container.
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="rememberLastDir"></a>
+## rememberLastDir
+Remeber last opened dir to open it after reload or in next session. This is stored in browser cookie.
+
+
+**Data type:** boolean  
+**Default value:** `true`
+
+<a name="reloadClearHistory"></a>
+## reloadClearHistory
+Clear historys(elFinder) on reload(not browser) function.
+Historys was cleared on Reload function on elFinder 2.0. (value is true)
+
+**Data type:** boolean  
+**Default value:** `false`
+
+
+<a name="useBrowserHistory"></a>
+## useBrowserHistory
+Use browser native history by hash-change with supported browsers. This option give URI hash that holder position hash of elFinder.
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="onlyMimes"></a>
+## onlyMimes
+Display only certain files based on their mime type.
+
+**Data type:** array  
+**Default value:** `[]`  
+**Example:**
+
+```javascript
+onlyMimes: ["image"] // display all images
+onlyMimes: ["image/png", "application/x-shockwave-flash"] // display png and flash
+```
+
+
+<a name="validName"></a>
+## validName
+Used to validate file names. By default, no empty names or '..' allowed.
+
+**Data type:** boolean, regexp, or function  
+**Default value:** `false`  
+**Example:**
+
+```javascript
+// disable names with spaces
+validName: /^[^\s]$/
+```
+
+<a name="defaultView"></a>
+## defaultView
+Default view mode. Can be `icons` and `list`.
+
+**Data type:** string  
+**Default value:** `'icons'`  
+
+
+<a name="sort"></a>
+## sort
+How to sort files in a directory view.
+
+**Data type:** string  
+**Default value:** `'nameDirsFirst'`  
+**Available options:**  
+`'nameDirsFirst'` - sort by name, directory first  
+`'kindDirsFirst'` - sort by kind, name, directory first  
+`'sizeDirsFirst'` - sort by size, name, directory first  
+`'name'` - sort by name  
+`'kind'` - sort by kind, name  
+`'size'` - sort by size, name
+
+
+<a name="sortDirect"></a>
+## sortDirect
+Sort order.
+
+**Data type:** string  
+**Default value:** `'asc'`  
+**Available options:**  
+`'asc'`  - ascent sorting  
+`'desc'` - descent sorting
+
+
+<a name="width"></a>
+## width
+The width of the elFinder main interface.
+
+**Data type:** string or number  
+**Default value:** `'auto'`  
+**Available options:** Can be the string `'auto'` or any number measurement (in pixels).
+
+
+<a name="height"></a>
+## height
+The height of the elFinder main interface (in pixels).
+
+**Data type:** number  
+**Default value:** `400`
+
+
+<a name="clientFormatDate"></a>
+## clientFormatDate
+Format dates using client. If set to false - backend date format will be used.
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="UTCDate"></a>
+## UTCDate
+Show datetime in UTC timezone. Requires `clientFormatDate` set to `true`.
+
+**Data type:** boolean  
+**Default value:** `false`
+
+
+<a name="dateFormat"></a>
+## dateFormat
+File modification datetime format. Value from selected language is used by default.  
+Set format here to overwrite it. Format is set in PHP [date](http://php.net/date) maner
+
+**Data type:** String  
+**Default value:** `''`  
+**Example:** `dateFormat : 'M d, Y h:i A'` will return `Mar 13, 2012 05:27 PM`
+
+
+<a name="fancyDateFormat"></a>
+## fancyDateFormat
+File modification datetime format for last two days (today, yesterday).  
+Same syntax as for `dateFormat`. Use `$1` for "Today" and "Yesterday" placeholder.
+
+**Data type:** String  
+**Default value:** `''`  
+**Example:** `fancyDateFormat : '$1 H:m:i'` will return `Today 21:59:34`
+
+
+<a name="commands"></a>
+## commands
+Active commands list. You can set any list of enabled commands here if some minimal required commands will be missed here, elFinder will add them to list automatically.
+
+**Data type:** array   
+**Default value:**
+
+```javascript
+commands : [
+	'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
+	'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
+	'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
+	'resize', 'sort'
+]
+```
+
+**Example:**
+
+```javascript
+// say you want to disable only a couple of commands
+var myCommands = elFinder.prototype._options.commands;
+var disabled = ['extract', 'archive'];
+$.each(disabled, function(i, cmd) {
+	(idx = $.inArray(cmd, myCommands)) !== -1 && myCommands.splice(idx,1);
+});
+
+var options = {
+	url : 'php/connector.php',
+	commands : myCommands
+}
+```
+
+
+<a name="commandsOptions"></a>
+## commandsOptions
+Commands options used to interact with external callbacks, editors, plugins.
+
+**Data type:** object  
+**Default value:**
+
+```javascript
+commandsOptions : {
+	// configure value for "getFileCallback" used for editor integration
+	getfile : {
+		// send only URL or URL+path if false
+		onlyURL  : false,
+
+		// allow to return multiple files info
+		multiple : false,
+
+		// allow to return folders info
+		folders  : false,
+
+		// action after callback (close/destroy)
+		oncomplete : ''
+	},
+
+	// "upload" command options.
+	upload : {
+		ui : 'uploadbutton'
+	},
+
+	// "quicklook" command options. For additional extensions
+	quicklook : {
+		autoplay : true,
+		jplayer  : 'extensions/jplayer'
+	},
+
+	// configure custom editor for file editing command
+	edit : {
+		// list of allowed mimetypes to edit
+		// if empty - any text files can be edited
+		mimes : [],
+
+		// edit files in wysisyg's
+		editors : [
+			// {
+			// 	/**
+			// 	 * files mimetypes allowed to edit in current wysisyg
+			// 	 * @type  Array
+			// 	 */
+			// 	mimes : ['text/html'], 
+			// 	/**
+			// 	 * Called when "edit" dialog loaded.
+			// 	 * Place to init wysisyg.
+			// 	 * Can return wysisyg instance
+			// 	 *
+			// 	 * @param  DOMElement  textarea node
+			// 	 * @return Object
+			// 	 */
+			// 	load : function(textarea) { },
+			// 	/**
+			// 	 * Called before "edit" dialog closed.
+			// 	 * Place to destroy wysisyg instance.
+			// 	 *
+			// 	 * @param  DOMElement  textarea node
+			// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
+			// 	 * @return void
+			// 	 */
+			// 	close : function(textarea, instance) { },
+			// 	/**
+			// 	 * Called before file content send to backend.
+			// 	 * Place to update textarea content if needed.
+			// 	 *
+			// 	 * @param  DOMElement  textarea node
+			// 	 * @param  Object      wysisyg instance (if was returned by "load" callback)
+			// 	 * @return void
+			// 	 */
+			// 	save : function(textarea, editor) {}
+			// 
+			// }
+		]
+	},
+
+	// help dialog tabs
+	help : { view : ['about', 'shortcuts', 'help'] }
+}
+```
+
+For more info how to use `edit` options refer [[Using custom editor to edit files within elFinder]]
+
+
+<a name="getFileCallback"></a>
+## getFileCallback
+Callback function for "getfile" command. Required to use elFinder with WYSIWYG editors, external callbacks.  
+For more info how to use this function refer to wiki WYSIWYG integrations examples.
+
+**Data type:** function  
+**Default value:** `null` (command not active)
+
+
+<a name="handlers"></a>
+## handlers
+Event listeners to bind on elFinder init.  
+For more info refer [[Client event API]].
+
+**Data type:** object  
+**Default value:** `{}`  
+**Example:**
+
+```javascript
+handlers : {
+	// extract archive files on upload
+	upload : function(event, instance) {
+		var uploadedFiles = event.data.added;
+		var archives = ['application/zip', 'application/x-gzip', 'application/x-tar', 'application/x-bzip2'];
+		for (i in uploadedFiles) {
+			var file = uploadedFiles[i];
+			if (jQuery.inArray(file.mime, archives) >= 0) {
+				instance.exec('extract', file.hash);
+			}
+		}
+	},
+
+	open   : function(event) { console.log(event.data); }
+}
+```
+
+<a name="ui"></a>
+## ui
+UI plugins to load. `places` value not activated by default.
+
+**Data type:** array  
+**Default value:** `['toolbar', 'tree', 'path', 'stat']`  
+**Full value:** `['toolbar', 'places', 'tree', 'path', 'stat']`  
+
+<a name="uiOptions"></a>
+## uiOptions
+Specifies the configuration for the elFinder UI.
+
+**Data type:** object  
+**Default value:**
+
+```javascript
+uiOptions : {
+	// toolbar configuration
+	toolbar : [
+		['back', 'forward'],
+		// ['reload'],
+		// ['home', 'up'],
+		['mkdir', 'mkfile', 'upload'],
+		['open', 'download', 'getfile'],
+		['info'],
+		['quicklook'],
+		['copy', 'cut', 'paste'],
+		['rm'],
+		['duplicate', 'rename', 'edit', 'resize'],
+		['extract', 'archive'],
+		['search'],
+		['view'],
+		['help']
+	],
+
+	// directories tree options
+	tree : {
+		// expand current root on init
+		openRootOnLoad : true,
+		// auto load current dir parents
+		syncTree : true
+	},
+
+	// navbar options
+	navbar : {
+		minWidth : 150,
+		maxWidth : 500
+	},
+
+	// current working directory options
+	cwd : {
+		// display parent directory in listing as ".."
+		oldSchool : false
+	}
+}
+```
+
+
+<a name="contextmenu"></a>
+## contextmenu
+The configuration for the right-click context menu.
+Need some better documentation on this.
+
+**Data type:** object  
+**Default value:**
+
+```javascript
+contextmenu : {
+	// navbarfolder menu
+	navbar : ['open', '|', 'copy', 'cut', 'paste', 'duplicate', '|', 'rm', '|', 'info'],
+
+	// current directory menu
+	cwd    : ['reload', 'back', '|', 'upload', 'mkdir', 'mkfile', 'paste', '|', 'info'],
+
+	// current directory file menu
+	files  : [
+		'getfile', '|','open', 'quicklook', '|', 'download', '|', 'copy', 'cut', 'paste', 'duplicate', '|',
+		'rm', '|', 'edit', 'rename', 'resize', '|', 'archive', 'extract', '|', 'info'
+	]
+},
+```
+
+
+<a name="resizable"></a>
+## resizable
+Whether or not the elFinder interface will be resizable. This only works if jQuery UI has the `resizable` plugin loaded.
+
+**Data type:** boolean  
+**Default value:** true
+
+
+<a name="notifyDelay"></a>
+## notifyDelay
+Timeout before open notifications dialogs.
+
+**Data type:** number  
+**Default value:** `500` (0.5 second)
+
+
+<a name="dragUploadAllow"></a>
+## dragUploadAllow
+Allow to drag and drop to upload files.
+
+**Data type:** string  
+**Default value:** `'auto'`
+
+
+<a name="allowShortcuts"></a>
+## allowShortcuts
+Allow shortcuts
+
+**Data type:** boolean  
+**Default value:** `true`
+
+
+<a name="loadTmns"></a>
+## loadTmbs
+Amount of thumbnails to create per one request
+
+**Data type:** number  
+**Default value:** `5`
+
+
+<a name="showFiles"></a>
+## showFiles
+Lazy load. Amount of files display at once.
+
+**Data type:** number  
+**Default value:** `30`
+
+
+<a name="showThreshold"></a>
+## showThreshold
+Lazy load. Distance in px to cwd bottom edge to start displaying files.
+
+**Data type:** number  
+**Default value:** `50`
+
+
+<a name="requestType"></a>
+## requestType
+The AJAX request type. Available choices are `post` and `get`.
+
+**Data type:** string  
+**Default value:** `'get'`
+
+
+<a name="urlUpload"></a>
+## urlUpload
+Separate URL to upload file to. If not set - connector URL will be used.
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="iframeTimeout"></a>
+## iframeTimeout
+Timeout for upload using iframe.
+
+**Data type:** number  
+**Default value:** `0` (no timeout)
+
+
+<a name="sync"></a>
+## sync
+Sync content by refreshing cwd every N milliseconds.
+Value must be bigger than 1000.
+
+**Data type:** number  
+**Default value:** `0` (do not sync)
+
+
+<a name="cookie"></a>
+## cookie
+Cookie option for browsers that does not support localStorage
+
+**Data type:** object  
+**Default value:**
+
+```javascript
+cookie : {
+	expires : 30,
+	domain  : '',
+	path    : '/',
+	secure  : false
+}
+```
+
+
+<a name="debug"></a>
+## debug
+Debug config
+
+**Data type:** array or boolean  
+**Default value:**
+
+```javascript
+debug : ['error', 'warning', 'event-destroy']
+```

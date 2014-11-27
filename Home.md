@@ -4,7 +4,7 @@ This is the wiki page for elFinder 2.x, the currently actively developed, and re
 _Feel free to help us by populating this wiki._
 
 * [[Install]]
-* [[Client configuration options]]
+* [[Client configuration options]] ([[2.1(draft)|Client-configuration-options-2.1]])
 * [[Connector configuration options]] ([[2.1(draft)|Connector-configuration-options-2.1]])
 * [[Build and compress elFinder from source]] - this is what makes *min* files
  * [Nightly builds <small>by nao-pon</small>](https://github.com/nao-pon/elFinder-nightly) (not official) - Although it is not stable, but it's always new.

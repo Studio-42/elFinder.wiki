@@ -155,6 +155,8 @@ See more options below
 * [path](#wiki-path) - Root directory path  
 * [startPath](#wiki-startPath) - Open this path on initial request instead of root path  
 * [URL](#wiki-URL) - URL that points to `path` directory (also called 'root URL')  
+* [encoding](#wiki-encoding) - This volume's local encoding
+* [locale](#wiki-locallocale) - This volume's local locale
 * [alias](#wiki-alias) - Root `path` alias for volume root  
 * [mimeDetect](#wiki-mimeDetect) - Method to detect files mimetypes  
 * [mimefile](#wiki-mimefile) - Path to alternative mime types file  
@@ -271,6 +273,21 @@ URL that points to `path` directory (also called 'root URL'). If not set client 
 **Data type:** string  
 **Default value:** `''`
 
+<a name="encoding"></a>
+## encoding
+This volume's local encoding. (server's file system encoding)
+It's necessary to be valid value to `iconv`.
+
+**Data type:** string  
+**Default value:** `''` (it mean is `UTF-8`)
+
+<a name="locallocale"></a>
+## locale
+This volume's local locale. It's important for `encoding` setting.
+It's necessary to be valid value in your server.　(It can be checked by typing `locale -a` on your server shell.)
+
+**Data type:** string  
+**Default value:** `''`
 
 <a name="alias"></a>
 ## alias

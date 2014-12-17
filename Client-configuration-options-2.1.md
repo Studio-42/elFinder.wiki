@@ -598,7 +598,7 @@ Passing custom headers during Ajax calls
 ```javascript
 customHeaders : {
     'X-Requested-With' : 'XMLHttpRequest',
-    'post_id           : 42
+    'post_id'          : 42
 }
 ```
 

@@ -62,6 +62,8 @@ where `files` or `media` is name of your volume root folder.
 * [iframeTimeout](#wiki-iframeTimeout) - Timeout for upload using iframe  
 * [sync](#wiki-sync) - Sync content by refreshing cwd every N seconds  
 * [cookie](#wiki-cookie) - Cookie option for browsers that does not support localStorage  
+* [customHeaders](#wiki-customHeaders) - Passing custom headers during Ajax calls
+* [xhrFields](#wiki-xhrFields) - Any custom xhrFields to send across every ajax request, useful for CORS (Cross-origin resource sharing) support
 * [debug](#wiki-debug) - Debug config  
 
 
@@ -582,6 +584,35 @@ cookie : {
 	domain  : '',
 	path    : '/',
 	secure  : false
+}
+```
+
+
+<a name="customHeaders"></a>
+## customHeaders
+Passing custom headers during Ajax calls
+
+**Data type:** object 
+**Default value:**
+
+```javascript
+customHeaders : {
+    'X-Requested-With' : 'XMLHttpRequest',
+    'post_id           : 42
+}
+```
+
+
+<a name="xhrFields"></a>
+## xhrFields
+Any custom xhrFields to send across every ajax request, useful for CORS (Cross-origin resource sharing) support
+
+**Data type:** object 
+**Default value:**
+
+```javascript
+xhrFields: {
+    'withCredentials' : true
 }
 ```
 

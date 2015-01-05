@@ -44,7 +44,7 @@ Edit `elfinder.html` to get next code
         var elf = $('#elfinder').elfinder({
             url : 'php/connector.php',
             getFileCallback : function(file) {
-                window.opener.CKEDITOR.tools.callFunction(funcNum, file);
+                window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);
                 window.close();
             },
             resizable: false

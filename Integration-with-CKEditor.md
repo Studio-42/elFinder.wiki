@@ -53,6 +53,17 @@ Edit `elfinder.html` to get next code
 </script>
 ```
 
+` window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);`
+or
+` window.opener.CKEDITOR.tools.callFunction(funcNum, file);`
+?
+
+see https://github.com/Studio-42/elFinder/wiki/Client-configuration-options#commandsoptions 
+
+`commandsOptions.getfile.onlyURL = false` is `file.url`
+
+`commandsOptions.getfile.onlyURL = true` is `file`
+
 ### Discussion
 
 http://elfinder.org/forum/#/20110728/integration-with-ckeditor-759177/

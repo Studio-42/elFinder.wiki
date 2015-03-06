@@ -29,6 +29,11 @@ Set locale. Currently only UTF-8 locales are supported. Passed to `setLocale` PH
 **Data type:** string  
 **Default value:** `'en_US.UTF-8'`
 
+## sessionCacheKey
+Set sessionCacheKey. PHP $_SESSION array key of elFinder caches.
+
+**Data type:** string  
+**Default value:** `'elFinderCaches'`
 
 ## debug
 Send debug to client.  

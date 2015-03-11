@@ -289,7 +289,7 @@ It's necessary to be valid value to `iconv`.
 <a name="locallocale"></a>
 ## locale
 This volume's local locale. It's important for `encoding` setting.
-It's necessary to be valid value in your server.　(It can be checked by typing `locale -a` on your server shell.)
+It's necessary to be valid value in your server.　(It can be checked by [showlocale.php](https://gist.github.com/nao-pon/99242ef27827787c3c03) or typing `locale -a` on your server shell.)
 
 **Data type:** string  
 **Default value:** `''`

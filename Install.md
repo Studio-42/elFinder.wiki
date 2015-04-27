@@ -32,7 +32,7 @@ Include optional translation if needed. [List of available translations](https:/
 
 ## Initialize file manager
 
-Create elFinder on you page.
+Create elFinder on your page.
 
 ```html
 <script type="text/javascript" charset="utf-8">

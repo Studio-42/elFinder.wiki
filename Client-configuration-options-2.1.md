@@ -52,6 +52,7 @@ where `files` or `media` is name of your volume root folder.
 * [contextmenu](#wiki-contextmenu) - The configuration for the right-click context menu  
 * [resizable](#wiki-resizable) - Whether or not the elFinder interface will be resizable  
 * [notifyDelay](#wiki-notifyDelay) - Timeout before open notifications dialogs  
+* [notifyDialog](#wiki-notifyDialog) - Position CSS, Width of notifications dialogs  
 * [dragUploadAllow](#wiki-dragUploadAllow) - Allow to drag and drop to upload files  
 * [allowShortcuts](#wiki-allowShortcuts) - Allow shortcuts  
 * [loadTmbs](#wiki-loadTmbs) - Amount of thumbnails to create per one request  
@@ -496,6 +497,14 @@ Timeout before open notifications dialogs.
 
 **Data type:** number  
 **Default value:** `500` (0.5 second)
+
+
+<a name="notifyDialog"></a>
+## notifyDialog
+Position CSS, Width of notifications dialogs.
+
+**Data type:** object  
+**Default value:** `{position: {top : '12px', right : '12px'}, width : 280}` (`position: null` - position center & middle)
 
 
 <a name="dragUploadAllow"></a>

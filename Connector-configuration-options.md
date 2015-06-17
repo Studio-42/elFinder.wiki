@@ -157,6 +157,7 @@ See more options below
 * [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
+* [quarantine](#wiki-quarantine) - Temporary dirctory for extract archive (LocalFileSystem volume only)
 
 ## General usage example
 
@@ -518,6 +519,16 @@ Manual config for archivers. Leave empty for auto detect
 
 **Data type:** array  
 **Default value:** `array()`
+
+
+<a name="quarantine"></a>
+## quarantine
+Temporary directory for archive file extracting. This option only use LocalFileSyatem volume driver.
+
+We'll recommend to set a pass outside the document route.
+
+**Data type:** string  
+**Default value:** `path``/.quarantine`
 
 
 # Volume driver specific options

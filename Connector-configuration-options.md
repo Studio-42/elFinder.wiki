@@ -528,7 +528,7 @@ Temporary directory for archive file extracting. This option only use LocalFileS
 We'll recommend to set a pass outside the document route.
 
 **Data type:** string  
-**Default value:** `path``/.quarantine`
+**Default value:** [path](#wiki-path)`/.quarantine`
 
 
 # Volume driver specific options

@@ -197,6 +197,7 @@ See more options below
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
 * [quarantine](#wiki-quarantine) - Temporary directory for extracting archives (LocalFileSystem volume only)
+* [statOwner](#wiki-statOwner) - Include file owner into stat results (LocalFileSystem volume only)
 * [plugin] (#wiki-roots-plugin) - Configure plugin options of each volume  
 
 ## General usage example
@@ -592,6 +593,14 @@ We recommend to set a path outside the document root.
 
 **Data type:** string  
 **Default value:** [path](#wiki-path)`/.quarantine`
+
+
+<a name="statOwner"></a>
+## statOwner
+Include file owner name or id into stat results. This option only uses the LocalFileSystem volume driver.
+
+**Data type:** bool  
+**Default value:** false
 
 
 <a name="roots-plugin"></a>

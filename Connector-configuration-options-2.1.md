@@ -188,7 +188,7 @@ See more options below
 * [accessControl](#wiki-accessControl) - Function or class instance method to control files permissions  
 * [accessControlData](#wiki-accessControlData) - Data that will be passet to access control method  
 * [disabled](#wiki-disabled) - List of commands disabled on this root  
-* [treeDeep](#wiki-treeDeep) - How many subdirs levels return per request  
+* [treeDeep](#wiki-treeDeep) - How many subdir levels return per request   
 * [checkSubfolders](#wiki-checkSubfolders) - Check children directories for other directories in it  
 * [separator](#wiki-separator) - Directory separator  
 * [dateFormat](#wiki-dateFormat) - File modification date format  
@@ -197,6 +197,7 @@ See more options below
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
 * [plugin] (#wiki-roots-plugin) - Configure plugin options of each volume  
+* [quarantine](#wiki-quarantine) - Temporary directory for extracting archives (LocalFileSystem volume only)
 
 ## General usage example
 
@@ -581,6 +582,16 @@ Manual config for archivers. Leave empty for auto detect
 
 **Data type:** array  
 **Default value:** `array()`
+
+
+<a name="quarantine"></a>
+## quarantine
+Temporary directory for archive file extracting. This option only uses the LocalFileSystem volume driver.
+
+We recommend to set a path outside the document root.
+
+**Data type:** string  
+**Default value:** [path](#wiki-path)`/.quarantine`
 
 
 <a name="roots-plugin"></a>

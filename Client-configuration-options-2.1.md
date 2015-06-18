@@ -493,7 +493,7 @@ Whether or not the elFinder interface will be resizable. This only works if jQue
 
 <a name="notifyDelay"></a>
 ## notifyDelay
-Timeout before open notifications dialogs.
+Timeout for open notification dialogs.
 
 **Data type:** number  
 **Default value:** `500` (0.5 second)
@@ -501,7 +501,7 @@ Timeout before open notifications dialogs.
 
 <a name="notifyDialog"></a>
 ## notifyDialog
-Position CSS, Width of notifications dialogs.
+Position and width of notification dialogs.
 
 **Data type:** object  
 **Default value:** `{position: {top : '12px', right : '12px'}, width : 280}` (`position: null` - position center & middle)

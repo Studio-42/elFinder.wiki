@@ -196,8 +196,8 @@ See more options below
 * [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
 * [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#wiki-archivers) - Manual config for archivers  
-* [plugin] (#wiki-roots-plugin) - Configure plugin options of each volume  
 * [quarantine](#wiki-quarantine) - Temporary directory for extracting archives (LocalFileSystem volume only)
+* [plugin] (#wiki-roots-plugin) - Configure plugin options of each volume  
 
 ## General usage example
 

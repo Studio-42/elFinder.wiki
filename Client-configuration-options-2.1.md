@@ -43,6 +43,7 @@ where `files` or `media` is name of your volume root folder.
 * [UTCDate](#wiki-UTCDate) - Show datetime in UTC timezone  
 * [dateFormat](#wiki-dateFormat) - File modification datetime format  
 * [fancyDateFormat](#wiki-fancyDateFormat) - File modification datetime format for last two days (today, yesterday)  
+* [fileModeStyle](#wiki-fileModeStyle) - Style of file mode at cwd-list, info dialog
 * [commands](#wiki-commands) - Active commands list  
 * [commandsOptions](#wiki-commandsOptions) - Commands options used to interact with external callbacks, editors, plugins  
 * [getFileCallback](#wiki-getFileCallback) - Callback function for "getfile" command  
@@ -240,6 +241,15 @@ Same syntax as for `dateFormat`. Use `$1` for "Today" and "Yesterday" placeholde
 **Data type:** String  
 **Default value:** `''`  
 **Example:** `fancyDateFormat : '$1 H:m:i'` will return `Today 21:59:34`
+
+
+<a name="fileModeStyle"></a>
+## fileModeStyle
+Style of file mode at cwd-list, info dialog
+'string' (ex. rwxr-xr-x) or 'octal' (ex. 755)
+
+**Data type:** String  
+**Default value:** `'string'`  
 
 
 <a name="commands"></a>

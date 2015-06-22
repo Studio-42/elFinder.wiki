@@ -246,10 +246,10 @@ Same syntax as for `dateFormat`. Use `$1` for "Today" and "Yesterday" placeholde
 <a name="fileModeStyle"></a>
 ## fileModeStyle
 Style of file mode at cwd-list, info dialog
-'string' (ex. rwxr-xr-x) or 'octal' (ex. 755)
+'string' (ex. rwxr-xr-x) or 'octal' (ex. 755) or 'both' (ex. rwxr-xr-x (755))
 
 **Data type:** String  
-**Default value:** `'string'`  
+**Default value:** `'both'`  
 
 
 <a name="commands"></a>

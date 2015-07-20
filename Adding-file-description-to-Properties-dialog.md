@@ -51,35 +51,54 @@ Implement `getYourCoolDescription($target)` and `writeYourCoolDescription($targe
 <?php
 
 class myelFinder extends elFinder {
+  // Custom error message if description isn't found
+  const ERROR_DESC_NOT_FOUND = 'Description not found';
 
-  function __construct($opts) {
+  // ...
+
+  // Modify the constructor
+  // Run the old constructor and register 'desc' as a new command
+  public function __construct($opts) {
     parent::__construct($opts);
-    /* Adding new command */
     $this->commands['desc'] = array('target' => TRUE, 'content' => FALSE);
   }
 
+  // Implement the desc command
   protected function desc($args) {
+    // Get the target directory and $desc parameter
     $target = $args['target'];
-    $desc = $args['content'];
-    $error = array(self::ERROR_UNKNOWN, '#' . $target);
+    $desc   = $args['content'];
 
-    if (($volume = $this->volume($target)) == FALSE
-            || ($file = $volume->file($target)) == FALSE) {
-      return array('error' => $this->error($error, self::ERROR_FILE_NOT_FOUND));
+    // Get the volume, and if successful, the file
+    $volume = $this->volume($target);
+    $file   = $volume ? $volume->file($target) : false;
+
+    // Check if desc is disabled, and if we can get the true description
+    $disabled = $volume ? $volume->commandDisabled('desc') : false;
+    $desc     = (!$disabled && $volume) ? $volume->desc($target, $desc) : false;
+
+    // Start accumulating the results
+    $results = array();
+
+    if (!$file) {
+      // File not found; send "file not found" error message
+      $results['error'] = $this->error(self::ERROR_FILE_NOT_FOUND);
+    } elseif ($disabled) {
+      // Command disabled; send "access denied" messsage, with filename
+      $results['error'] = $this->error(self::ERROR_ACCESS_DENIED, $file['name']);
+    } elseif($desc == -1) {
+      // No description; send "description not found" message, with filename
+      $results['error'] = $this->error(self::ERROR_DESC_NOT_FOUND, $file['name']);
+    } else {
+      // Success!
+      $results['desc'] = $desc; 
     }
 
-    $error[1] = $file['name'];
-
-    if ($volume->commandDisabled('desc')) {
-      return array('error' => $this->error($error, self::ERROR_ACCESS_DENIED));
-    }
-
-    if (($desc = $volume->desc($target, $desc)) == -1) {
-      return array('error' => $this->error($error, $volume->error()));
-    }
-
-    return array('desc' => $desc);
+    return $results;
   }
+
+  // ...
+}
 ```
 
 3. Include these extended files (elFinder subclass and custom volume driver) in the connector.

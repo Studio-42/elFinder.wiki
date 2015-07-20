@@ -6,25 +6,44 @@ Sometimes you need to describe files, for example if you are integrating elFinde
 <?php
 
 class elFinderVolumeMyDriver extends elFinderVolumeLocalFileSystem {
+  // ...
+
+  // Command to implement
   public function desc($target, $newdesc = NULL) {
-      $path = $this->decode($target);  // get readable path from hash
+    // get readable path from hash
+    $path = $this->decode($target);
 
-      $description = GetYourCoolDescription($target);
-
-      if ($newdesc != NULL) {
-        if (($rc = WriteYourCoolDescription($target, $newdesc) == 0) {
-          return -1;
-        }
-      }
-      else {
-        return $description;
-      }
+    if ($newdesc == NULL) {
+      // Get current the description
+      $desc = $this->getYourCoolDescription($target);
+    } else {
+      // Write a new description
+      $desc = $this->writeYourCoolDescription($target, $newdesc);
     }
-    return $newdesc;
 
+    return $desc;
+  }
+
+  // Get a description of the $target
+  // @return the description if it exists; -1 otherwise
+  protected function getYourCoolDescription($target) {
+    // Your implementation here
+    // This one just returns 'desc' every time
+    return 'desc';
+  }
+
+  // Writing a description for the $target
+  // @return the description if successful; -1 otherwise
+  protected function writeYourCoolDescription($target, $newdesc) {
+    // Your implementation here
+    // This one just returns the new description
+    return $newdesc;
+  }
+
+  // ...
 }
 ```
-Replace GetYourCoolDescription($target) and WriteYourCoolDescription($target, $newdesc) with real code for getting/setting the description from external source.
+Implement `getYourCoolDescription($target)` and `writeYourCoolDescription($target, $newdesc)` with real code for getting/setting the description from external source.
 
 2. Register the command in the elFinder object.  In this example using a file named myelFinder.class.php.
 

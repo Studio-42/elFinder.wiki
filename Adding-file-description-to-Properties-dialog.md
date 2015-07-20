@@ -86,7 +86,7 @@ class myelFinder extends elFinder {
     } elseif ($disabled) {
       // Command disabled; send "access denied" messsage, with filename
       $results['error'] = $this->error(self::ERROR_ACCESS_DENIED, $file['name']);
-    } elseif($desc == -1) {
+    } elseif ($desc == -1) {
       // No description; send "description not found" message, with filename
       $results['error'] = $this->error(self::ERROR_DESC_NOT_FOUND, $file['name']);
     } else {

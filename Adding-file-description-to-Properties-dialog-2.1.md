@@ -1,6 +1,6 @@
 Sometimes you need to describe files, for example if you are integrating elFinder with an enterprise document management system. This howto will show how to extend elFinder to show a file description gotten from external source.
 
-1. Add command for getting/setting description to volume driver.  In this example using a file named elFinderVolumeMyDrive.class.php.
+* Add command for getting/setting description to volume driver.  In this example using a file named elFinderVolumeMyDrive.class.php.
 
 ```php
 <?php
@@ -43,9 +43,8 @@ class elFinderVolumeMyDriver extends elFinderVolumeLocalFileSystem {
   // ...
 }
 ```
-Implement `getYourCoolDescription($target)` and `writeYourCoolDescription($target, $newdesc)` with real code for getting/setting the description from external source.
-
-2. Register the command in the elFinder object.  In this example using a file named myelFinder.class.php.
+* Implement `getYourCoolDescription($target)` and `writeYourCoolDescription($target, $newdesc)` with real code for getting/setting the description from external source.
+* Register the command in the elFinder object.  In this example using a file named myelFinder.class.php.
 
 ```php
 <?php
@@ -101,7 +100,7 @@ class myelFinder extends elFinder {
 }
 ```
 
-3. Include these extended files (elFinder subclass and custom volume driver) in the connector.
+* Include these extended files (elFinder subclass and custom volume driver) in the connector.
 
 ```php
 <?php
@@ -126,7 +125,8 @@ $opts = array(
 $connector = new elFinderConnector(new elmyFinder($opts), true);  // instantiate using our custom elFinder object
 $connector->run();
 ```
-4. Finally, initialize the client using the following (where we will configure how the description will be displayed):
+
+* Finally, initialize the client using the following (where we will configure how the description will be displayed):
 
 ```html
 <script type="text/javascript" src="js/elfinder.min.js"></script>
@@ -159,7 +159,7 @@ $(function() {
             })
             // If the request fails, populate the field with 'Unknown'
             .fail(function() {
-              dialog.find('.elfinder-info-desc').html(fm.i18n('unknown'));
+              dialog.find('.elfinder-info-desc').html(filemanager.i18n('unknown'));
             })
             // When the request is successful, show the description
             .done(function(data) {

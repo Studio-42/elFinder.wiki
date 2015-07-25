@@ -30,7 +30,7 @@ _Feel free to help us by populating this wiki._
 * [[Logging]]
 
 ## Plugins examples
-* [[Adding file description to Properties dialog]]
+* [[Adding file description to Properties dialog]] ([[2.1 (draft)|Adding file description to Properties dialog 2.1]])
 
 ## elFinder 1.x (old version)
 [[elFinder 1.x]] wiki is still available

@@ -124,7 +124,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[parents|Client-Server-API-2.0#wiki-parents]]** - return parent directories and its subdirectory childs
 * **[[ls|Client-Server-API-2.0#wiki-ls]]** - list files in directory
 * **[[tmb|Client-Server-API-2.0#wiki-tmb]]** - create thumbnails for selected files
-* **size** - return size for selected files or total folder(s) size
+* **[[size|Client-Server-API-2.0#wiki-size]]** - return size for selected files or total folder(s) size
 * **dim** - return image dimensions
 * **[[mkdir|Client-Server-API-2.0#wiki-mkdir]]** - create directory
 * **[[mkfile|Client-Server-API-2.0#wiki-mkfile]]** - create text file
@@ -531,10 +531,23 @@ Returns information about **places** nodes
 
 Arguments:
 * *cmd* : info
-* *targets[]* : hash paths of the places nodes
+* *targets[]* : array of hashed paths of the nodes
 
 Response:
 * *files*: (Array of data) places directories info data [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
+
+
+### size
+
+Returns the size of a directory or file.
+
+Arguments:
+
+* *cmd* : size
+* *targets[]* : hash paths of the nodes
+
+Response:
+* *size*: The total size for all the supplied targets.
 
 ### resize
 

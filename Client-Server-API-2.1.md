@@ -140,6 +140,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[search|Client-Server-API-2.1#wiki-search]]** - search for files
 * **[[info|Client-Server-API-2.1#wiki-info]]**  - return info for files. (used by client "places" ui)
 * **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
+* **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
 * **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
 
 
@@ -536,7 +537,6 @@ Arguments:
 Response:
 * *files*: (Array of data) places directories info data [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
-
 ### size
 
 Returns the size of a directory or file.
@@ -556,13 +556,25 @@ Change the size of an image.
 Аргументы:
 * *cmd* : resize
 * *current* : hash of the directory where the file is located
-* *target* : has of the image path
+* *target* : hash of the image path
 * *width* : new image width
 * *height* : new image height
 
 Ответ: [[Client-Server-API-2.1#open|open]], *select* - hash of the image path
 
 To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
+
+### url
+
+Returns the url of a file.
+
+Arguments:
+* *cmd* : url
+* *target* : hash of file
+* *options[]* : array of options (*?*)
+
+Response:
+* *url*: valid url of the file
 
 ### netmount
 

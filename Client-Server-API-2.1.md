@@ -118,29 +118,29 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **[[open|#wiki-open]]** - open directory and initializes data when no directory is defined (first iteration)
-* **[[file|#wiki-file]]** - output file contents to the browser (download/preview)
-* **[[tree|#wiki-tree]]**  - return child directories
-* **[[parents|#wiki-parents]]** - return parent directories and its subdirectory childs
-* **[[ls|#wiki-ls]]** - list files in directory
-* **[[tmb|#wiki-tmb]]** - create thumbnails for selected files
-* **[[size|#wiki-size]]** - return size for selected files or total folder(s) size
+* **[[open|Client-Server-API-2.1#wiki-open]]** - open directory and initializes data when no directory is defined (first iteration)
+* **[[file|Client-Server-API-2.1#wiki-file]]** - output file contents to the browser (download/preview)
+* **[[tree|Client-Server-API-2.1#wiki-tree]]**  - return child directories
+* **[[parents|Client-Server-API-2.1#wiki-parents]]** - return parent directories and its subdirectory childs
+* **[[ls|Client-Server-API-2.1#wiki-ls]]** - list files in directory
+* **[[tmb|Client-Server-API-2.1#wiki-tmb]]** - create thumbnails for selected files
+* **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size
 * **dim** - return image dimensions
-* **[[mkdir|#wiki-mkdir]]** - create directory
-* **[[mkfile|#wiki-mkfile]]** - create text file
-* **[[rm|#wiki-rm]]** - delete files/directories
-* **[[rename|#wiki-rename]]** - rename file
-* **[[duplicate|#wiki-duplicate]]** - create copy of file
-* **[[paste|#wiki-paste]]** - copy or move files
-* **[[upload|#wiki-upload]]** - upload file
-* **[[get|#wiki-get]]** - output plain/text file contents (preview)
-* **[[put|#wiki-put]]** - save text file content
-* **[[archive|#wiki-archive]]** - create archive
-* **[[extract|#wiki-extract]]** - extract archive
-* **[[search|#wiki-search]]** - search for files
-* **[[info|#wiki-info]]**  - return info for files. (used by client "places" ui)
-* **[[resize|#wiki-resize]]** - modify image file (resize/crop/rotate)
-* **[[netmount|#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
+* **[[mkdir|Client-Server-API-2.1#wiki-mkdir]]** - create directory
+* **[[mkfile|Client-Server-API-2.1#wiki-mkfile]]** - create text file
+* **[[rm|Client-Server-API-2.1#wiki-rm]]** - delete files/directories
+* **[[rename|Client-Server-API-2.1#wiki-rename]]** - rename file
+* **[[duplicate|Client-Server-API-2.1#wiki-duplicate]]** - create copy of file
+* **[[paste|Client-Server-API-2.1#wiki-paste]]** - copy or move files
+* **[[upload|Client-Server-API-2.1#wiki-upload]]** - upload file
+* **[[get|Client-Server-API-2.1#wiki-get]]** - output plain/text file contents (preview)
+* **[[put|Client-Server-API-2.1#wiki-put]]** - save text file content
+* **[[archive|Client-Server-API-2.1#wiki-archive]]** - create archive
+* **[[extract|Client-Server-API-2.1#wiki-extract]]** - extract archive
+* **[[search|Client-Server-API-2.1#wiki-search]]** - search for files
+* **[[info|Client-Server-API-2.1#wiki-info]]**  - return info for files. (used by client "places" ui)
+* **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
+* **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
 
 
 ## Command description
@@ -156,9 +156,9 @@ Arguments:
 
 Response:
 * **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
-* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
-[[Information about File/Directory|#wiki-information-about-filedirectory]]
+[[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
 * Optional
  * **uplMaxSize** : (String) Allowed upload max size. For example "32M" 
@@ -234,7 +234,7 @@ Arguments:
 * *target* : folder's hash
 
 Response: 
-* *tree* : (Array) Folders list. [[Information about File/Directory|#wiki-information-about-filedirectory]] 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
 
 ### parents
 
@@ -246,7 +246,7 @@ Arguments:
 * *target* : folder's hash,
 
 Response: 
-* *tree* : (Array) Folders list. [[Information about File/Directory|#wiki-information-about-filedirectory]] 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
 
 Example:
 
@@ -303,7 +303,7 @@ Arguments:
 * *name* : New directory name
 
 Response: 
-* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
 ### mkfile
 
@@ -315,7 +315,7 @@ Arguments:
 * *name* : New file name
 
 Response: 
-* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
 
 ### rename
@@ -328,7 +328,7 @@ Arguemnts:
 * *name* : New name of the directory/file
 
 Response: 
-* *added* : (Array) array of file and directory objects renamed. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *added* : (Array) array of file and directory objects renamed. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * *removed* : (Array) array of file and directory 'hashes' that were successfully remoevd
 
 ### upload
@@ -343,7 +343,7 @@ Arguments (HTTP POST):
 Response:
 An array of successfully uploaded files if success, an error otherwise.
 
-* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
 1. If the files could not be loaded, return the following:
 <pre><code class="javascript">
@@ -352,7 +352,7 @@ An array of successfully uploaded files if success, an error otherwise.
 }
 </code></pre>
 
-2. If at least one file has been uploaded, the response is [[ # open | open]] and * select *. If not all files are uploaded, failures will be put in * error * and * errorData *:
+2. If at least one file has been uploaded, the response is [[Client-Server-API-2.1 # open | open]] and * select *. If not all files are uploaded, failures will be put in * error * and * errorData *:
 
 <pre><code class="javascript">
 {
@@ -390,7 +390,7 @@ Response:
 
 If the copy / move is successful:
 
-* *added* : (Array) array of file and directory objects pasted. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *added* : (Array) array of file and directory objects pasted. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
 
 ``` javascript
@@ -433,7 +433,7 @@ Arguments:
 * *current* : hash of the directory in which to create a duplicate
 * *target* : hash of the directory / file that is being duplicated
 
-Response: [[#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
+Response: [[Client-Server-API-2.1#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
 
 ### get
 
@@ -466,7 +466,7 @@ Arguments (passed in via HTTP POST):
 Response:
 An array of successfully uploaded files if success, an error otherwise.
 
-* *changed* : (Array) of files that were successfully uploaded. [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *changed* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
 ### extract
 
@@ -477,7 +477,7 @@ Arguments:
 * *current* : hash of the directory where the file is located
 * *target* : hash of the archive file
 
-Ответ: [[#open|open]] с деревом директорий
+Ответ: [[Client-Server-API-2.1#open|open]] с деревом директорий
 
 
 ### search
@@ -488,7 +488,7 @@ arguments:
 * *q* : search string,
 
 Response: 
-* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|#wiki-information-about-filedirectory]] 
+* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
 
 
 ### archive
@@ -501,7 +501,7 @@ Arguments:
 * *current* : hash of the directory that are added to the archive directory / files
 * *targets* : an array of hashes of the directory / files
 
-Response: [[#open|open]], *select* - hash of the new archive
+Response: [[Client-Server-API-2.1#open|open]], *select* - hash of the new archive
 
 ### tmb
 
@@ -534,7 +534,7 @@ Arguments:
 * *targets[]* : array of hashed paths of the nodes
 
 Response:
-* *files*: (Array of data) places directories info data [[Information about File/Directory|#wiki-information-about-filedirectory]]
+* *files*: (Array of data) places directories info data [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
 
 ### size
@@ -560,7 +560,7 @@ Change the size of an image.
 * *width* : new image width
 * *height* : new image height
 
-Ответ: [[#open|open]], *select* - hash of the image path
+Ответ: [[Client-Server-API-2.1#open|open]], *select* - hash of the image path
 
 To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
 
@@ -579,4 +579,4 @@ Arguments:
 * *options* : additional options for driver. For future usage. Now not used on client side.
 
 --
-[[back to command list|#wiki-command-list]]
+[[back to command list|Client-Server-API-2.1#wiki-command-list]]

@@ -566,7 +566,7 @@ To be able to resize the image, _cdc_ record file must be specified and _resize_
 
 ### url
 
-Returns the url of a file.
+Returns the url of a file. This method is called if the initial value for the file's url is `"1"`.
 
 Arguments:
 * *cmd* : url
@@ -574,7 +574,7 @@ Arguments:
 * *options[]* : array of options (*?*)
 
 Response:
-* *url*: valid url of the file
+* *url*: url of the file
 
 ### netmount
 

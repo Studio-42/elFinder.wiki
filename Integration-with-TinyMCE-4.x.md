@@ -37,6 +37,10 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
       // pass selected file path to TinyMCE
       parent.tinymce.activeEditor.windowManager.getParams().setUrl(URL);
 
+      // force the TinyMCE dialog to refresh and fill in the image dimensions
+      var t = parent.tinymce.activeEditor.windowManager.windows[0];
+      t.find('#src').fire('change');
+
       // close popup window
       parent.tinymce.activeEditor.windowManager.close();
     }

@@ -54,6 +54,7 @@ Edit `elfinder.html` to get next code
 ```
 
 > Code Variations
+
 **Type of data returned by elFinder is determined by it's options**
 ` window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);`
 or

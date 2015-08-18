@@ -60,7 +60,9 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
 </script>
 ```
 
-# Alternative method using the new TinyMCE 'file_picker_callback' configuration option (seems to better populate image dimensions)
+# Alternative method using the new TinyMCE 'file_picker_callback' configuration option 
+
+(seems to better populate image dimensions)
 
 In the TinyMCE init code, add the following line:
 
@@ -79,24 +81,23 @@ function elFinderBrowser (field_name, url, type, win) {
     height: 450,
     resizable: 'yes'
   }, {
-    met: meta,
-    oninsert: function (url, alt, title) {
+    oninsert: function (file) {
     // Provide file and text for the link dialog
         if (meta.filetype == 'file') {
 //            callback('mypage.html', {text: 'My text'});
-            callback(url);
+            callback(file.url);
         }
 
         // Provide image and alt text for the image dialog
         if (meta.filetype == 'image') {
 //            callback('myimage.jpg', {alt: 'My alt text'});
-            callback(url);
+            callback(file.url);
         }
 
         // Provide alternative source and posted for the media dialog
         if (meta.filetype == 'media') {
 //            callback('movie.mp4', {source2: 'alt.ogg', poster: 'image.jpg'});
-            callback(url);
+            callback(file.url);
         }
     }
   });
@@ -114,9 +115,9 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
     init: function() {
       // Here goes your code for setting your custom things onLoad.
     },
-    mySubmit: function (URL) {
-      // pass selected file path to TinyMCE
-      parent.tinymce.activeEditor.windowManager.getParams().oninsert(URL);
+    mySubmit: function (file) {
+      // pass selected file data to TinyMCE
+      parent.tinymce.activeEditor.windowManager.getParams().oninsert(file);
       // close popup window
       parent.tinymce.activeEditor.windowManager.close();
     }

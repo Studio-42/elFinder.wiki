@@ -59,3 +59,79 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
   });
 </script>
 ```
+
+# Alternative method using the new TinyMCE 'file_picker_callback' configuration option (seems to better populate image dimensions)
+
+In the TinyMCE init code, add the following line:
+
+```javascript
+file_picker_callback : elFinderBrowser
+```
+
+Then add the following function (change the `elfinder_url` to the correct path on your system):
+
+```javascript
+function elFinderBrowser (field_name, url, type, win) {
+  tinymce.activeEditor.windowManager.open({
+    file: '/elfinder/elfinder.html',// use an absolute path!
+    title: 'elFinder 2.0',
+    width: 900,  
+    height: 450,
+    resizable: 'yes'
+  }, {
+    met: meta,
+    oninsert: function (url, alt, title) {
+    // Provide file and text for the link dialog
+        if (meta.filetype == 'file') {
+//            callback('mypage.html', {text: 'My text'});
+            callback(url);
+        }
+
+        // Provide image and alt text for the image dialog
+        if (meta.filetype == 'image') {
+//            callback('myimage.jpg', {alt: 'My alt text'});
+            callback(url);
+        }
+
+        // Provide alternative source and posted for the media dialog
+        if (meta.filetype == 'media') {
+//            callback('movie.mp4', {source2: 'alt.ogg', poster: 'image.jpg'});
+            callback(url);
+        }
+    }
+  });
+  return false;
+}
+```
+
+Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
+
+```html
+<!-- Include jQuery, jQuery UI, elFinder (REQUIRED) -->
+
+<script type="text/javascript">
+  var FileBrowserDialogue = {
+    init: function() {
+      // Here goes your code for setting your custom things onLoad.
+    },
+    mySubmit: function (URL) {
+      // pass selected file path to TinyMCE
+      parent.tinymce.activeEditor.windowManager.getParams().oninsert(URL);
+      // close popup window
+      parent.tinymce.activeEditor.windowManager.close();
+    }
+  }
+
+  $().ready(function() {
+    var elf = $('#elfinder').elfinder({
+      // set your elFinder options here
+      url: 'php/connector.php',  // connector URL
+      getFileCallback: function(file) { // editor callback
+        // file.url - commandsOptions.getfile.onlyURL = false (default)
+        // file     - commandsOptions.getfile.onlyURL = true (best with this alternative code)
+        FileBrowserDialogue.mySubmit(file); // pass selected file path to TinyMCE 
+      }
+    }).elfinder('instance');      
+  });
+</script>
+```

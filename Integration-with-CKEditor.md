@@ -56,6 +56,7 @@ Edit `elfinder.html` to get next code
 > Code Variations
 
 **Type of data returned by elFinder is determined by it's options**
+
 ` window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);`
 or
 ` window.opener.CKEDITOR.tools.callFunction(funcNum, file);`
@@ -67,10 +68,10 @@ see https://github.com/Studio-42/elFinder/wiki/Client-configuration-options#comm
 
 `commandsOptions.getfile.onlyURL = true` is `file`
 
-**Alternate getFileCallback to help populate the new image2 insert dialog with dimensions**
+**Alternate getFileCallback function to help populate the new image2 insert dialog with dimensions**
 ```javascript
             getFileCallback : function(file) {
-                window.opener.CKEDITOR.tools.callFunction( funcNum, EXPONENT.PATH_RELATIVE+file.url.replace(EXPONENT.URL_FULL, ''), function() {
+                window.opener.CKEDITOR.tools.callFunction(funcNum, file.url), function() {
                     var dialog = this.getDialog();
                     if ( dialog.getName() == 'image2' ) {
                         dialog.getContentElement( 'info', 'height' ).setValue( file.height );  //work-around

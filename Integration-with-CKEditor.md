@@ -68,19 +68,6 @@ see https://github.com/Studio-42/elFinder/wiki/Client-configuration-options#comm
 
 `commandsOptions.getfile.onlyURL = true` is `file`
 
-**Alternate getFileCallback function to help populate the new image2 insert dialog with dimensions**
-```javascript
-            getFileCallback : function(file) {
-                window.opener.CKEDITOR.tools.callFunction(funcNum, file.url), function() {
-                    var dialog = this.getDialog();
-                    if ( dialog.getName() == 'image2' ) {
-                        dialog.getContentElement( 'info', 'height' ).setValue( file.height );  //work-around
-                        dialog.getContentElement( 'info', 'width' ).setValue( file.width );  //work-around
-                    }
-                });
-                window.close();
-            },
-```
 
 ### Discussion
 

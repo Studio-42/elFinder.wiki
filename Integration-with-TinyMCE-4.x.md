@@ -81,23 +81,32 @@ function elFinderBrowser (callback, value, meta) {
     height: 450,
     resizable: 'yes'
   }, {
-    oninsert: function (file) {
-    // Provide file and text for the link dialog
+    oninsert: function (file, elf) {
+        var url, reg, info;
+
+        // URL normalization
+        url = file.url;
+        reg = /\/[^/]+?\/\.\.\//;
+        while(url.match(reg)) {
+            url = url.replace(reg, '/');
+        }
+        
+        // Make file info
+        info = file.name + ' (' + elf.formatSize(file.size) + ')';
+
+        // Provide file and text for the link dialog
         if (meta.filetype == 'file') {
-//            callback('mypage.html', {text: 'My text'});
-            callback(file.url);
+            callback(url, {text: info, title: info});
         }
 
         // Provide image and alt text for the image dialog
         if (meta.filetype == 'image') {
-//            callback('myimage.jpg', {alt: 'My alt text'});
-            callback(file.url);
+            callback(url, {alt: info});
         }
 
         // Provide alternative source and posted for the media dialog
         if (meta.filetype == 'media') {
-//            callback('movie.mp4', {source2: 'alt.ogg', poster: 'image.jpg'});
-            callback(file.url);
+            callback(url);
         }
     }
   });
@@ -115,9 +124,9 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
     init: function() {
       // Here goes your code for setting your custom things onLoad.
     },
-    mySubmit: function (file) {
+    mySubmit: function (file, elf) {
       // pass selected file data to TinyMCE
-      parent.tinymce.activeEditor.windowManager.getParams().oninsert(file);
+      parent.tinymce.activeEditor.windowManager.getParams().oninsert(file, elf);
       // close popup window
       parent.tinymce.activeEditor.windowManager.close();
     }
@@ -130,7 +139,7 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
       getFileCallback: function(file) { // editor callback
         // file.url - commandsOptions.getfile.onlyURL = false (default)
         // file     - commandsOptions.getfile.onlyURL = true (best with this alternative code)
-        FileBrowserDialogue.mySubmit(file); // pass selected file path to TinyMCE 
+        FileBrowserDialogue.mySubmit(file, elf); // pass selected file path to TinyMCE 
       }
     }).elfinder('instance');      
   });

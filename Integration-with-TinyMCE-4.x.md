@@ -62,7 +62,7 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
 
 # Alternative method using the new TinyMCE 'file_picker_callback' configuration option 
 
-(seems to better populate image dimensions)
+(seems to better populate image dimensions, [this integration demo](http://hypweb.net/elFinder-nightly/demo/tinymce/))
 
 In the TinyMCE init code, add the following line:
 

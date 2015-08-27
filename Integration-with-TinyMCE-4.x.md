@@ -1,12 +1,7 @@
 In the TinyMCE init code, add the following line:
 
 ```javascript
-tinymce.init({
-    // Additional options example 
-    plugins: "image, link, media",
-    toolbar: "link image media",
-    file_browser_callback : elFinderBrowser
-});
+file_browser_callback : elFinderBrowser
 ```
 
 Then add the following function (change the `elfinder_url` to the correct path on your system):
@@ -72,6 +67,8 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
 In the TinyMCE init code, add the following line:
 
 ```javascript
+plugins: "image, link, media", // example
+toolbar: "link image media",   // example
 file_picker_callback : elFinderBrowser
 ```
 

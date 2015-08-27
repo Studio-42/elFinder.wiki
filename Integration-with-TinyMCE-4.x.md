@@ -84,32 +84,32 @@ function elFinderBrowser (callback, value, meta) {
     resizable: 'yes'
   }, {
     oninsert: function (file, elf) {
-        var url, reg, info;
+      var url, reg, info;
 
-        // URL normalization
-        url = file.url;
-        reg = /\/[^/]+?\/\.\.\//;
-        while(url.match(reg)) {
-            url = url.replace(reg, '/');
-        }
-        
-        // Make file info
-        info = file.name + ' (' + elf.formatSize(file.size) + ')';
+      // URL normalization
+      url = file.url;
+      reg = /\/[^/]+?\/\.\.\//;
+      while(url.match(reg)) {
+        url = url.replace(reg, '/');
+      }
+      
+      // Make file info
+      info = file.name + ' (' + elf.formatSize(file.size) + ')';
 
-        // Provide file and text for the link dialog
-        if (meta.filetype == 'file') {
-            callback(url, {text: info, title: info});
-        }
+      // Provide file and text for the link dialog
+      if (meta.filetype == 'file') {
+        callback(url, {text: info, title: info});
+      }
 
-        // Provide image and alt text for the image dialog
-        if (meta.filetype == 'image') {
-            callback(url, {alt: info});
-        }
+      // Provide image and alt text for the image dialog
+      if (meta.filetype == 'image') {
+        callback(url, {alt: info});
+      }
 
-        // Provide alternative source and posted for the media dialog
-        if (meta.filetype == 'media') {
-            callback(url);
-        }
+      // Provide alternative source and posted for the media dialog
+      if (meta.filetype == 'media') {
+        callback(url);
+      }
     }
   });
   return false;

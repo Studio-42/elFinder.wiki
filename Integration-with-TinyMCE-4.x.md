@@ -73,7 +73,7 @@ file_picker_callback : elFinderBrowser
 Then add the following function (change the `elfinder_url` to the correct path on your system):
 
 ```javascript
-function elFinderBrowser (field_name, url, type, win) {
+function elFinderBrowser (callback, value, meta) {
   tinymce.activeEditor.windowManager.open({
     file: '/elfinder/elfinder.html',// use an absolute path!
     title: 'elFinder 2.0',

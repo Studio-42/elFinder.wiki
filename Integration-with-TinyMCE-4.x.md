@@ -1,7 +1,12 @@
 In the TinyMCE init code, add the following line:
 
 ```javascript
-file_browser_callback : elFinderBrowser
+tinymce.init({
+    // Additional options example 
+    plugins: "image, link, media",
+    toolbar: "link image media",
+    file_browser_callback : elFinderBrowser
+});
 ```
 
 Then add the following function (change the `elfinder_url` to the correct path on your system):

@@ -58,6 +58,11 @@ http://xoops.hypweb.net/modules/xpwiki/6058.html
 
 
 
+**Drupal module elFinder**  
+http://drupal.org/project/elfinder
+
+
+
 **Nokia N9 port**  
 https://github.com/saidinesh5/puppy-file-server/  
 http://garageresearch.blogspot.in/p/puppy-file-server.html

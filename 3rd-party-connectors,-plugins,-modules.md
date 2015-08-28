@@ -59,7 +59,7 @@ http://xoops.hypweb.net/modules/xpwiki/6058.html
 
 
 **Drupal module elFinder**  
-http://drupal.org/project/elfinder
+https://www.drupal.org/project/elfinder
 
 
 

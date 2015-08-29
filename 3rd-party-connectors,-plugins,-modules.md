@@ -75,5 +75,8 @@ https://github.com/reliv/zf2-elfinder
 **Tiki Wiki CMS Groupware**  
 https://doc.tiki.org/elFinder
 
+**ImpressPages CMS File Browser**
+http://market.impresspages.org/plugins/Browser
+http://market.impresspages.org/plugins/Browserpro
 
 **TODO** better order or group this data

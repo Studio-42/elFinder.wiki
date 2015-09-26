@@ -182,7 +182,7 @@ See more options below
 * [copyJoin](#wiki-copyJoin) - Merge new and old content on paste  
 * [copyFrom](#wiki-copyFrom) - Allow to copy from this volume to other ones  
 * [copyTo](#wiki-copyTo) - Allow to copy from other volumes to this one  
-* [tmpPath](#wiki-tmpPath) - (temporary) Directory for uploads
+* [tmpPath](#wiki-tmpPath) - (temporary) Directory for extracts etc.
 * [uploadOverwrite](#wiki-uploadOverwrite) - Replace files with the same name on upload or give them new names  
 * [uploadAllow](#wiki-uploadAllow) - Mimetypes allowed to upload  
 * [uploadDeny](#wiki-uploadDeny) - Mimetypes not allowed to upload  
@@ -418,7 +418,7 @@ Allow to copy from other volumes to this one
 
 <a name="tmpPath"></a>
 ## tmpPath
-Temporary directory used for uploads.  The default tmpPath is to use 'tmbPath'.  If you choose to use another location, set 'tmpPath' to a full pathname.
+Temporary directory used for extracts etc.  The default tmpPath is to use 'tmbPath'.  If you choose to use another location, set 'tmpPath' to a full pathname.
 
 **Data type:** string  
 **Default value:** `''`  // defaults to 'tmbPath'

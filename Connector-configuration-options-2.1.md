@@ -35,6 +35,12 @@ Set sessionCacheKey. PHP $_SESSION array key of elFinder caches.
 **Data type:** string  
 **Default value:** `'elFinderCaches'`
 
+## uploadTempPath
+Temp directory path for Upload. Default uses `sys_get_temp_dir()`
+
+**Data type:** string  
+**Default value:** `''`
+
 ## debug
 Send debug to client.  
 

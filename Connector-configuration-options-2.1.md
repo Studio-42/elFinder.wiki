@@ -35,6 +35,12 @@ Set sessionCacheKey. PHP $_SESSION array key of elFinder caches.
 **Data type:** string  
 **Default value:** `'elFinderCaches'`
 
+## base64encodeSessionData
+elFinder save session data as `UTF-8`. If the session storage mechanism of the system does not allow `UTF-8`, and it must be set `true`.
+
+**Data type:** bool  
+**Default value:** `false`
+
 ## uploadTempPath
 Temp directory path for Upload. Default uses `sys_get_temp_dir()`
 

@@ -420,7 +420,7 @@ File permission attributes. [[Simple file permissions control]]
 Validate new file name regex or function
 
 **Data type:** string  
-**Default value:** `'/^\w[\w\s\.\%\-]*$/u'`  
+**Default value:** `'/^[^\.].*/'`  
 **Example:**
 
 ```

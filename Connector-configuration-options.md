@@ -45,7 +45,7 @@ Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key
 _OR_  
 `value` is `array($instance, 'method')` where `$instance` is instance of your callback class and `method` if a name of a function to call (in call `$instance->method(...)`).
 
-Callback will be called with next parameters `$cmd, $result, $args, $elfinder`.
+Callback will be called with next parameters `$cmd, $result, $args, $elfinder`. If the callback return true the client will sync (refresh).
 
 **Data type:** array  
 **Default value:** `array()`  

@@ -169,6 +169,7 @@ See more options below
 # Root options
 
 * [driver](#wiki-driver) - Volume driver  
+* [autoload](#wiki-autoload) - Is support autoload 
 * [path](#wiki-path) - Root directory path  
 * [startPath](#wiki-startPath) - Open this path on initial request instead of root path  
 * [URL](#wiki-URL) - URL that points to `path` directory (also called 'root URL')  
@@ -265,6 +266,14 @@ Volume driver. Set storage engine for current root, can be one of `LocalFileSyst
 
 **Data type:** string  
 **Default value:** `'LocalFileSystem'`
+
+
+<a name="autoload"></a>
+## autoload
+It must set `true` If volume driver supports autoload function.
+
+**Data type:** boolean  
+**Default value:** `false`
 
 
 <a name="path"></a>

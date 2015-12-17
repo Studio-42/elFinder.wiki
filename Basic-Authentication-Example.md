@@ -1,6 +1,6 @@
 # Basic Authentication Example
 
-- This example is here -> http://studio-42.github.io/elFinder/#elf_l1_QmFzaWNBdXRoRXhhbXBsZQ 
+- You can get this example from here -> http://studio-42.github.io/elFinder/#elf_l1_QmFzaWNBdXRoRXhhbXBsZQ 
 
 **Connector PHP - php/connector.minimal.php** 
 ```php

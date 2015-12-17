@@ -14,6 +14,7 @@ _Feel free to help us by populating this wiki._
 
 ## HOWTOs
 * [[Simple file permissions control]] via assigning an `attributes` option
+* [[Basic Authentication Example]]
 * [[Multiple Roots]]
 * [[Disable real file path from being shown]]
 * [[Integration with elRTE 1.x]]

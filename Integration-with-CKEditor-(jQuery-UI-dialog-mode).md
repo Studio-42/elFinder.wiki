@@ -1,5 +1,7 @@
 ## Example for CKEditor to use the elFinder file manager in jQuery UI dialog
 
+Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
+
 ```html
 <!DOCTYPE html>
 <html>

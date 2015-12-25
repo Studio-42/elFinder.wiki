@@ -21,7 +21,7 @@ _Feel free to help us by populating this wiki._
 * [[Integration with TinyMCE 3.x]]
 * [[Integration with TinyMCE 4.x]]
 * [[Integration with CKEditor]]
-* [[Integration with CKEditor (jQuery UI dialog-mode)]]
+* [[Integration with CKEditor (jQuery UI dialog mode)]]
 * [[Integration with Codeigniter 2]]
 * [[Using custom editor to edit files within elFinder]]
 

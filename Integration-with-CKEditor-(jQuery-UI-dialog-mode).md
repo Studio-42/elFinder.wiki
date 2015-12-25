@@ -1,0 +1,119 @@
+## Example for CKEditor to use the elFinder file manager in jQuery UI dialog
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<!-- jQuery and jQuery UI (REQUIRED) -->
+	<link rel="stylesheet" type="text/css" href="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css">
+	<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+	<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+
+	<!-- elFinder CSS (REQUIRED) -->
+	<link rel="stylesheet" type="text/css" href="../2.1/css/elfinder.min.css">
+	<link rel="stylesheet" type="text/css" href="../2.1/css/theme.css">
+
+	<!-- elFinder JS (REQUIRED) -->
+	<script src="./js/elfinder.min.js"></script>
+
+	<!-- CKEditor JS (REQUIRED) -->
+	<script src="//cdn.ckeditor.com/4.5.6/standard/ckeditor.js"></script>
+
+	<script type="text/javascript">
+		(function(){
+		var elfNode, elfInsrance, dialogName,
+			elfUrl        = './php/connector.minimal.php', // Your connector's URL
+			elfDirHashMap = { // Dialog name / elFinder holder hash Map
+				image : 'l1_SW1hZ2Vz', // example for 1st LocalFileVolume "/images"
+				flash : '',
+				files : '',
+				link  : ''
+			};
+		CKEDITOR.on('dialogDefinition', function (event) { // connection manager
+			var editor = event.editor;
+			var dialogDefinition = event.data.definition;
+			var tabCount = dialogDefinition.contents.length;
+			for (var i = 0; i < tabCount; i++) { // cycle to replace the click of button "View on the server"
+				var browseButton = dialogDefinition.contents[i].get('browse');
+
+				if (browseButton !== null) {
+					browseButton.hidden = false;
+					browseButton.onClick = function (dialog, i) {
+
+						dialogName = CKEDITOR.dialog.getCurrent()._.name;
+						if (elfNode) {
+							if (elfDirHashMap[dialogName] && elfDirHashMap[dialogName] != elfInsrance.cwd().hash) {
+								elfInsrance.request({
+									data   : {cmd  : 'open', target : elfDirHashMap[dialogName]},
+									notify : {type : 'open', cnt : 1, hideCnt : true},
+									syncOnFail : true
+								});
+							}
+							elfNode.dialog('open');
+						} else {
+							elfNode = $('<div \>');
+							elfNode.dialog({
+								modal: true,
+								width: '80%',
+								title: 'Server File Manager',
+								create: function (event, ui) {
+									var startPathHash = (elfDirHashMap[dialogName] && elfDirHashMap[dialogName])? elfDirHashMap[dialogName] : '';
+                                                                        // elFinder configure
+									elfInsrance = $(this).elfinder({
+										startPathHash: startPathHash,
+										useBrowserHistory: false,
+										resizable: false,
+										width: '100%',
+										url: elfUrl,
+										getFileCallback: function (file) {
+											var url = file.url;
+											var dialog = CKEDITOR.dialog.getCurrent();
+											if (dialogName == 'image') {
+												var urlObj = 'txtUrl'
+											} else if (dialogName == 'flash') {
+												var urlObj = 'src'
+											} else if (dialogName == 'files' || dialogName == 'link') {
+												var urlObj = 'url'
+											} else {
+												return;
+											}
+											dialog.setValueOf(dialog._.currentTabId, urlObj, url);
+											elfNode.dialog('close');
+											elfInsrance.disable();
+										}
+									}).elfinder('instance');
+								},
+								open: function() {
+									elfNode.find('div.elfinder-toolbar input').blur();
+									setTimeout(function(){
+										elfInsrance.enable();
+									}, 100);
+								},
+								resizeStop: function() {
+									elfNode.trigger('resize');
+								}
+							}).parent().css({'zIndex':'11000'});
+						}
+
+					} 
+				} 
+
+		    } 
+		});
+		})();
+	</script>
+</head>
+<body>
+    <h1>CKEditor + elFinder Integration (jQuery dialog version)</h1>
+    <form method="post">
+        <textarea id="mytextarea"></textarea>
+    </form>
+    <script>
+   		CKEDITOR.replace('mytextarea', {
+    		filebrowserBrowseUrl: '#'
+		});
+    </script>
+</body>
+</html>
+```

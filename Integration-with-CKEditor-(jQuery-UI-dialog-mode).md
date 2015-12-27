@@ -32,6 +32,35 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 				files : '',
 				link  : ''
 			};
+			var getLang = function() {
+				try {
+					var full_lng;
+					var loct = window.location.search;
+					var locm;
+					if (loct && (locm = loct.match(/lang=([a-zA-Z_-]+)/))) {
+						full_lng = locm[1];
+					} else {
+						full_lng = (navigator.browserLanguage || navigator.language || navigator.userLanguage);
+					}
+					var lng = full_lng.substr(0,2);
+					if (lng == 'ja') lng = 'jp';
+					else if (lng == 'pt') lng = 'pt_BR';
+					else if (lng == 'zh') lng = (full_lng.substr(0,5) == 'zh-tw')? 'zh_TW' : 'zh_CN';
+
+					if (lng != 'en') {
+						var script_tag		= document.createElement("script");
+						script_tag.type		= "text/javascript";
+						script_tag.src		= "./js/i18n/elfinder."+lng+".js";
+						script_tag.charset = "utf-8";
+						$("head").append(script_tag);
+					}
+
+					return lng;
+				} catch(e) {
+					return 'en';
+				}
+			};
+
 		CKEDITOR.on('dialogDefinition', function (event) { // connection manager
 			var editor = event.editor;
 			var dialogDefinition = event.data.definition;
@@ -68,6 +97,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 										resizable: false,
 										width: '100%',
 										url: elfUrl,
+										lang: getLang(),
 										getFileCallback: function (file) {
 											var url = file.url;
 											var dialog = CKEDITOR.dialog.getCurrent();

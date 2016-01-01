@@ -178,6 +178,8 @@ See more options below
 * [alias](#wiki-alias) - Root `path` alias for volume root  
 * [mimeDetect](#wiki-mimeDetect) - Method to detect files mimetypes  
 * [mimefile](#wiki-mimefile) - Path to alternative mime types file  
+* [mimeMap](#wiki-mimeMap) - MIME type normalize map  
+* [dispInlineRegex](#wiki-dispInlineRegex) - MIME regex of send HTTP header "Content-Disposition: inline"  
 * [imgLib](#wiki-imgLib) - Image manipulations library  
 * [tmbPath](#wiki-tmbPath) - Directory for thumbnails  
 * [tmbPathMode](#wiki-tmbPathMode) - Umask for thumbnails dir creation  
@@ -340,6 +342,25 @@ Path to alternative mime types file. Only used when `mimeDetect` set to `interna
 
 **Data type:** string  
 **Default value:** `''`
+
+
+<a name="mimeMap"></a>
+## mimeMap
+Mime type normalization map
+
+**Data type:** array  
+**Default value:** `array('md:application/x-genesis-rom' => 'text/x-markdown', 'md:text/plain' => 'text/x-markdown', 'markdown:text/plain' => 'text/x-markdown', 'css:text/x-asm' => 'text/css')`
+
+
+<a name="dispInlineRegex"></a>
+## dispInlineRegex
+MIME regex of send HTTP header "Content-Disposition: inline" on file open command.  
+`'.'` is allow inline of all of MIME types  
+`'$^'` is not allow inline of all of MIME types  
+`'^(?:image|text/plain$)'` is recommended for safety on public elFinder  
+
+**Data type:** string  
+**Default value:** `'^(?:(?:image|text)|application/x-shockwave-flash$)'`
 
 
 <a name="imgLib"></a>

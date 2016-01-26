@@ -24,7 +24,7 @@ Include elFinder CSS and JS files.
 
 ### Translation
 
-Include optional translation if needed. [List of available translations](https://github.com/Studio-42/elFinder/tree/2.x/js/i18n).
+Include optional translation if needed. [List of available translations](https://github.com/Studio-42/elFinder/tree/master/js/i18n).
 
 ```html
 <script type="text/javascript" src="js/i18n/elfinder.ru.js"></script>

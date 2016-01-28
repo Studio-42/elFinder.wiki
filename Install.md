@@ -1,6 +1,19 @@
 # Install
 
-## jQuery and jQuery UI
+## Pattern of stand alone
+
+**Download**
+
+1. Download and unzip one of the [releases](https://github.com/Studio-42/elFinder/releases) below to your PHP server
+2. Rename /php/connector.minimal.php-dist to /php/connector.minimal.php
+3. Load /elfinder.html in your browser to run elFinder
+
+**OR bash Installing**
+- [Setup elFinder 2.1.x nightly with Composer](Setup elFinder 2.1.x nightly with Composer)
+
+## Pattern of integration
+
+### jQuery and jQuery UI
 
 jQuery 1.6.1 or higher is required. If you use custom jQuery UI build than make sure _selectable_, _draggable_, _droppable_, _resizable_, _dialog_ and _slider_ are included.
 
@@ -10,7 +23,7 @@ jQuery 1.6.1 or higher is required. If you use custom jQuery UI build than make 
 <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
 ```
 
-## elFinder
+### elFinder
 
 Include elFinder CSS and JS files.
 
@@ -22,7 +35,7 @@ Include elFinder CSS and JS files.
 <link rel="stylesheet" type="text/css" media="screen" href="css/theme.css">
 ```
 
-### Translation
+#### Translation
 
 Include optional translation if needed. [List of available translations](https://github.com/Studio-42/elFinder/tree/master/js/i18n).
 
@@ -30,7 +43,7 @@ Include optional translation if needed. [List of available translations](https:/
 <script type="text/javascript" src="js/i18n/elfinder.ru.js"></script>
 ```
 
-## Initialize file manager
+### Initialize file manager
 
 Create elFinder on your page.
 
@@ -52,7 +65,7 @@ More [[client configuration options]] available.
 
 See the full [html example](https://github.com/Studio-42/elFinder/blob/2.x/elfinder.html).
 
-### Tips
+## Tips
 
 **Auto Language Loader**
 ```html

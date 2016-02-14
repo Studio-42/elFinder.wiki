@@ -386,6 +386,8 @@ Arguments:
 * *dst* : hash of the directory to which the files will be copied / moved (the destination)
 * *targets* : An array of hashes for the files to be copied / moved
 * *cut* : _1_ if the files are moved, missing if the files are copied
+* *renames* : Filename list of rename request
+* *suffix* : Suffixes during rename (default is "~")
 
 Response:
 
@@ -410,7 +412,11 @@ If the copy / move is successful:
 }
 ```
 
-* Caution * The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name.
+*Caution* 
+- If the file name of the rename list exists in the directory, The command should rename the file to "filename + suffix"
+- The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name. But the behavior of this command depends on some options on connector (if the user uses the default one). Please, take look the options:
+    - https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#copyoverwrite
+    - https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#copyjoin
 
 ### rm
 

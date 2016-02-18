@@ -308,7 +308,7 @@ elFinder.prototype.commands.edit = function() {
 		dialog = function(id, file, content) {
 			// tim 4til7 wood, 16 Feb 2016
 			// _trkr to remember what wraps the content
-			if( meSelf.options.rewrapHtmlOnSave && file.mime == "text/html" ) {
+			if( self.options.rewrapHtmlOnSave && file.mime == "text/html" ) {
 				var b1 = content.indexOf( '<body', 0 ) + 1;
 				var b2 = ( b1 > -1 ) ? content.indexOf( '>', b1 ) + 1 : -1;
 				var bC = ( b2 > -1 ) ? content.substring( 0, b2 ) : '';

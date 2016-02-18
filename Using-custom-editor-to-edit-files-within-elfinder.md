@@ -261,3 +261,100 @@ commandsOptions : {
 	}
 }
 ```
+
+
+## Notes on using TinyMCE v 4.x as custom editor
+
+There are a couple of possible challenges with the code above.
+
+The portion of the example that covers save has two issues.
+
+First, the buttons shown to the user at the bottom of the edit dialog are "Cancel", "Save & Close" and "Save". The save code above does both a save and a close on the editor. To match the expected behavior, remove the "mceRemoveEditor" line.
+
+Second, the example only grabs the selected area. To get the results you expect, remove ".selection" from the other line in the save function.
+
+The results look like this:
+```
+	save : function(textarea, editor, trkt ) {
+		textarea.value = tinymce.get(textarea.id).getContent({format : 'html'});
+	}
+```
+
+The second challenge is that, part of the html cleanup TinyMCE does when loading content is to strip out everything that's not within the body tags. So this:
+
+```
+<html>
+<head>
+   ...
+</head>
+<body>
+ <h1>Hello World</h1>
+</body>
+</html>
+```
+
+Becomes this:
+
+```
+<h1>Hello World</h1>
+```
+
+At that point, the mime type elFinder gets from the server is no longer text/html so elFinder won't allow you to edit the file as html. 
+
+One way to change this behavior is to use the full elfinder js file (e.g. js/elfinder.full.js) and modify it to remember what's changed. What you'll modify, specifically, is the dialog function in elFinder.prototype.commands.edit:
+```
+elFinder.prototype.commands.edit = function() {
+  ...
+		dialog = function(id, file, content) {
+			// tim 4til7 wood, 16 Feb 2016
+			// _trkr to remember what wraps the content
+			if( meSelf.options.rewrapHtmlOnSave && file.mime == "text/html" ) {
+				var b1 = content.indexOf( '<body', 0 ) + 1;
+				var b2 = ( b1 > -1 ) ? content.indexOf( '>', b1 ) + 1 : -1;
+				var bC = ( b2 > -1 ) ? content.substring( 0, b2 ) : '';
+				var a1 = content.lastIndexOf('</body');
+				var aC = ( a1 > -1 ) ? content.substring( a1 ) : '';
+			} else {
+				var bC = '';
+				var aC = '';
+			}
+			var _trkr = {
+				//content : content,
+				surroundingContent : {
+					before	: bC,
+					after	: aC
+				}
+			};
+			// end remember what wraps the content
+
+			var dfrd = $.Deferred(),
+```
+
+And then handle adding it back. Unfortunately, I wasn't able to track down a proper place to do this in elFinder itself, but it can be done in your file (e.g. elfinder.html) by turning on the change above (with the rewrapHtmlOnSave flag) and then wrapping the edited html with the stuff that was stripped out:
+```
+commandsOptions = {
+	edit : {
+		mimes : ['text/plain', 'text/html', 'text/javascript', 'text/css'], //types to edit
+		rewrapHtmlOnSave : true,
+		editors : [
+			{
+				...
+				save : function(textarea, editor, _trkr ) {
+					textarea.value = _trkr.surroundingContent.before
+						+ tinymce.get(textarea.id).getContent({format : 'html'})
+						+ _trkr.surroundingContent.after;
+				}
+```
+
+Because we're passing the "fixed" html via the textarea, this is an imperfect solution. Some things, depending on browser, will still get stripped out by the browser itself. To avoid this, the rewrapping would need to be done in elFinder.
+
+An alternate solution is to handle almost everything in your code by just modifying the open command in the elfinder.full.js file (just after the elFinder.prototype.commands.edit shown above) by adding "content" as a second parameter to ta.editor.load:
+```
+		open    : function() { 
+			fm.disable();
+			ta.focus(); 
+			ta[0].setSelectionRange && ta[0].setSelectionRange(0, 0);
+			if (ta.editor) {
+				ta.editor.instance = ta.editor.load( ta[0], content ) || null;
+				ta.editor.focus(ta[0], ta.editor.instance);
+```

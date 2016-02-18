@@ -280,7 +280,9 @@ The results look like this:
 	}
 ```
 
-The second challenge is that, part of the html cleanup TinyMCE does when loading content is to strip out everything that's not within the body tags. So this:
+The second challenge is that part of the html cleanup TinyMCE does when loading content is to strip out everything that's not within the body tags. 
+
+So this html file:
 
 ```
 <html>
@@ -299,7 +301,7 @@ Becomes this:
 <h1>Hello World</h1>
 ```
 
-At that point, the mime type elFinder gets from the server is no longer text/html so elFinder won't allow you to edit the file as html. 
+When that's saved, the mime type elFinder gets from the server is no longer text/html so elFinder won't allow you to edit the file as html. 
 
 One way to change this behavior is to use the full elfinder js file (e.g. js/elfinder.full.js) and modify it to remember what's changed. Modify the open portion of dialog function in elFinder.prototype.commands.edit to pass the file content back to your elfinder.html file (change marked by comments):
 ```

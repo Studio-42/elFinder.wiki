@@ -301,7 +301,7 @@ Becomes this:
 
 At that point, the mime type elFinder gets from the server is no longer text/html so elFinder won't allow you to edit the file as html. 
 
-One way to change this behavior is to use the full elfinder js file (e.g. js/elfinder.full.js) and modify it to remember what's changed. What you'll modify, specifically, is the dialog function in elFinder.prototype.commands.edit:
+One way to change this behavior is to use the full elfinder js file (e.g. js/elfinder.full.js) and modify it to remember what's changed. What you'll modify, specifically, is the dialog function in elFinder.prototype.commands.edit (changes marked by comments):
 ```
 elFinder.prototype.commands.edit = function() {
   ...
@@ -328,6 +328,13 @@ elFinder.prototype.commands.edit = function() {
 			// end remember what wraps the content
 
 			var dfrd = $.Deferred(),
+				...
+				save = function() {
+					// tim 4til7 wood, 17 Feb 2016
+					// pass the _trkr back to the editor and let it decide how to 
+					// patch things together
+					ta.editor && ta.editor.save(ta[0], ta.editor.instance, _trkr );
+					// pass _trkr back
 ```
 
 And then handle adding it back. Unfortunately, I wasn't able to track down a proper place to do this in elFinder itself, but it can be done in your file (e.g. elfinder.html) by turning on the change above (with the rewrapHtmlOnSave flag) and then wrapping the edited html with the stuff that was stripped out:

@@ -679,7 +679,18 @@ Configure plugin options of each volume
 
 # Volume driver specific options
 
+## LocalFileSystem
 
+```
+array(
+    'driver'         => 'LocalFileSystem',
+    'path'           => 'PathToTargetDirectory',
+    'dirMode'        => 0755,            // new dirs mode (default 0755)
+    'fileMode'       => 0644,            // new files mode (default 0644)
+    'quarantine'     => '.quarantine',   // quarantine folder name. Absolute path is also possible. (default '.quarantine') - required to check archive (must be hidden)
+    'followSymLinks' => true,            // follow symbolic links (default true) (elFinder >= 2.1.8)
+)
+```
 
 ## MySQL
 

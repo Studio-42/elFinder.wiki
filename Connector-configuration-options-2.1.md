@@ -55,13 +55,13 @@ Temp directory path for Upload. Default uses `sys_get_temp_dir()`
 **Data type:** string  
 **Default value:** `''`
 
-## commonTempPath
+## commonTempPath  (>=2.1.7)
 Temp directory path for temporally working files. Default uses `./.tmp` if it writable.
 
 **Data type:** string 
 **Default value:** `'./.tmp'` or `''`
 
-## maxArcFilesSize (elFinder >= 2.1.7)
+## maxArcFilesSize (>=2.1.7)
 Max allowed archive files size (0 - no limit)
 
 **Data type:** integer  

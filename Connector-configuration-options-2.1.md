@@ -32,7 +32,7 @@ Set locale. Currently only UTF-8 locales are supported. Passed to `setLocale` PH
 ## defaultMimefile (>=2.1.8)
 elFinderVolumeDriver mime.type file path as defaults.
 This can be overridden in each of the volume by setting the volume root `mimefile`.
-The default value 'abc' meaning uses a file 'php/mime.type'.
+The default value `''` meaning uses a file 'php/mime.type'.
 
 **Data type:** string  
 **Default value:** `''`

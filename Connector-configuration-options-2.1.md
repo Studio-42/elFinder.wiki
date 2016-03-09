@@ -37,7 +37,15 @@ The default value `''` meaning uses a file 'php/mime.type'.
 **Data type:** string  
 **Default value:** `''`
 
-## sessionCacheKey
+
+## session (>=2.1.8)
+Session handling wrapper class object. It must be implement `elFinderSessionInterface`.
+
+**Data type:** [elFinderSessionInterface](https://github.com/Studio-42/elFinder/blob/master/php/elFinderSessionInterface.php)  
+**Default value:** `[elFinderSession](https://github.com/Studio-42/elFinder/blob/master/php/elFinderSession.php)`
+
+
+## sessionCacheKey (for elFinderSession Class)
 Set sessionCacheKey. PHP $_SESSION array key of elFinder caches.
 
 **Data type:** string  

@@ -195,53 +195,53 @@ See more options below
 
 # Root options
 
-* [driver](#wiki-driver) - Volume driver  
-* [autoload](#wiki-autoload) - Is support autoload 
-* [path](#wiki-path) - Root directory path  
-* [startPath](#wiki-startPath) - Open this path on initial request instead of root path  
-* [URL](#wiki-URL) - URL that points to `path` directory (also called 'root URL')  
-* [encoding](#wiki-encoding) - This volume's local encoding
-* [locale](#wiki-locallocale) - This volume's local locale
-* [alias](#wiki-alias) - Root `path` alias for volume root  
-* [mimeDetect](#wiki-mimeDetect) - Method to detect files mimetypes  
-* [mimefile](#wiki-mimefile) - Path to alternative mime types file  
-* [mimeMap](#wiki-mimeMap) - MIME type normalize map  
-* [dispInlineRegex](#wiki-dispInlineRegex) - MIME regex of send HTTP header "Content-Disposition: inline"  
-* [imgLib](#wiki-imgLib) - Image manipulations library  
-* [tmbPath](#wiki-tmbPath) - Directory for thumbnails  
-* [tmbPathMode](#wiki-tmbPathMode) - Umask for thumbnails dir creation  
-* [tmbURL](#wiki-tmbURL) - URL for thumbnails directory set in `tmbPath`  
-* [tmbSize](#wiki-tmbSize) - Thumbnails size in pixels  
-* [tmbCrop](#wiki-tmbCrop) - Crop thumbnails to fit `tmbSize`  
-* [tmbBgColor](#wiki-tmbBgColor) - Thumbnails background color (hex `#rrggbb` or `transparent`)  
-* [copyOverwrite](#wiki-copyOverwrite) - Replace files on paste or give new names to pasted files  
-* [copyJoin](#wiki-copyJoin) - Merge new and old content on paste  
-* [copyFrom](#wiki-copyFrom) - Allow to copy from this volume to other ones  
-* [copyTo](#wiki-copyTo) - Allow to copy from other volumes to this one  
-* [tmpPath](#wiki-tmpPath) - (temporary) Directory for extracts etc.
-* [uploadOverwrite](#wiki-uploadOverwrite) - Replace files with the same name on upload or give them new names  
-* [uploadAllow](#wiki-uploadAllow) - Mimetypes allowed to upload  
-* [uploadDeny](#wiki-uploadDeny) - Mimetypes not allowed to upload  
-* [uploadOrder](#wiki-uploadOrder) - Order to proccess `uploadAllow` and `uploadDeny` options  
-* [uploadMaxSize](#wiki-uploadMaxSize) - Maximum upload file size  
-* [defaults](#wiki-defaults) - Default file/directory permissions  
-* [attributes](#wiki-attributes) - File permission attributes  
-* [acceptedName](#wiki-acceptedName) - Validate new file name regex or function  
-* [accessControl](#wiki-accessControl) - Function or class instance method to control files permissions  
-* [accessControlData](#wiki-accessControlData) - Data that will be passet to access control method  
-* [disabled](#wiki-disabled) - List of commands disabled on this root  
-* [statOwner](#wiki-statOwner) - Include file owner, group & mode in stat results
-* [allowChmodReadOnly](#wiki-allowChmodReadOnly) - Allow exec chmod of read-only files
-* [treeDeep](#wiki-treeDeep) - How many subdir levels return per request   
+* [driver](#driver) - Volume driver  
+* [autoload](#autoload) - Is support autoload 
+* [path](#path) - Root directory path  
+* [startPath](#startPath) - Open this path on initial request instead of root path  
+* [URL](#URL) - URL that points to `path` directory (also called 'root URL')  
+* [encoding](#encoding) - This volume's local encoding
+* [locale](#locallocale) - This volume's local locale
+* [alias](#alias) - Root `path` alias for volume root  
+* [mimeDetect](#mimeDetect) - Method to detect files mimetypes  
+* [mimefile](#mimefile) - Path to alternative mime types file  
+* [mimeMap](#mimeMap) - MIME type normalize map  
+* [dispInlineRegex](#dispInlineRegex) - MIME regex of send HTTP header "Content-Disposition: inline"  
+* [imgLib](#imgLib) - Image manipulations library  
+* [tmbPath](#tmbPath) - Directory for thumbnails  
+* [tmbPathMode](#tmbPathMode) - Umask for thumbnails dir creation  
+* [tmbURL](#tmbURL) - URL for thumbnails directory set in `tmbPath`  
+* [tmbSize](#tmbSize) - Thumbnails size in pixels  
+* [tmbCrop](#tmbCrop) - Crop thumbnails to fit `tmbSize`  
+* [tmbBgColor](#tmbBgColor) - Thumbnails background color (hex `#rrggbb` or `transparent`)  
+* [copyOverwrite](#copyOverwrite) - Replace files on paste or give new names to pasted files  
+* [copyJoin](#copyJoin) - Merge new and old content on paste  
+* [copyFrom](#copyFrom) - Allow to copy from this volume to other ones  
+* [copyTo](#copyTo) - Allow to copy from other volumes to this one  
+* [tmpPath](#tmpPath) - (temporary) Directory for extracts etc.
+* [uploadOverwrite](#uploadOverwrite) - Replace files with the same name on upload or give them new names  
+* [uploadAllow](#uploadAllow) - Mimetypes allowed to upload  
+* [uploadDeny](#uploadDeny) - Mimetypes not allowed to upload  
+* [uploadOrder](#uploadOrder) - Order to proccess `uploadAllow` and `uploadDeny` options  
+* [uploadMaxSize](#uploadMaxSize) - Maximum upload file size  
+* [defaults](#defaults) - Default file/directory permissions  
+* [attributes](#attributes) - File permission attributes  
+* [acceptedName](#acceptedName) - Validate new file name regex or function  
+* [accessControl](#accessControl) - Function or class instance method to control files permissions  
+* [accessControlData](#accessControlData) - Data that will be passet to access control method  
+* [disabled](#disabled) - List of commands disabled on this root  
+* [statOwner](#statOwner) - Include file owner, group & mode in stat results
+* [allowChmodReadOnly](#allowChmodReadOnly) - Allow exec chmod of read-only files
+* [treeDeep](#treeDeep) - How many subdir levels return per request   
 * [checkSubfolders](#wiki-checkSubfolders) - Check children directories for other directories in it  
-* [separator](#wiki-separator) - Directory separator  
-* [dateFormat](#wiki-dateFormat) - File modification date format  
-* [timeFormat](#wiki-timeFormat) - File modification time format  
-* [cryptLib](#wiki-cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
-* [archiveMimes](#wiki-archiveMimes) - Allowed archive's mimetypes to create  
-* [archivers](#wiki-archivers) - Manual config for archivers  
-* [quarantine](#wiki-quarantine) - Temporary directory for extracting archives (LocalFileSystem volume only)
-* [plugin] (#wiki-roots-plugin) - Configure plugin options of each volume  
+* [separator](#separator) - Directory separator  
+* [dateFormat](#dateFormat) - File modification date format  
+* [timeFormat](#timeFormat) - File modification time format  
+* [cryptLib](#cryptLib) - Library to crypt/uncrypt files names (not implemented yet)  
+* [archiveMimes](#archiveMimes) - Allowed archive's mimetypes to create  
+* [archivers](#archivers) - Manual config for archivers  
+* [quarantine](#quarantine) - Temporary directory for extracting archives (LocalFileSystem volume only)
+* [plugin] (#roots-plugin) - Configure plugin options of each volume  
 
 ## General usage example
 

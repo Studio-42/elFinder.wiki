@@ -25,48 +25,48 @@ where `files` or `media` is name of your volume root folder.
 
 ## Contents
 
-* [url](#wiki-url) - Connector URL  
-* [lang](#wiki-lang) - The interface lang to use  
-* [customData](#wiki-customData) - Data to append to all requests and to upload files  
-* [cssClass](#wiki-cssClass) - Additional css class for filemanager node  
-* [rememberLastDir](#wiki-rememberLastDir) - Remeber last opened dir to open it after reload or in next session
+* [url](#url) - Connector URL  
+* [lang](#lang) - The interface lang to use  
+* [customData](#customData) - Data to append to all requests and to upload files  
+* [cssClass](#cssClass) - Additional css class for filemanager node  
+* [rememberLastDir](#rememberLastDir) - Remeber last opened dir to open it after reload or in next session
 * [reloadClearHistory](#reloadClearHistory) - Clear historys(elFinder) on reload(not browser) function
-* [useBrowserHistory](#wiki-useBrowserHistory) - Use browser native history with supported browsers
-* [onlyMimes](#wiki-onlyMimes) - Display only certain files based on their mime type  
-* [validName](#wiki-validName) - Used to validate file names  
-* [defaultView](#wiki-defaultView) - Default view mode  
-* [sort](#wiki-sort) - How to sort files in a directory view  
-* [sortDirect](#wiki-sortDirect) - Sort order  
-* [width](#wiki-width) - The width of the elFinder main interface  
-* [height](#wiki-height) - The height of the elFinder main interface (in pixels)  
-* [clientFormatDate](#wiki-clientFormatDate) - Format dates using client  
-* [UTCDate](#wiki-UTCDate) - Show datetime in UTC timezone  
-* [dateFormat](#wiki-dateFormat) - File modification datetime format  
-* [fancyDateFormat](#wiki-fancyDateFormat) - File modification datetime format for last two days (today, yesterday)  
-* [fileModeStyle](#wiki-fileModeStyle) - Style of file mode at cwd-list, info dialog
-* [commands](#wiki-commands) - Active commands list  
-* [commandsOptions](#wiki-commandsOptions) - Commands options used to interact with external callbacks, editors, plugins  
-* [getFileCallback](#wiki-getFileCallback) - Callback function for "getfile" command  
-* [handlers](#wiki-handlers) - Event listeners to bind on elFinder init  
-* [ui](#wiki-ui) - UI plugins to load  
-* [uiOptions](#wiki-uiOptions) - Specifies the configuration for the elFinder UI  
-* [contextmenu](#wiki-contextmenu) - The configuration for the right-click context menu  
-* [resizable](#wiki-resizable) - Whether or not the elFinder interface will be resizable  
-* [notifyDelay](#wiki-notifyDelay) - Timeout for open notification dialogs  
-* [notifyDialog](#wiki-notifyDialog) - Position and width of notification dialogs  
-* [dragUploadAllow](#wiki-dragUploadAllow) - Allow to drag and drop to upload files  
-* [allowShortcuts](#wiki-allowShortcuts) - Allow shortcuts  
-* [loadTmbs](#wiki-loadTmbs) - Amount of thumbnails to create per one request  
-* [showFiles](#wiki-showFiles) - Lazy load  
-* [showThreshold](#wiki-showThreshold) - Lazy load  
-* [requestType](#wiki-requestType) - The AJAX request type  
-* [urlUpload](#wiki-urlUpload) - Separate URL to upload file to  
-* [iframeTimeout](#wiki-iframeTimeout) - Timeout for upload using iframe  
-* [sync](#wiki-sync) - Sync content by refreshing cwd every N seconds  
-* [cookie](#wiki-cookie) - Cookie option for browsers that does not support localStorage  
-* [customHeaders](#wiki-customHeaders) - Passing custom headers during Ajax calls
-* [xhrFields](#wiki-xhrFields) - Any custom xhrFields to send across every ajax request, useful for CORS (Cross-origin resource sharing) support
-* [debug](#wiki-debug) - Debug config  
+* [useBrowserHistory](#useBrowserHistory) - Use browser native history with supported browsers
+* [onlyMimes](#onlyMimes) - Display only certain files based on their mime type  
+* [validName](#validName) - Used to validate file names  
+* [defaultView](#defaultView) - Default view mode  
+* [sort](#sort) - How to sort files in a directory view  
+* [sortDirect](#sortDirect) - Sort order  
+* [width](#width) - The width of the elFinder main interface  
+* [height](#height) - The height of the elFinder main interface (in pixels)  
+* [clientFormatDate](#clientFormatDate) - Format dates using client  
+* [UTCDate](#UTCDate) - Show datetime in UTC timezone  
+* [dateFormat](#dateFormat) - File modification datetime format  
+* [fancyDateFormat](#fancyDateFormat) - File modification datetime format for last two days (today, yesterday)  
+* [fileModeStyle](#fileModeStyle) - Style of file mode at cwd-list, info dialog
+* [commands](#commands) - Active commands list  
+* [commandsOptions](#commandsOptions) - Commands options used to interact with external callbacks, editors, plugins  
+* [getFileCallback](#getFileCallback) - Callback function for "getfile" command  
+* [handlers](#handlers) - Event listeners to bind on elFinder init  
+* [ui](#ui) - UI plugins to load  
+* [uiOptions](#uiOptions) - Specifies the configuration for the elFinder UI  
+* [contextmenu](#contextmenu) - The configuration for the right-click context menu  
+* [resizable](#resizable) - Whether or not the elFinder interface will be resizable  
+* [notifyDelay](#notifyDelay) - Timeout for open notification dialogs  
+* [notifyDialog](#notifyDialog) - Position and width of notification dialogs  
+* [dragUploadAllow](#dragUploadAllow) - Allow to drag and drop to upload files  
+* [allowShortcuts](#allowShortcuts) - Allow shortcuts  
+* [loadTmbs](#loadTmbs) - Amount of thumbnails to create per one request  
+* [showFiles](#showFiles) - Lazy load  
+* [showThreshold](#showThreshold) - Lazy load  
+* [requestType](#requestType) - The AJAX request type  
+* [urlUpload](#urlUpload) - Separate URL to upload file to  
+* [iframeTimeout](#iframeTimeout) - Timeout for upload using iframe  
+* [sync](#sync) - Sync content by refreshing cwd every N seconds  
+* [cookie](#cookie) - Cookie option for browsers that does not support localStorage  
+* [customHeaders](#customHeaders) - Passing custom headers during Ajax calls
+* [xhrFields](#xhrFields) - Any custom xhrFields to send across every ajax request, useful for CORS (Cross-origin resource sharing) support
+* [debug](#debug) - Debug config  
 
 
 ***

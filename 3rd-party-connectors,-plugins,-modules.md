@@ -36,6 +36,8 @@ http://elfinderconnectornet.codeplex.com/
 **ElFinder.NET connector for elfinder 2.x**  
 http://elfinder.codeplex.com/
 
+**ELFinder Connector for .NET with support for NancyFX and ASP.NET MVC**
+https://github.com/linguanostra/ELFinder.Connector.NET
 
 **Symfony2 Bundle**  
 https://github.com/helios-ag/FMElfinderBundle

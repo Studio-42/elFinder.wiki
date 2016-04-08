@@ -22,6 +22,7 @@ _Feel free to help us by populating this wiki._
 * [[Basic Authentication Example]]
 * [[Multiple Roots]]
 * [[Disable real file path from being shown]]
+* [[Custom context menu command]]
 * [[Integration with elRTE 1.x]]
 * [[Integration with TinyMCE 3.x]]
 * [[Integration with TinyMCE 4.x]]

@@ -477,7 +477,7 @@ Arguments:
 * *current* : hash of the directory where the file is located
 * *target* : hash of the archive file
 
-Ответ: [[Client-Server-API-2.0#open|open]] с деревом директорий
+Response: [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]]
 
 
 ### search
@@ -565,14 +565,14 @@ Response:
 
 Change the size of an image.
 
-Аргументы:
+Arguments:
 * *cmd* : resize
 * *current* : hash of the directory where the file is located
 * *target* : has of the image path
 * *width* : new image width
 * *height* : new image height
 
-Ответ: [[Client-Server-API-2.0#open|open]], *select* - hash of the image path
+Response: [[Information about File/Directory|Client-Server-API-2.0#wiki-information-about-filedirectory]], *select* - hash of the image path
 
 To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
 

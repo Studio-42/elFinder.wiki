@@ -1,17 +1,10 @@
-# Install
-
-## Pattern of stand alone
-
-**Download**
+## Minimal setup
 
 1. Download and unzip one of the [releases](https://github.com/Studio-42/elFinder/releases) below to your PHP server
 2. Rename /php/connector.minimal.php-dist to /php/connector.minimal.php
 3. Load /elfinder.html in your browser to run elFinder
 
-**OR bash Installing**
-- [Setup elFinder 2.1.x nightly with Composer](Setup elFinder 2.1.x nightly with Composer)
-
-## Pattern of integration
+## Configuration explained 
 
 ### jQuery and jQuery UI
 

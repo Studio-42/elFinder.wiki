@@ -1,6 +1,7 @@
 To add a custom command you must follow this steps:
 
-_Added from #257_
+Added from #257
+Another example http://stackoverflow.com/questions/16604842/adding-a-custom-context-menu-item-to-elfinder/
 
 1) add the name of your custom command on document ready
 ```javascript

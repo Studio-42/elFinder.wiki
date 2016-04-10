@@ -13,8 +13,9 @@ https://github.com/yawd/yawd-elfinder
 https://github.com/phallstrom/el_finder  
 https://github.com/phallstrom/el_finder-rails-example
 
-**Java Servlet connector for elfinder 2.x**
-https://github.com/trustsystems/elfinder-java-connector (SevletContainerInitializer and NIO)
+
+**Java Servlet connector for elfinder 2.x**  
+https://github.com/trustsystems/elfinder-java-connector (SevletContainerInitializer and NIO)  
 https://github.com/bluejoe2008/elfinder-2.x-servlet 
 
 **Java Servlet connector for elfinder 1.2**    

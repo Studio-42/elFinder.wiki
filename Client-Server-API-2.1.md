@@ -162,26 +162,48 @@ Response:
 [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
 * Optional
- * **uplMaxSize** : (String) Allowed upload max size. For example "32M" 
+ * **uplMaxFile** : (Number) Allowed upload max number of file per request. For example 20 
+ * **uplMaxSize** : (String) Allowed upload max size per request. For example "32M" 
+ * **dispInlineRegex: "^(?:image|text/plain$)"
+ * **jpgQuality": 100
+ * **syncChkAsTs": 1
+ * **syncMinMs": 30000
+ * **uiCmdMap": [],
+ * **uploadMaxSize": 1073741824,
+ * **uploadOverwrite": 1, 
  * **options** : (Object) Further information about the folder and its volume
  ```javascript
 {
   options : {
-    "path"          : "files/folder42",                                 // (String) Current folder path
-    "url"           : "http://localhost/elfinder/files/folder42/",      // (String) Current folder URL
-    "tmbURL"        : "http://localhost/elfinder/files/folder42/.tmb/", // (String) Thumbnails folder URL
-    "separator"     : "/",                                              // (String) Разделитель пути для текущего тома
-    "disabled"      : [],                                               // (Array) List of commands not allowed (disabled) on this volume
-    "copyOverwrite" : 1,                                                // (Number) Whether or not to overwrite files with the same name on the current volume
-    "archivers"     : {                                                 // (Object) Archive settings
+    "path"            : "files/folder42",                        // (String) Current folder path
+    "url"             : "http://localhost/elfinder/files/",      // (String) Current folder URL
+    "tmbURL"          : "http://localhost/elfinder/files/.tmb/", // (String) Thumbnails folder URL
+    "separator"       : "/",                                     // (String) Path separator for the current volume
+    "disabled"        : [],                                      // (Array)  List of commands not allowed (disabled) on this volume
+    "copyOverwrite"   : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when copy
+    "uploadOverwrite" : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when upload
+    "dispInlineRegex" : "^(?:image|text/plain$)",                // (String) Regular expression of MIME types that can be displayed inline with the `file` command
+    "jpgQuality"      : 100,                                     // (Number) JPEG quality to image resize / crop / rotate (1-100)
+    "syncChkAsTs"     : 1,                                       // (Number) Whether or not to current volume can detect update by the time stamp of the directory
+    "syncMinMs"       : 30000,                                   // (Number) Minimum inteval Milliseconds for auto sync
+    "uploadMaxSize"   : 1073741824,                              // (Number) Upload max file size per file
+    "uiCmdMap"        : { "chmod" : "perm" },                    // (Object) Command conversion map for the current volume (e.g. chmod(ui) to perm(connector))
+    "archivers"       : {                                        // (Object) Archive settings
       "create"  : [
-        0 : "application/x-tar",
-        1 : "application/x-gzip"
+        "application/zip",
+        "application/x-tar",
+        "application/x-gzip"
       ],                                                   // (Array)  List of the mime type of archives which can be created
       "extract" : [
-        0 : "application/x-tar",
-        1 : "application/x-gzip"
-      ]                                                    // (Array)  List of the mime types that can be extracted / unpacked
+        "application/zip",
+        "application/x-tar",
+        "application/x-gzip"
+      ],                                                   // (Array)  List of the mime types that can be extracted / unpacked
+      "createext": {
+        "application/zip": "zip",
+        "application/x-tar": "tar", 
+        "application/x-gzip": "tgz"
+      }                                                    // (Object)  Map list of { MimeType: FileExtention }
     }
   }
 }
@@ -440,7 +462,7 @@ Arguments:
 * *current* : hash of the directory in which to create a duplicate
 * *target* : hash of the directory / file that is being duplicated
 
-Response: [[Client-Server-API-2.1#open|open]] (if you copy a directory, then open back up with a directory tree), *select* - hash for the path of the duplicate.
+Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of the duplicate.
 
 ### get
 
@@ -475,6 +497,21 @@ An array of successfully uploaded files if success, an error otherwise.
 
 * *changed* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
+
+### archive
+
+Packs directories / files into an archive.
+
+Arguments:
+* *cmd* : archive
+* *type* : mime-type for the archive
+* *target* : hash of the directory that are added to the archive directories / files
+* *targets* : an array of hashes of the directories / files to archive
+
+Response:
+* *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of a new archive
+
+
 ### extract
 
 Unpacks an archive.
@@ -484,7 +521,8 @@ Arguments:
 * *current* : hash of the directory where the file is located
 * *target* : hash of the archive file
 
-Ответ: [[Client-Server-API-2.1#open|open]] с деревом директорий
+Response:
+* *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of extracted items
 
 
 ### search
@@ -498,37 +536,22 @@ Response:
 * **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
 
 
-### archive
-
-Packs directories / files into an archive.
-
-Arguments:
-* *cmd* : archive
-* *type* : mime-type for the archive
-* *current* : hash of the directory that are added to the archive directory / files
-* *targets* : an array of hashes of the directory / files
-
-Response: [[Client-Server-API-2.1#open|open]], *select* - hash of the new archive
-
 ### tmb
 
 Background command. Creates thumbnails for images that do not have them. Number of thumbnails created at a time is specified in the [[Connector_Configuration_RU|конфиге коннектора]] option _tmbAtOnce_. Default is 5.
 
 Arguments:
 * *cmd* : tmb
-* *current* : hash path to the directory in which to create thumbnails
+* *targets* : an array of hash path to the directory in which to create thumbnails
 
 Response:
 <pre><code class="javascript">
 {
-    "current": "b4473c8c08d1d499ecd7112f3398f125", // (String) hash path to a directory, in which the thumbnails were created
     "images" : {                                   // (Object)
         "a696323d7fd86513754004ba8bc12967":        // (String) has of the file path
             "http://localhost:8001/~troex/git/elfinder/files/.tmb/a696323d7fd86513754004ba8bc12967.png"
                                                    // (String) Thumbnail URL
-    }, 
-    "tmb": true  // (Boolean) returns true if there are still pictures that don't have thumbnails.
-                 // Otherwise, returns false.
+    }
 }
 </code></pre>
 
@@ -559,14 +582,21 @@ Response:
 
 Change the size of an image.
 
-Аргументы:
+Aarguments:
 * *cmd* : resize
-* *current* : hash of the directory where the file is located
+* *mode* : 'resize' or 'crop' or 'rotate'
 * *target* : hash of the image path
 * *width* : new image width
 * *height* : new image height
+* *x* : x of crop (mode='crop')
+* *y* : y of crop (mode='crop')
+* *degree* : rotate degree (mode='rotate')
+* *quality*
 
-Ответ: [[Client-Server-API-2.1#open|open]], *select* - hash of the image path
+
+Response:
+* *changed* : (Array) of files that were successfully resized. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
 
 To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
 

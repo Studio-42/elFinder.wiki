@@ -311,9 +311,10 @@ Return a list of file names in the target directory.
 arguments:
 * *cmd* : ls
 * *target* : hash of directory,
+* *intersect[]* : An array of the file names for presence check.
 
 Response: 
-* *list* : (Array) Files list.
+* *list* : (Array) file names list. Return only duplicate files if the *intersect[]* is specified.
 
 
 ### mkdir

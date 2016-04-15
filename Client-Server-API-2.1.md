@@ -518,8 +518,8 @@ Unpacks an archive.
 
 Arguments:
 * *cmd* : extract
-* *current* : hash of the directory where the file is located
 * *target* : hash of the archive file
+* *makedir* : "1" to extract to new directory
 
 Response:
 * *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of extracted items

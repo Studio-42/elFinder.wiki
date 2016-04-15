@@ -406,9 +406,9 @@ Arguments:
 * *cmd* : paste
 * *src* : hash of the directory from which the files will be copied / moved (the source)
 * *dst* : hash of the directory to which the files will be copied / moved (the destination)
-* *targets* : An array of hashes for the files to be copied / moved
+* *targets[]* : An array of hashes for the files to be copied / moved
 * *cut* : _1_ if the files are moved, missing if the files are copied
-* *renames* : Filename list of rename request
+* *renames[]* : Filename list of rename request
 * *suffix* : Suffixes during rename (default is "~")
 
 Response:
@@ -446,7 +446,7 @@ Recursively removes files and directories.
 
 Arguments:
 * *cmd* : rm
-* *targets* : (Array) array of file and directory hashes to delete
+* *targets[]* : (Array) array of file and directory hashes to delete
 
 Response:
 * *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
@@ -506,7 +506,7 @@ Arguments:
 * *cmd* : archive
 * *type* : mime-type for the archive
 * *target* : hash of the directory that are added to the archive directories / files
-* *targets* : an array of hashes of the directories / files to archive
+* *targets[]* : an array of hashes of the directories / files to archive
 
 Response:
 * *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of a new archive
@@ -542,7 +542,7 @@ Background command. Creates thumbnails for images that do not have them. Number 
 
 Arguments:
 * *cmd* : tmb
-* *targets* : an array of hash path to the directory in which to create thumbnails
+* *targets[]* : an array of hash path to the directory in which to create thumbnails
 
 Response:
 <pre><code class="javascript">

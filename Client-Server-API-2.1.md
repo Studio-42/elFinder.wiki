@@ -156,7 +156,7 @@ Arguments:
 * **tree** : (true|false), optional. If true, response must contain subfolders trees of roots directories.
 
 Response:
-* **api** : (Number) The version number of the protocol, must be >= 2, ATTENTION - return api ONLY for init request!
+* **api** : (Number) The version number of the protocol, must be >= 2.1, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
 [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]

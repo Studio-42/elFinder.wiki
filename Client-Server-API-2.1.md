@@ -393,12 +393,15 @@ Response:
 * *_name* : (String) uploading file name. 　**ONLY** when the upload of all the chunk file has been completed.
 
 *Chunk merge request* (When receive `_chunkmerged`, `_name`)
+
 Extra arguments:
 * *upload[]* : Value of `_name`
 * *chunk* : Value of `_chunkmerged`
 
 Response:
 * *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
 ### ping
 
 Utility command needed to fix a bug when uploading files from Safari.

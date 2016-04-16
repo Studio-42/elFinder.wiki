@@ -383,9 +383,9 @@ If the files could not be uploaded, also return *warning*.
 
 *Chunking*
 Extra arguments:
-* *chunk* : chunk name `filename.[NUMBER]_[TOTAL].part`
+* *chunk* : chunk name "`filename.[NUMBER]_[TOTAL].part`"
 * *cid* : unique id of chunked uploading file
-* *range* : Bytes range of file `Start byte,Chunk length,Total bytes` 
+* *range* : Bytes range of file "`Start byte,Chunk length,Total bytes`"
 
 Response:
 * *added* : (Array) empty array

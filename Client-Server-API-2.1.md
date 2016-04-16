@@ -518,6 +518,7 @@ Packs directories / files into an archive.
 
 Arguments:
 * *cmd* : archive
+* *name* : file name of the archive to create
 * *type* : mime-type for the archive
 * *target* : hash of the directory that are added to the archive directories / files
 * *targets[]* : an array of hashes of the directories / files to archive

@@ -379,6 +379,26 @@ If the files could not be uploaded, also return *warning*.
 
 * *warning* : (Array) of error messages like a [[errors|Client-Server-API-2.1#wiki-error]]
 
+**Chunked uploads**
+
+*Chunking*
+Extra arguments:
+* *chunk* : chunk name `filename.[NUMBER]_[TOTAL].part`
+* *cid* : unique id of chunked uploading file
+* *range* : Bytes range of file `Start byte,Chunk length,Total bytes` 
+
+Response:
+* *added* : (Array) empty array
+* *_chunkmerged* : (String) file name of server side.　**ONLY** when the upload of all the chunk file has been completed.
+* *_name* : (String) uploading file name. 　**ONLY** when the upload of all the chunk file has been completed.
+
+*Chunk merge request* (When receive `_chunkmerged`, `_name`)
+Extra arguments:
+* *upload[]* : Value of `_name`
+* *chunk* : Value of `_chunkmerged`
+
+Response:
+* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 ### ping
 
 Utility command needed to fix a bug when uploading files from Safari.

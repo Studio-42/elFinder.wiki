@@ -325,9 +325,11 @@ Arguments:
 * *cmd* : mkdir
 * *target* : hash of target directory,
 * *name* : New directory name
+* *dirs[]* : array of new directories path (requests at pre-flight of folder upload)
 
 Response: 
 * *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+* *hashes* : (Object) Object of the hash value as a key to the given path in the *dirs[]*
 
 ### mkfile
 
@@ -361,33 +363,21 @@ Process file upload requests.   Client may request the upload of multiple files 
 
 Arguments (HTTP POST):
 * *cmd* : upload
-* *target* : hash of the directory to upload to
+* *target* : hash of the directory to upload
 * *upload[]* : array of multipart files to upload
+* *upload_path[]* : array of target directory hash, it has been a pair with *upload[]*. (specified at folder upload)
+* *renames[]* : array of rename request filenames
+* *suffix* : rename suffix
+* *hashes[hash]* : array of hash: filename pairs
 
 Response:
 An array of successfully uploaded files if success, an error otherwise.
 
 * *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
-1. If the files could not be loaded, return the following:
-<pre><code class="javascript">
-{
-    "error" : "Unable to upload files"
-}
-</code></pre>
+If the files could not be uploaded, also return *warning*.
 
-2. If at least one file has been uploaded, the response is [[Client-Server-API-2.1 # open | open]] and * select *. If not all files are uploaded, failures will be put in * error * and * errorData *:
-
-<pre><code class="javascript">
-{
-    // open
-    "select"    : [ "8d331825ebfbe1ddae14d314bf81a712" ], // (Array)  An array of hashes of the loaded paths
-    "error"     : "Some files was not uploaded",          // (String) If not all files have been uploaded
-    "errorData" : {                                       // (Object) Info about the files that could not be uploaded
-        "some-file.exe" : "Not allowed file type"         // (String) "filename": "error"
-    }
-}
-</code></pre>
+* *warning* : (Array) of error messages like a [[errors|Client-Server-API-2.1#wiki-error]]
 
 ### ping
 

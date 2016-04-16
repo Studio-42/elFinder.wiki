@@ -164,13 +164,6 @@ Response:
 * Optional
  * **uplMaxFile** : (Number) Allowed upload max number of file per request. For example 20 
  * **uplMaxSize** : (String) Allowed upload max size per request. For example "32M" 
- * **dispInlineRegex: "^(?:image|text/plain$)"
- * **jpgQuality": 100
- * **syncChkAsTs": 1
- * **syncMinMs": 30000
- * **uiCmdMap": [],
- * **uploadMaxSize": 1073741824,
- * **uploadOverwrite": 1, 
  * **options** : (Object) Further information about the folder and its volume
  ```javascript
 {

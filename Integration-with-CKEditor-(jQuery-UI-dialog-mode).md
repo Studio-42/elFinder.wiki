@@ -98,6 +98,11 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 										width: '100%',
 										url: elfUrl,
 										lang: getLang(),
+										commandsOptions: {
+											getfile: { 
+												getImgSize: false
+											}
+										},
 										getFileCallback: function (file) {
 											var url = file.url;
 											var dialog = CKEDITOR.dialog.getCurrent();

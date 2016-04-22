@@ -45,6 +45,7 @@ Edit `elfinder.html` to get next code
             url : 'php/connector.php',
             getFileCallback : function(file) {
                 window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);
+　　　　　　　　　　　　　　elf.destroy();
                 window.close();
             },
             resizable: false

@@ -43,11 +43,6 @@ Edit `elfinder.html` to get next code
 
         var elf = $('#elfinder').elfinder({
             url : 'php/connector.php',
-            commandsOptions: {
-                getfile: { 
-                    getImgSize : false
-                }
-            },
             getFileCallback : function(file) {
                 window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);
                 elf.destroy();

@@ -214,6 +214,7 @@ See more options below
 * [tmbSize](#tmbSize) - Thumbnails size in pixels  
 * [tmbCrop](#tmbCrop) - Crop thumbnails to fit `tmbSize`  
 * [tmbBgColor](#tmbBgColor) - Thumbnails background color (hex `#rrggbb` or `transparent`)  
+* [tmbFbSelf](#tmbFbSelf) - Fallback self image to thumbnail (nothing imgLib)
 * [copyOverwrite](#copyOverwrite) - Replace files on paste or give new names to pasted files  
 * [copyJoin](#copyJoin) - Merge new and old content on paste  
 * [copyFrom](#copyFrom) - Allow to copy from this volume to other ones  
@@ -416,7 +417,9 @@ Umask for thumbnails dir creation. Will be removed in future
 
 <a name="tmbURL"></a>
 ## tmbURL
-URL for thumbnails directory set in `tmbPath`. Set it only if you want to store thumbnails outside root directory
+URL for thumbnails directory set in `tmbPath`. Set it only if you want to store thumbnails outside root directory.
+
+If you want chose original image as thumbnail it is able to set `'self'`. (elFinder >= 2.1.12)
 
 **Data type:** string  
 **Default value:** `''`
@@ -444,6 +447,14 @@ Thumbnails background color (hex `#rrggbb` or `transparent`). Also used when rot
 
 **Data type:** string  
 **Default value:** `'#ffffff'`
+
+
+<a name="tmbFbSelf"></a>
+## tmbFbSelf (elFinder >= 2.1.12)
+Fallback self image to thumbnail (nothing imgLib).
+
+**Data type:** boolean  
+**Default value:** `true`
 
 
 <a name="copyOverwrite"></a>

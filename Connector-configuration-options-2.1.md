@@ -225,6 +225,7 @@ See more options below
 * [uploadDeny](#uploadDeny) - Mimetypes not allowed to upload  
 * [uploadOrder](#uploadOrder) - Order to proccess `uploadAllow` and `uploadDeny` options  
 * [uploadMaxSize](#uploadMaxSize) - Maximum upload file size  
+* [uploadMaxConn](#uploadMaxConn) - Maximum number of chunked upload connection, `-1` to disable chunked upload
 * [defaults](#defaults) - Default file/directory permissions  
 * [attributes](#attributes) - File permission attributes  
 * [acceptedName](#acceptedName) - Validate new file name regex or function  
@@ -542,6 +543,14 @@ Maximum upload file size. This size is per files. Can be set as number or string
 
 **Data type:** integer|string  
 **Default value:** `0`
+
+
+<a name="uploadMaxConn"></a>
+## uploadMaxConn (elFinder >= 2.1.12)
+Maximum number of connection of chunked file uploading. `-1` to disable chunked file upload.
+
+**Data type:** integer
+**Default value:** `3`
 
 
 <a name="defaults"></a>

@@ -175,11 +175,12 @@ Response:
     "disabled"        : [],                                      // (Array)  List of commands not allowed (disabled) on this volume
     "copyOverwrite"   : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when copy
     "uploadOverwrite" : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when upload
+    "uploadMaxSize"   : 1073741824,                              // (Number) Upload max file size per file
+    "uploadMaxConn"   : 3,                                       // (Number) Maximum number of chunked upload connection. `-1` to disable chunked upload
     "dispInlineRegex" : "^(?:image|text/plain$)",                // (String) Regular expression of MIME types that can be displayed inline with the `file` command
     "jpgQuality"      : 100,                                     // (Number) JPEG quality to image resize / crop / rotate (1-100)
     "syncChkAsTs"     : 1,                                       // (Number) Whether or not to current volume can detect update by the time stamp of the directory
     "syncMinMs"       : 30000,                                   // (Number) Minimum inteval Milliseconds for auto sync
-    "uploadMaxSize"   : 1073741824,                              // (Number) Upload max file size per file
     "uiCmdMap"        : { "chmod" : "perm" },                    // (Object) Command conversion map for the current volume (e.g. chmod(ui) to perm(connector))
     "archivers"       : {                                        // (Object) Archive settings
       "create"  : [

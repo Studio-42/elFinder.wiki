@@ -7,7 +7,7 @@ _Tested with nodejs 0.10.x and up (0.12, 4.x, 5.x) on Linux and Mac OS X. Should
 After you have nodejs and npm installed next is to install build tools:
 
 * Build tool:    [jake](https://github.com/jakejs/jake)
-* JS compressor: [UglifyJS](https://github.com/mishoo/UglifyJS)
+* JS compressor: [UglifyJS](https://github.com/mishoo/UglifyJS2)
 * CSS optimizer: [CSSO](https://github.com/css/csso)
 
 Get the latest elFinder sources from github: `git clone git://github.com/Studio-42/elFinder.git`

@@ -214,6 +214,7 @@ See more options below
 * [tmbSize](#tmbSize) - Thumbnails size in pixels  
 * [tmbCrop](#tmbCrop) - Crop thumbnails to fit `tmbSize`  
 * [tmbBgColor](#tmbBgColor) - Thumbnails background color (hex `#rrggbb` or `transparent`)  
+* [bgColorFb](#bgColorFb) - Image rotate fallback background color (hex #rrggbb)
 * [tmbFbSelf](#tmbFbSelf) - Fallback self image to thumbnail (nothing imgLib)
 * [copyOverwrite](#copyOverwrite) - Replace files on paste or give new names to pasted files  
 * [copyJoin](#copyJoin) - Merge new and old content on paste  
@@ -444,11 +445,18 @@ Crop thumbnails to fit `tmbSize`. `true` - resize and crop, `false` - scale imag
 
 <a name="tmbBgColor"></a>
 ## tmbBgColor
-Thumbnails background color (hex `#rrggbb` or `transparent`). Also used when rotating images
+Thumbnails background color (hex `#rrggbb` or `transparent`)
+
+**Data type:** string  
+**Default value:** `'transparent'` (elFinder < 2.1.12: `'#ffffff'`)
+
+
+<a name="bgColorFb"></a>
+## bgColorFb (elFinder >= 2.1.12)
+Image rotate fallback background color (hex #rrggbb). Uses this color if it can not specify to transparent.
 
 **Data type:** string  
 **Default value:** `'#ffffff'`
-
 
 <a name="tmbFbSelf"></a>
 ## tmbFbSelf (elFinder >= 2.1.12)

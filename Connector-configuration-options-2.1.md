@@ -260,7 +260,7 @@ $opts = array(
             'URL'        => 'http://localhost/to/files/',
             'alias'      => 'Home',
             'mimeDetect' => 'internal',
-            'imgLib'     => 'gd',
+            'imgLib'     => 'auto',
             'tmbPath'    => 'thumbnails',
             'tmbCrop'    => false,
             'defaults'   => array('read' => false, 'write' => true),
@@ -395,7 +395,7 @@ MIME regex of send HTTP header "Content-Disposition: inline" on file open comman
 
 <a name="imgLib"></a>
 ## imgLib
-Image manipulations library. Can be `auto`, `imagick` or `gd`
+Image manipulations library. Can be `auto`, `imagick`, `gd` or `convert`
 
 **Data type:** string  
 **Default value:** `'auto'`

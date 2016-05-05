@@ -1,12 +1,42 @@
-**Note:** feel free to update this list
+_**Note:** authors of elFinder related software - feel free to update this list_
 
 
 ## Connectors
+
+### Groovy
+
+* Grails connector  
+  https://github.com/snimavat/grails-elfinder-connector
+
+
+### Java
+
+* Java elFinder 2.x connector (SevletContainerInitializer and NIO)  
+  https://github.com/trustsystems/elfinder-java-connector ([example](https://github.com/trustsystems/elfinder-demo))
+* Java servlet for elFinder 2.x  
+  https://github.com/bluejoe2008/elfinder-2.x-servlet
+
+* Java Servlet connector for elfinder 1.2  
+  https://github.com/Studio-42/elfinder-servlet
+
+
+### .NET
+
+* ELFinder Connector for .NET with support for NancyFX and ASP.NET MVC  
+  https://github.com/linguanostra/ELFinder.Connector.NET
+* ElFinder.NET connector for elfinder 2.x  
+  http://elfinder.codeplex.com/
+* elFinder 1.x ASP.NET Integration  
+  http://code.google.com/p/elfinderintegration/
+* Another elFinder 1.x .Net connector  
+  http://elfinderconnectornet.codeplex.com/
+
 
 ### PHP
 
 * Original PHP elFinder connector  
   [[Connector configuration options]]
+
 
 ### Python
 
@@ -24,34 +54,8 @@
   https://github.com/phallstrom/el_finder ([example](https://github.com/phallstrom/el_finder-rails-example))
 
 
-### Java
 
-* Java elFinder 2.x connector (SevletContainerInitializer and NIO)  
-  https://github.com/trustsystems/elfinder-java-connector ([example](https://github.com/trustsystems/elfinder-demo))
-* Java servlet for elFinder 2.x  
-  https://github.com/bluejoe2008/elfinder-2.x-servlet
-
-* Java Servlet connector for elfinder 1.2  
-  https://github.com/Studio-42/elfinder-servlet
-
-
-**Grails**  
-https://github.com/snimavat/grails-elfinder-connector
-
-
-**ASP.NET Integration**  
-http://code.google.com/p/elfinderintegration/
-
-
-**elFinder .Net connector**  
-http://elfinderconnectornet.codeplex.com/
-
-
-**ElFinder.NET connector for elfinder 2.x**  
-http://elfinder.codeplex.com/
-
-**ELFinder Connector for .NET with support for NancyFX and ASP.NET MVC**
-https://github.com/linguanostra/ELFinder.Connector.NET
+## Modules
 
 **Symfony2 Bundle**  
 https://github.com/helios-ag/FMElfinderBundle

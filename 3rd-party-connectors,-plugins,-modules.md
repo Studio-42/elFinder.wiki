@@ -1,15 +1,15 @@
-_**Note:** authors of elFinder related software - feel free to update this list_
+_**Note:** Dear authors of elFinder related software - feel free to update this list_
 
 
 ## Connectors
 
-### Groovy
+#### Groovy
 
 * Grails connector  
   https://github.com/snimavat/grails-elfinder-connector
 
 
-### Java
+#### Java
 
 * Java elFinder 2.x connector (SevletContainerInitializer and NIO)  
   https://github.com/trustsystems/elfinder-java-connector ([example](https://github.com/trustsystems/elfinder-demo))
@@ -20,7 +20,7 @@ _**Note:** authors of elFinder related software - feel free to update this list_
   https://github.com/Studio-42/elfinder-servlet
 
 
-### .NET
+#### .NET
 
 * ELFinder Connector for .NET with support for NancyFX and ASP.NET MVC  
   https://github.com/linguanostra/ELFinder.Connector.NET
@@ -32,13 +32,13 @@ _**Note:** authors of elFinder related software - feel free to update this list_
   http://elfinderconnectornet.codeplex.com/
 
 
-### PHP
+#### PHP
 
 * Original PHP elFinder connector  
   [[Connector configuration options]]
 
 
-### Python
+#### Python
 
 * Fully-featured python/django implementation of elFinder 2.x connector  
   https://github.com/yawd/yawd-elfinder
@@ -48,53 +48,44 @@ _**Note:** authors of elFinder related software - feel free to update this list_
   https://github.com/Studio-42/elfinder-python
 
 
-### Ruby
+#### Ruby
 
 * Ruby/Rails connector  
   https://github.com/phallstrom/el_finder ([example](https://github.com/phallstrom/el_finder-rails-example))
 
 
-
 ## Modules
 
-**Symfony2 Bundle**  
-https://github.com/helios-ag/FMElfinderBundle
+* **Drupal**  
+ * https://www.drupal.org/project/elfinder
 
-https://github.com/alphalemon/ElFinderBundle  
+* **ImpressPages**
+ * http://market.impresspages.org/plugins/Browser ([pro version](http://market.impresspages.org/plugins/Browserpro))
 
-**Laravel4 Package**  
-https://github.com/barryvdh/laravel-elfinder  
-https://github.com/ahmadazimi/laravel-media-manager
+* **Laravel**
+ * https://github.com/barryvdh/laravel-elfinder
+ * https://github.com/ahmadazimi/laravel-media-manager
 
-**Yii framework**  
-http://www.yiiframework.com/extension/ezzeelfinder  
-http://www.yiiframework.com/extension/elfinder-widget/
+* **Symfony2 Bundle**
+ * https://github.com/helios-ag/FMElfinderBundle
+ * https://github.com/alphalemon/ElFinderBundle
 
+* **Tiki Wiki CMS Groupware**  
+ * https://doc.tiki.org/elFinder
 
+* **XOOPS module xelFinder**
+ * https://github.com/nao-pon/xelfinder  
+ * http://xoops.hypweb.net/modules/xpwiki/6058.html
 
-**XOOPS module xelFinder**  
-https://github.com/nao-pon/xelfinder  
-http://xoops.hypweb.net/modules/xpwiki/6058.html
+* **Yii 1.1 framework**
+ * http://www.yiiframework.com/extension/ezzeelfinder
+ * http://www.yiiframework.com/extension/elfinder-widget
 
-
-
-**Drupal module elFinder**  
-https://www.drupal.org/project/elfinder
-
-
-
-**Nokia N9 port**  
-https://github.com/saidinesh5/puppy-file-server/  
-http://garageresearch.blogspot.in/p/puppy-file-server.html
+* **Zend Framework 2**
+ * https://github.com/reliv/zf2-elfinder  
 
 
+### Other
 
-**Zend Framework 2**  
-https://github.com/reliv/zf2-elfinder  
-
-**Tiki Wiki CMS Groupware**  
-https://doc.tiki.org/elFinder
-
-**ImpressPages CMS File Browser**  
-<http://market.impresspages.org/plugins/Browser>  
-<http://market.impresspages.org/plugins/Browserpro>
+* **Nokia N9 port**  
+ * https://github.com/saidinesh5/puppy-file-server/ [blog post](http://garageresearch.blogspot.in/p/puppy-file-server.html)

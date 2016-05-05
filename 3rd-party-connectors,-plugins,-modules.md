@@ -1,25 +1,38 @@
-``**Note:** feel free to update this list
-
-**Python 1.x connector**  
-https://github.com/Studio-42/elfinder-python
+**Note:** feel free to update this list
 
 
-**Django connector for elFinder 2.x**  
-https://github.com/mikery/django-elfinder   
-https://github.com/yawd/yawd-elfinder
+## Connectors
+
+### PHP
+
+* Original PHP elFinder connector  
+  [[Connector configuration options]]
+
+### Python
+
+* Fully-featured python/django implementation of elFinder 2.x connector  
+  https://github.com/yawd/yawd-elfinder
+* Another 2.x Django connector  
+  https://github.com/mikery/django-elfinder   
+* Python 1.x connector  
+  https://github.com/Studio-42/elfinder-python
 
 
-**Ruby/Rails gem**  
-https://github.com/phallstrom/el_finder  
-https://github.com/phallstrom/el_finder-rails-example
+### Ruby
+
+* Ruby/Rails connector  
+  https://github.com/phallstrom/el_finder ([example](https://github.com/phallstrom/el_finder-rails-example))
 
 
-**Java Servlet connector for elfinder 2.x**  
-https://github.com/trustsystems/elfinder-java-connector (SevletContainerInitializer and NIO)  
-https://github.com/bluejoe2008/elfinder-2.x-servlet 
+### Java
 
-**Java Servlet connector for elfinder 1.2**    
-https://github.com/Studio-42/elfinder-servlet
+* Java elFinder 2.x connector (SevletContainerInitializer and NIO)  
+  https://github.com/trustsystems/elfinder-java-connector ([example](https://github.com/trustsystems/elfinder-demo))
+* Java servlet for elFinder 2.x  
+  https://github.com/bluejoe2008/elfinder-2.x-servlet
+
+* Java Servlet connector for elfinder 1.2  
+  https://github.com/Studio-42/elfinder-servlet
 
 
 **Grails**  
@@ -81,5 +94,3 @@ https://doc.tiki.org/elFinder
 **ImpressPages CMS File Browser**  
 <http://market.impresspages.org/plugins/Browser>  
 <http://market.impresspages.org/plugins/Browserpro>
-
-**TODO** better order or group this data

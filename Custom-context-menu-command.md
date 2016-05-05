@@ -4,7 +4,7 @@ _Another example http://stackoverflow.com/questions/16604842/adding-a-custom-con
 
 To add a custom command you must follow this steps:
 
-1) add the name of your custom command on document ready
+#### 1) add the name of your custom command on document ready
 ```javascript
 $().ready(function() {
 	var elf = $('#elfinder').elfinder({
@@ -27,12 +27,12 @@ $().ready(function() {
 });
 ```
 
-2) add the command name your language file :
+#### 2) add the command name your language file :
 ```javascript
 'cmdcustom'      : 'Custom command',
 ```
 
-3) create a custom command file(you can copy an existing command from source) and include it in your main html
+#### 3) create a custom command file(you can copy an existing command from source) and include it in your main html
 ```javascript
 elFinder.prototype.commands.custom= function() {
           this.exec = function(hashes) {
@@ -41,7 +41,7 @@ elFinder.prototype.commands.custom= function() {
 }
 ```
 
-4) add a css rule for your command. It should be:
+#### 4) add a css rule for your command. It should be:
 ```css
 .elfinder-button-icon-custom { /* css here */ }
 ```

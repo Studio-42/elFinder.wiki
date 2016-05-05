@@ -1,5 +1,3 @@
-## Integration with CodeIgniter
-
 _This document was written for CI 2 but should work with CI 3 too._
 
 1. Place the css and js files according to the installation instructions ([[Install]])

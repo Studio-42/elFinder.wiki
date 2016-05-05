@@ -36,7 +36,7 @@ _Feel free to help us by populating this wiki._
  * [[Integration with elRTE 1.x]]
  * [[Integration with TinyMCE 3.x]]
  * [[Integration with TinyMCE 4.x]]
- * [[Using custom editor to edit files within elFinder]]
+* [[Using custom editor to edit files within elFinder]]
 
 ## Plugins examples
 * [[Adding file description to Properties dialog]] ([[2.1 (draft)|Adding file description to Properties dialog 2.1]])

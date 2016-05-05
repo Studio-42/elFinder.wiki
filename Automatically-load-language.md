@@ -1,3 +1,5 @@
+### Automatically load language  based on browser locale setting or url `lang` parameter
+
 ```html
 <script type="text/javascript" charset="utf-8">
 (function($){

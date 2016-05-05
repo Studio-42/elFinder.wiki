@@ -16,8 +16,8 @@ _Feel free to help us by populating this wiki._
  * [[Client event API]]
 * Connector (php)
  * [[Connector configuration options]] ([[2.1 draft|Connector-configuration-options-2.1]])
- * Connector event API - [[Logging example|Logging]]
  * [[Client-Server API 2.0]] ([[2.1 draft|Client-Server-API-2.1]]) (draft, need help improving and translating)
+ * Connector event API - [[Logging example|Logging]]
 * [[Build and compress elFinder from source]] - this is what makes *min* files
 * [[3rd party connectors, plugins, modules]]
 

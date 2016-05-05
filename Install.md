@@ -4,11 +4,11 @@
 2. Rename /php/connector.minimal.php-dist to /php/connector.minimal.php
 3. Load /elfinder.html in your browser to run elFinder
 
-## Configuration explained 
+### Configuration explained 
 
-### jQuery and jQuery UI
+#### jQuery and jQuery UI
 
-jQuery >= 1.8.0, jQuery UI >= 1.9.1 are required. If you use custom jQuery UI build than make sure _selectable_, _draggable_, _droppable_, _resizable_, _dialog_ and _slider_ are included.
+jQuery >= 1.8.0 and jQuery UI >= 1.9.1 are required. If you use custom jQuery UI build than make sure _selectable_, _draggable_, _droppable_, _resizable_, _dialog_ and _slider_ are included.
 
 ```html
 <link rel="stylesheet" type="text/css" href="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css" />
@@ -16,7 +16,7 @@ jQuery >= 1.8.0, jQuery UI >= 1.9.1 are required. If you use custom jQuery UI bu
 <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
 ```
 
-### elFinder
+#### elFinder
 
 Include elFinder CSS and JS files.
 
@@ -28,7 +28,7 @@ Include elFinder CSS and JS files.
 <link rel="stylesheet" type="text/css" media="screen" href="css/theme.css">
 ```
 
-#### Translation
+#### Translation (optional)
 
 Include optional translation if needed. [List of available translations](https://github.com/Studio-42/elFinder/tree/master/js/i18n).
 
@@ -36,7 +36,7 @@ Include optional translation if needed. [List of available translations](https:/
 <script type="text/javascript" src="js/i18n/elfinder.ru.js"></script>
 ```
 
-### Initialize file manager
+#### Initialize file manager
 
 Create elFinder on your page.
 

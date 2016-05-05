@@ -75,6 +75,3 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, elFinder and i
   });
 </script>
 ```
-
-### Discussion
-http://elfinder.org/forum/#/20110811/integration-with-tinymce-inline-788796

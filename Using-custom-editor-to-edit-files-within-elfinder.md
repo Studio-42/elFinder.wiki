@@ -1,5 +1,38 @@
 `edit` command supports any (I hope) WYSIWYG.
 
+## CodeMirror 3
+
+Make sure you include all required files for CodeMirror.
+
+```javascript
+$('#elfinder').elfinder({
+  url: '//connector-elfinder.rhcloud.com/php/connector.minimal.php',
+  // use CodeMirror as external editor
+  commandsOptions: {
+    edit: {
+      mimes: [],
+      editors: [{
+        mimes: ['text/plain', 'text/html', 'text/javascript'],
+        load: function(textarea) {
+          var mimeType = this.file.mime;
+          return CodeMirror.fromTextArea(textarea, {
+            mode: mimeType,
+            lineNumbers: true,
+            indentUnit: 4
+          });
+        },
+        save: function(textarea, editor) {
+          $(textarea).val(editor.getValue());
+        }
+      }]
+    }
+  }
+});
+```
+
+Working example http://jsbin.com/boqeho/14/edit?html,js,output
+
+
 ## Here is simple example for TinyMCE v3.x:
 
 ```javascript

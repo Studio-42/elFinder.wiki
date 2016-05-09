@@ -30,7 +30,7 @@ $('#elfinder').elfinder({
 });
 ```
 
-Working example http://jsbin.com/boqeho/14/edit?html,js,output
+Working example http://jsbin.com/boqeho/16/edit?html,output
 
 
 ## Here is simple example for TinyMCE v3.x:

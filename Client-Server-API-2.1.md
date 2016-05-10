@@ -360,6 +360,7 @@ Arguments (HTTP POST):
 * *target* : hash of the directory to upload
 * *upload[]* : array of multipart files to upload
 * *upload_path[]* : array of target directory hash, it has been a pair with *upload[]*. (specified at folder upload)
+* *mtime[]* : array of files UNIX time stamp, it has been a pair with *upload[]*.
 * *renames[]* : array of rename request filenames
 * *suffix* : rename suffix
 * *hashes[hash]* : array of hash: filename pairs

@@ -85,11 +85,12 @@ Send debug to client.
 ## bind
 Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key => value)` pairs where:  
 `key` is a space separated list of actions to bind to;  
-`value` is a array of callable functions  
+`value` is an array of callable functions
+
 **Note**
 `callable function` is `array($instance, 'method')` where `$instance` is instance of your callback class and `method` if a name of a function to call (in call `$instance->method(...)`).
 
-Callback will be called with next parameters `$cmd, $result, $args, $elfinder`.
+Callback will be called with next parameters `$cmd, &$result, $args, $elfinder, $volume`.
 
 _OR_ (Plugin action on any hook point)  
 `key` is "`Cmd`.`HookPoint`"  
@@ -98,7 +99,6 @@ _OR_ (Plugin action on any hook point)
 `Domain` is "Plugin" only now;  
 `Name` is Plugin name  
 `Method Name` is Plugin class's method for calling on "`Cmd`.`HookPoint`".  
-If you need Multiple `value`. `value` accepts Data type Array.
 
 **Data type:** array  
 **Default value:** `array()`  

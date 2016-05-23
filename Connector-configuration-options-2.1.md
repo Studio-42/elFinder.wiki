@@ -85,9 +85,9 @@ Send debug to client.
 ## bind
 Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key => value)` pairs where:  
 `key` is a space separated list of actions to bind to;  
-`value` is a string with function name to call  
-_OR_  
-`value` is `array($instance, 'method')` where `$instance` is instance of your callback class and `method` if a name of a function to call (in call `$instance->method(...)`).
+`value` is a array of callable functions  
+**Note**
+`callable function` is `array($instance, 'method')` where `$instance` is instance of your callback class and `method` if a name of a function to call (in call `$instance->method(...)`).
 
 Callback will be called with next parameters `$cmd, $result, $args, $elfinder`.
 
@@ -122,7 +122,7 @@ public function mySimpleCallback($cmd, $result, $args, $elfinder) {
 
 $opts = array(
     'bind' => array(
-        'mkdir mkfile rename duplicate upload rm paste' => 'mySimpleCallback',
+        'mkdir mkfile rename duplicate upload rm paste' => array('mySimpleCallback'),
         'upload.presave' => array(
             'Plugin.AutoResize.onUpLoadPreSave',
             'Plugin.Watermark.onUpLoadPreSave'

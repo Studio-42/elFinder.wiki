@@ -104,7 +104,9 @@ Example:
     "tmb"    : 'bac0d45b625f8d4633435ffbd52ca495.png' // (String) Only for images. Thumbnail file name, if file do not have thumbnail yet, but it can be generated than it must have value "1"
     "alias"  : "files/images",       // (String) For symlinks only. Symlink target path.
     "thash"  : "l1_c2NhbnMy",        // (String) For symlinks only. Symlink target hash.
-    "dim"    : "640x480"             // (String) For images - file dimensions. Optionally.
+    "dim"    : "640x480",            // (String) For images - file dimensions. Optionally.
+    "isowner": true,                 // (Bool) has ownership. Optionally.
+    "csscls" : 'custom-icon',        // (String) CSS class name for holder icon. Optionally.
     "volumeid" : "l1_"               // (String) Volume id. For root dir only.
 }
 ```

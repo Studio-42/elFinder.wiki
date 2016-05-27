@@ -54,6 +54,8 @@ Create elFinder on your page.
 <div id="elfinder"></div>
 ```
 
+**Note:** by default connector file name ends with `-dist`, you need to remove (rename) it first. This is done to prevent security issue with default elFinder install.
+
 For more advanced options check available [[client configuration options]] and [[connector configuration options]].
 
 See the full [html example](https://github.com/Studio-42/elFinder/blob/master/elfinder.html).

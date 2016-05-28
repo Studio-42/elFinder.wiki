@@ -12,11 +12,11 @@ _Feel free to help us by populating this wiki._
 
 * [[Install]]
 * Client (javascript)
- * [[Client configuration options]] ([[2.1 draft |Client-configuration-options-2.1]])
+ * [[Client configuration options 2.1]]
  * [[Client event API]]
 * Connector (php)
- * [[Connector configuration options]] ([[2.1 draft|Connector-configuration-options-2.1]])
- * [[Client-Server API 2.0]] ([[2.1 draft|Client-Server-API-2.1]]) (draft, need help improving and translating)
+ * [[Connector configuration options 2.1]]
+ * [[Client-Server API 2.1]]
  * Connector event API - [[Logging example|Logging]]
 * [[Build and compress elFinder from source]] - this is what makes *min* files
 * [[3rd party connectors, plugins, modules]]

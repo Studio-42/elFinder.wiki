@@ -1,6 +1,6 @@
-# Client-Server API 2.1 [WIP]
+# Client-Server API 2.1
 
-**API version: 2.1 (draft)**
+**API version: 2.1**
 
 
 ## General description

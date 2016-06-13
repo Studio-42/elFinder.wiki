@@ -84,6 +84,8 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 * **Zend Framework 2**
  * https://github.com/reliv/zf2-elfinder  
 
+* **flat-file CMS : [CMSimple_XH](http://www.cmsimple-xh.org/)**
+ * https://github.com/bbfriend/elfinder_xh  
 
 ### Other
 

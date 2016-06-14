@@ -261,10 +261,10 @@ Active commands list. You can set any list of enabled commands here if some mini
 
 ```javascript
 commands : [
-	'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
+	'open', 'opendir', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
 	'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
 	'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
-	'resize', 'sort'
+	'resize', 'sort', 'netmount', 'netunmount', 'places', 'chmod', 'colwidth'
 ]
 ```
 

@@ -621,7 +621,7 @@ List of commands disabled on this root
 
 <a name="statOwner"></a>
 ## statOwner
-Include file owner, group & mode in stat results on supported volume driver (LocalFileSystem, FTP on UNIX system-like). 
+Include file owner, group & mode in stat results on supported volume driver (LocalFileSystem(require POSIX in PHP), FTP on UNIX system-like). 
 `false` to inactivate "chmod" command.
 
 **Data type:** bool  

@@ -144,6 +144,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
 * **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
 * **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
+* **[[zipdl|Client-Server-API-2.1#wiki-zipdl]]** - download multiple items by archive
 
 
 ## Command description
@@ -637,6 +638,36 @@ Arguments:
 * *pass* : password. Required.
 * *alias* : mount point name. For future usage. Now not used on client side.
 * *options* : additional options for driver. For future usage. Now not used on client side.
+
+### zipdl
+
+#### 1st request to make temporary archive file on server side
+Arguments:
+* *cmd* : zipdl 
+* *targets[]* : array of hashed paths of the nodes
+
+Response:
+* *zipdl* array data for 2nd request
+```javascript
+{
+    file: "elfzdljKWIxU",        // temporary archive file name 
+    name: "Test here_Files.zip", // download file name
+    mime: "application/zip"      // MIME type
+}
+```
+
+#### 2nd requset to download an archive
+Arguments:
+* *cmd* : zipdl 
+* *download* : 1
+* *targets[0]* : hash path for detect target volume drive (e.g. cwd hash)
+* *targets[1]* : target temporary archive file name
+* *targets[2]* : download file name
+* *targets[3]* : MIME type
+
+Response:
+RAW data of archive file with HTTP headers for download
+
 
 --
 [[back to command list|Client-Server-API-2.1#wiki-command-list]]

@@ -647,6 +647,7 @@ Debug config
 ```javascript
 debug : ['error', '
 
+
 <a name="uploadMaxChunkSize"></a>
 ## uploadMaxChunkSize
 Increase the size of individual chunks.

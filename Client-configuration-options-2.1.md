@@ -653,4 +653,4 @@ debug : ['error', 'warning', 'event-destroy']
 Increase the size of individual chunks.
 
 **Data type:** number  
-**Default value:** `10485760` // 10MB
+**Default value:** `10485760` (10MB)

@@ -66,7 +66,8 @@ where `files` or `media` is name of your volume root folder.
 * [cookie](#cookie) - Cookie option for browsers that does not support localStorage  
 * [customHeaders](#customHeaders) - Passing custom headers during Ajax calls
 * [xhrFields](#xhrFields) - Any custom xhrFields to send across every ajax request, useful for CORS (Cross-origin resource sharing) support
-* [debug](#debug) - Debug config  
+* [debug](#debug) - Debug config
+* [uploadMaxChunkSize](#uploadMaxChunkSize) - Increase chunk size.
 
 
 ***
@@ -644,5 +645,11 @@ Debug config
 **Default value:**
 
 ```javascript
-debug : ['error', 'warning', 'event-destroy']
-```
+debug : ['error', '
+
+<a name="uploadMaxChunkSize"></a>
+## uploadMaxChunkSize
+Increase the size of individual chunks.
+
+**Data type:** number  
+**Default value:** `10485760` // 10MB

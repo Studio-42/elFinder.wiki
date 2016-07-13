@@ -645,8 +645,8 @@ Debug config
 **Default value:**
 
 ```javascript
-debug : ['error', '
-
+debug : ['error', 'warning', 'event-destroy']
+```
 
 <a name="uploadMaxChunkSize"></a>
 ## uploadMaxChunkSize

@@ -92,6 +92,8 @@ Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key
 
 Callback will be called with next parameters `$cmd, &$result, $args, $elfinder, $volume`.
 
+When the callback returns a value `true` is elFinder view will be refreshed.
+
 _OR_ (Plugin action on any hook point)  
 `key` is "`Cmd`.`HookPoint`"  
 "`Cmd`.`HookPoint`" is "upload.presave" only now.  
@@ -114,10 +116,15 @@ _OR_ (Plugin action on any hook point)
  * @param  array    $result    command result
  * @param  array    $args      command arguments from client
  * @param  object   $elfinder  elFinder instance
+ * @param  object   $volume    current volume instance
  * @return void|true
  **/
-public function mySimpleCallback($cmd, $result, $args, $elfinder) {
+public function mySimpleCallback($cmd, &$result, $args, $elfinder, $volume) {
     // do something here
+    // You can modify value $result directly
+    // $result['_customData'] = 'Custom data';
+    // You can refresh the elFinder view by returning a value `true`
+    // return true;
 }
 
 $opts = array(

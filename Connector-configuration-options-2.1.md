@@ -141,6 +141,8 @@ $opts = array(
 
 [[Logging]] example
 
+See [here](https://github.com/Studio-42/elFinder/blob/master/php/elFinder.class.php#L124-L152) for available `bind` commands.
+
 <a name="plugin"></a>
 ## plugin
 Configure plugin options of All volumes default value. When this config is omitted, the default value which plugin has is applied.

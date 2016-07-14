@@ -122,9 +122,9 @@ _OR_ (Plugin action on any hook point)
 public function mySimpleCallback($cmd, &$result, $args, $elfinder, $volume) {
     // do something here
     // You can modify value $result directly
-    // $result['_customData'] = 'Custom data';
-    // You can refresh the elFinder view by returning a value `true`
-    // return true;
+    $result['_customData'] = 'Custom data';
+    // You can force refresh the elFinder view by returning a value `true`
+    return true;
 }
 
 $opts = array(

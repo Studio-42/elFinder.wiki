@@ -106,8 +106,10 @@ Example:
     "thash"  : "l1_c2NhbnMy",        // (String) For symlinks only. Symlink target hash.
     "dim"    : "640x480",            // (String) For images - file dimensions. Optionally.
     "isowner": true,                 // (Bool) has ownership. Optionally.
-    "csscls" : 'custom-icon',        // (String) CSS class name for holder icon. Optionally.
-    "volumeid" : "l1_"               // (String) Volume id. For root dir only.
+    "csscls" : "custom-icon",        // (String) CSS class name for holder icon. Optionally. It can include to options.
+    "volumeid" : "l1_",              // (String) Volume id. For directory only. It can include to options.
+    "netkey" : "",                   // (String) Netmount volume unique key, Required for netmount volume. It can include to options.
+    "options" : {}                   // (Object) For volume root only. This value is same to cwd.options.
 }
 ```
 
@@ -180,6 +182,11 @@ Response:
     "uploadOverwrite" : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when upload
     "uploadMaxSize"   : 1073741824,                              // (Number) Upload max file size per file
     "uploadMaxConn"   : 3,                                       // (Number) Maximum number of chunked upload connection. `-1` to disable chunked upload
+    "uploadMime": {                                              // (Object) MIME type checker for upload
+        "allow": [ "image", "text/plain" ],                      // (Array) Allowed MIME type
+        "deny": [ "all" ],                                       // (Array) Denied MIME type
+        "firstOrder": "deny"                                     // (String) First order to check ("deny" or "allow")
+    },
     "dispInlineRegex" : "^(?:image|text/plain$)",                // (String) Regular expression of MIME types that can be displayed inline with the `file` command
     "jpgQuality"      : 100,                                     // (Number) JPEG quality to image resize / crop / rotate (1-100)
     "syncChkAsTs"     : 1,                                       // (Number) Whether or not to current volume can detect update by the time stamp of the directory

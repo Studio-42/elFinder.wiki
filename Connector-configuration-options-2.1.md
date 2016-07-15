@@ -74,6 +74,22 @@ Max allowed archive files size (0 - no limit)
 **Data type:** integer  
 **Default value:** `0`
 
+## optionsNetVolumes (>=2.1.13)
+Root options of the network mounting volume
+
+**Data type:** array  
+**Default value:** `array()`
+
+**e.g.**
+```php
+'optionsNetVolumes' => array(
+    // key '*' is common additional volume root options
+    '*'   => array(),
+    // key of elFinder::$netDrivers is each protocol volumes
+    'ftp' => array()
+)
+```
+
 ## debug
 Send debug to client.  
 

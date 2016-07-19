@@ -106,7 +106,7 @@ Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key
 **Note**
 `callable function` is `array($instance, 'method')` where `$instance` is instance of your callback class and `method` if a name of a function to call (in call `$instance->method(...)`).
 
-Callback will be called with next parameters `$cmd, &$result, $args, $elfinder, $volume`.
+Callback will be called with next parameters `$cmd, &$result, $args, $elfinder, $volume(only $args has `target`)`.
 
 When the callback returns a value `true` is elFinder view will be refreshed.
 
@@ -139,6 +139,12 @@ public function mySimpleCallback($cmd, &$result, $args, $elfinder, $volume) {
     // do something here
     // You can modify value $result directly
     $result['_customData'] = 'Custom data';
+    // $volume is false if cmd has `targets`(multi targets). You can get each $volume like this.
+    if (! $volume && isset($arg['targets']) && is_array($arg['targets'])) {
+        foreach($arg['targets'] as $target) {
+            $volume = $elfinder->getVolume($target);
+        }
+    }
     // You can force refresh the elFinder view by returning a value `true`
     return true;
 }

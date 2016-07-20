@@ -391,10 +391,10 @@ Root `path` alias for volume root. If not set will use directory name of `path`.
 
 
 <a name="i18nFolderName"></a>
-## i18nFolderName
+## i18nFolderName (elFinder >= 2.1.14)
 Enable i18n folder name that convert name to elFinderInstance.messages['folder_'+name]
 
-**Data type:** bool  
+**Data type:** boolean
 **Default value:** `false`
 
 

@@ -233,7 +233,8 @@ See more options below
 * [URL](#URL) - URL that points to `path` directory (also called 'root URL')  
 * [encoding](#encoding) - This volume's local encoding
 * [locale](#locallocale) - This volume's local locale
-* [alias](#alias) - Root `path` alias for volume root  
+* [alias](#alias) - Root `path` alias for volume root 
+* [i18nFolderName](#i18nFolderName) - Enable i18n folder name
 * [mimeDetect](#mimeDetect) - Method to detect files mimetypes  
 * [mimefile](#mimefile) - Path to alternative mime types file  
 * [mimeMap](#mimeMap) - MIME type normalize map  
@@ -387,6 +388,14 @@ Root `path` alias for volume root. If not set will use directory name of `path`.
 
 **Data type:** string  
 **Default value:** `''`
+
+
+<a name="i18nFolderName"></a>
+## i18nFolderName
+Enable i18n folder name that convert name to elFinderInstance.messages['folder_'+name]
+
+**Data type:** bool  
+**Default value:** `false`
 
 
 <a name="mimeDetect"></a>

@@ -425,7 +425,9 @@ Specifies the configuration for the elFinder UI.
 
 **Data type:** object  
 **Default value:**
+See section `commandsOptions` of [elFinder.options.js](https://github.com/Studio-42/elFinder/blob/master/js/elFinder.options.js) source code.
 
+**Example**
 ```javascript
 uiOptions : {
 	// toolbar configuration

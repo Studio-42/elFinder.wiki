@@ -600,6 +600,20 @@ Arguments:
 Response:
 * *size*: The total size for all the supplied targets.
 
+
+### dim
+
+Returns the dimensions of an image/video
+
+Arguments:
+
+* *cmd* : dim
+* *target* : hash path of the node
+
+Response:
+* *dim*: The dimensions of the media in the format {width}x{height} (e.g. "640x480").
+
+
 ### resize
 
 Change the size of an image.

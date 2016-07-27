@@ -147,7 +147,8 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
 * **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
 * **[[zipdl|Client-Server-API-2.1#wiki-zipdl]]** - download multiple items by archive
-
+* **[[callback|Client-Server-API-2.1#wiki-callback]]** - Output callback result
+* **[[chmod|Client-Server-API-2.1#wiki-chmod]]** - chmod items
 
 ## Command description
 
@@ -676,6 +677,26 @@ Arguments:
 Response:
 RAW data of archive file with HTTP headers for download
 
+
+### callback
+
+Output callback result with JavaScript that control elFinder.
+
+[WIP]
+
+
+### chmod
+
+chmod target items.
+
+Arguments:
+* *targets* : array of hashed paths of the nodes
+* *mode* : Numeric notation file system permissions
+
+Response:
+An array of successfully uploaded files if success, an error otherwise.
+
+* *changed* : (Array) of files that were successfully done chmod. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
 --
 [[back to command list|Client-Server-API-2.1#wiki-command-list]]

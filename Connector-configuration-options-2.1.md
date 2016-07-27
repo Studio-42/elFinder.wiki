@@ -115,9 +115,9 @@ Bind callbacks for user actions, similar to jQuery `.bind()`. Accepts `array(key
 - `callable function` is `array($instance, 'method')` where `$instance` is instance of your callback class and `method` if a name of a function to call (in call `$instance->method(...)`).
 - When the callback returns a value `true` is elFinder view will be refreshed.
 
-_OR_ (Plugin action on any hook point)  
+**OR** ([Plugin](https://github.com/Studio-42/elFinder/tree/master/php/plugins) action on any hook point)  
 `key` is "`Cmd`.`HookPoint`"  
-"`Cmd`.`HookPoint`" is "upload.presave" only now.  
+"`Cmd`.`HookPoint`" is "[any command].pre" and "upload.presave".  
 `value` is "`Domain`.`Name`.`Method Name`"  
 `Domain` is "Plugin" only now;  
 `Name` is Plugin name  

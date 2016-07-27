@@ -690,7 +690,7 @@ Output callback result with JavaScript that control elFinder.
 chmod target items.
 
 Arguments:
-* *targets* : array of hashed paths of the nodes
+* *targets[]* : array of hashed paths of the nodes
 * *mode* : Numeric notation file system permissions
 
 Response:

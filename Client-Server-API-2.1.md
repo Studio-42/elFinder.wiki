@@ -129,7 +129,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[ls|Client-Server-API-2.1#wiki-ls]]** - list files in directory
 * **[[tmb|Client-Server-API-2.1#wiki-tmb]]** - create thumbnails for selected files
 * **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size
-* **dim** - return image dimensions
+* **[[dim|Client-Server-API-2.1#wiki-dim]]** - return image dimensions
 * **[[mkdir|Client-Server-API-2.1#wiki-mkdir]]** - create directory
 * **[[mkfile|Client-Server-API-2.1#wiki-mkfile]]** - create text file
 * **[[rm|Client-Server-API-2.1#wiki-rm]]** - delete files/directories

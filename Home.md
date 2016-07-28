@@ -37,6 +37,7 @@ _Feel free to help us by populating this wiki._
  * [[Integration with TinyMCE 3.x]]
  * [[Integration with TinyMCE 4.x]]
 * [[Using custom editor to edit files within elFinder]]
+* [[Check another HowTos in the Issues|https://github.com/Studio-42/elFinder/issues?q=is%3Aissue+is%3Aclosed+label%3Ahowto]]
 
 ## Plugins examples
 * [[Adding file description to Properties dialog]] ([[2.1 (draft)|Adding file description to Properties dialog 2.1]])

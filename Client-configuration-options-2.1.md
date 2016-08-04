@@ -262,7 +262,7 @@ Active commands list. You can set any list of enabled commands here if some mini
 **Data type:** array   
 **Default value:** `['*']`
 
-**Example**
+**Available commands list (at 2.1.15)**
 ```javascript
 commands : [
 	'archive', 'back', 'chmod', 'colwidth', 'copy', 'cut', 'download', 'duplicate',
@@ -277,6 +277,9 @@ commands : [
 ```javascript
 // say you want to disable only a couple of commands
 var myCommands = elFinder.prototype._options.commands;
+if ($.inArray('*', myCommands) !== 0) {
+	myCommands = Object.keys(elFinder.prototype.commands);
+}
 var disabled = ['extract', 'archive'];
 $.each(disabled, function(i, cmd) {
 	(idx = $.inArray(cmd, myCommands)) !== -1 && myCommands.splice(idx,1);

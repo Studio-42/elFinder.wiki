@@ -8,7 +8,7 @@ var options = {
 $('#elfinder').elfinder(options);
 ```
 
-**Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the `js/elFinder.options.js` file.
+**Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the [`js/elFinder.options.js`](https://github.com/Studio-42/elFinder/blob/master/js/elFinder.options.js) file.
 
 ## Localization
 

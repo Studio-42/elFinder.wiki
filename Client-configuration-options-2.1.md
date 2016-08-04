@@ -257,15 +257,18 @@ Style of file mode at cwd-list, info dialog
 ## commands
 Active commands list. You can set any list of enabled commands here if some minimal required commands will be missed here, elFinder will add them to list automatically.
 
-**Data type:** array   
-**Default value:**
+'*' means all of the commands that have been load. (elFinder >= 2.1.15)
 
+**Data type:** array   
+**Default value:** `['*']`
+
+**Example**
 ```javascript
 commands : [
-	'open', 'opendir', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
-	'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
-	'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
-	'resize', 'sort', 'netmount', 'netunmount', 'places', 'chmod', 'colwidth'
+	'archive', 'back', 'chmod', 'colwidth', 'copy', 'cut', 'download', 'duplicate',
+	'edit', 'extract', 'forward', 'fullscreen', 'getfile', 'help', 'home', 'info',
+	'mkdir', 'mkfile', 'netmount', 'netunmount', 'open', 'opendir', 'paste', 'places',
+	'quicklook', 'reload', 'rename', 'resize', 'rm', 'search', 'sort', 'up', 'upload', 'view'
 ]
 ```
 

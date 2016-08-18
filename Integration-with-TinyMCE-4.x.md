@@ -53,7 +53,7 @@ Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
       getFileCallback: function(file) { // editor callback
         // file.url - commandsOptions.getfile.onlyURL = false (default)
         // file     - commandsOptions.getfile.onlyURL = true
-        FileBrowserDialogue.mySubmit(file); // pass selected file path to TinyMCE 
+        FileBrowserDialogue.mySubmit(file.url); // pass selected file path to TinyMCE 
       }
     }).elfinder('instance');      
   });

@@ -347,8 +347,8 @@ It must set `true` If volume driver supports autoload function.
 
 
 <a name="phash"></a>
-## phash
-Folder hash value on elFinder to be the parent of this volume (elFinder >= 2.1.15)
+## phash (elFinder >= 2.1.15)
+Folder hash value on elFinder to be the parent of this volume
 
 **Data type:** string  
 **Default value:** `''`

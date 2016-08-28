@@ -233,6 +233,7 @@ See more options below
 
 * [driver](#driver) - Volume driver  
 * [autoload](#autoload) - Is support autoload 
+* [phash](#phash) - Folder hash value on elFinder to be the parent of this volume (elFinder >= 2.1.15)
 * [path](#path) - Root directory path  
 * [startPath](#startPath) - Open this path on initial request instead of root path  
 * [URL](#URL) - URL that points to `path` directory (also called 'root URL')  
@@ -343,6 +344,14 @@ It must set `true` If volume driver supports autoload function.
 
 **Data type:** boolean  
 **Default value:** `false`
+
+
+<a name="phash"></a>
+## phash
+Folder hash value on elFinder to be the parent of this volume (elFinder >= 2.1.15)
+
+**Data type:** string  
+**Default value:** `''`
 
 
 <a name="path"></a>

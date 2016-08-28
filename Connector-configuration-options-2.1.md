@@ -204,9 +204,23 @@ Array of arrays with per root settings. This is the only required option.
 $opts = array(
     'roots'  => array(
         array(
+            // Group for local volume (elFinder >= 2.1.15)
+            'alias'  => 'LocalVolumes',
+            'driver' => 'Group',
+            'path'   => '/',
+            'id'     => 'l'
+        ),
+        array(
+            'phash'  => 'gl_Lw', // set parent to 'LocalVolumes'
             'driver' => 'LocalFileSystem',
             'path'   => '/path/to/files/',
             'URL'    => 'http://localhost/to/files/'
+        ),
+        array(
+            'phash'  => 'gl_Lw', // set parent to 'LocalVolumes'
+            'driver' => 'LocalFileSystem',
+            'path'   => '/path/to/files2/',
+            'URL'    => 'http://localhost/to/files2/'
         ),
         array(
             'driver' => 'MySQL',

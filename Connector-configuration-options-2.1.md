@@ -205,10 +205,11 @@ $opts = array(
     'roots'  => array(
         array(
             // Group for local volume (elFinder >= 2.1.15)
-            'alias'  => 'LocalVolumes',
-            'driver' => 'Group',
-            'path'   => '/',
-            'id'     => 'l'
+            'alias'        => 'LocalVolumes',
+            'driver'       => 'Group',
+            'path'         => '/',
+            'id'           => 'l',
+            'rootCssClass' => 'elfinder-navbar-root-local'
         ),
         array(
             'phash'  => 'gl_Lw', // set parent to 'LocalVolumes'

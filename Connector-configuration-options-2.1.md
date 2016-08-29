@@ -681,7 +681,7 @@ Data that will be passet to access control method
 
 <a name="disabled"></a>
 ## disabled
-List of commands disabled on this root
+List of commands disabled on this root ([commands list](https://github.com/Studio-42/elFinder/wiki/Client-Server-API-2.1#command-list))
 
 **Data type:** array  
 **Default value:** `array()`

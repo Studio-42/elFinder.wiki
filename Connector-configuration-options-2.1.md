@@ -207,7 +207,6 @@ $opts = array(
             // Group for local volume (elFinder >= 2.1.15)
             'alias'        => 'LocalVolumes',
             'driver'       => 'Group',
-            'path'         => '/',
             'id'           => 'l',
             'rootCssClass' => 'elfinder-navbar-root-local'
         ),

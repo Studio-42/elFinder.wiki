@@ -397,7 +397,7 @@ URL that points to `path` directory (also called 'root URL'). If not set client 
 <a name="encoding"></a>
 ## encoding
 This volume's local encoding. (server's file system encoding)
-It's necessary to be valid value to `iconv`.
+It's necessary to be valid value to `iconv`. ([Iconv List of Encodings](https://gist.github.com/nao-pon/78d64ad9a89d0267833564e5d61f0001))
 
 **Data type:** string  
 **Default value:** `''` (it mean is `UTF-8`)

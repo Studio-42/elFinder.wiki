@@ -6,7 +6,7 @@
 # elFinder 2.x
 
 elFinder 2.1.x is currently actively developed, and recommended version.  
-elFinder 2.0.x is stable version but lacks advanced featured.
+elFinder 2.0.x is stable version but lacks advanced features.
 
 _Feel free to help us by populating this wiki._
 

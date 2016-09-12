@@ -102,7 +102,7 @@ $opts = array(
             'host'   => 'localhost',
             'user'   => 'eluser',
             'pass'   => 'elpass',
-            'db'     => 'elfinder'
+            'db'     => 'elfinder',
             'path'   => 1,
         ),
         array(
@@ -197,7 +197,7 @@ $opts = array(
             'host'   => 'localhost',
             'user'   => 'eluser',
             'pass'   => 'elpass',
-            'db'     => 'elfinder'
+            'db'     => 'elfinder',
             'path'   => 1,
         )
     )

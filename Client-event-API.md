@@ -61,3 +61,13 @@ elfinder.one('load', function(event) { ... }); // execute once and unbind event 
 * `search` when got search results
 * `searchend` when search field cleaned
 * `destroy` after elFinder instance destroyed
+
+## EventName + "done" event (>= elFinder 2.1.15)
+
+The event `[event]done` will fire at after calling all of the [event] callbacks. 
+No data is passed to this callbacks.
+
+## EventName + "fail" event (>= elFinder 2.1.16)
+
+The event `[event]fail` will fire if it fails to execute this event command. 
+The response of the back-end has been saved in the `event.data`.

@@ -1,5 +1,3 @@
-# Getting encoded hash from the path
-
 If you want to find the hash in script can be obtained with the following code. (In the case of a standard hashing method)
 
 **JavaScript** (Not support IE8, IE9)

@@ -5,7 +5,9 @@ If you want to find the hash in script can be obtained with the following code. 
 var volumeId = 'l1_';
 var path = 'path/to/target'; // without root path
 //var path = 'path\\to\\target'; // use \ on windows server
-var hash = volumeId + btoa(path).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '.').replace(/\.+$/, '');
+var hash = volumeId + btoa(unescape(encodeURIComponent(path)))
+          .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '.')
+          .replace(/\.+$/, '');
 ```
 
 **PHP**

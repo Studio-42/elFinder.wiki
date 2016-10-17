@@ -81,7 +81,7 @@ Root options of the network mounting volume
 **Default value:** `array()`
 
 ## maxTargets (>=2.1.17)
-Max number of selectable items (0 - no limit)
+Max number of limits of selectable items (0 - no limit)
 
 **Data type:** integer  
 **Default value:** `1000`

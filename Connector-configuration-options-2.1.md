@@ -80,6 +80,12 @@ Root options of the network mounting volume
 **Data type:** array  
 **Default value:** `array()`
 
+## maxTargets (>=2.1.17)
+Max number of selectable items (0 - no limit)
+
+**Data type:** integer  
+**Default value:** `1000`
+
 **e.g.**
 ```php
 'optionsNetVolumes' => array(

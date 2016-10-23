@@ -35,8 +35,9 @@ where `files` or `media` is name of your volume root folder.
 * [onlyMimes](#onlyMimes) - Display only certain files based on their mime type  
 * [validName](#validName) - Used to validate file names  
 * [defaultView](#defaultView) - Default view mode  
-* [sort](#sort) - How to sort files in a directory view  
-* [sortDirect](#sortDirect) - Sort order  
+* [sortType](#sortType) - Default sort type
+* [sortOrder](#sortOrder) - Default sort order
+* [sortStickFolders](#sortStickFolders) - Display folders first?
 * [width](#width) - The width of the elFinder main interface  
 * [height](#height) - The height of the elFinder main interface (in pixels)  
 * [clientFormatDate](#clientFormatDate) - Format dates using client  
@@ -165,24 +166,22 @@ Default view mode. Can be `icons` and `list`.
 **Default value:** `'icons'`  
 
 
-<a name="sort"></a>
-## sort
-How to sort files in a directory view.
+<a name="sortType"></a>
+## sortType
+Default sort type.
 
 **Data type:** string  
 **Default value:** `'nameDirsFirst'`  
 **Available options:**  
-`'nameDirsFirst'` - sort by name, directory first  
-`'kindDirsFirst'` - sort by kind, name, directory first  
-`'sizeDirsFirst'` - sort by size, name, directory first  
 `'name'` - sort by name  
 `'kind'` - sort by kind, name  
 `'size'` - sort by size, name
+`'date'` - sort by timestamp, name
 
 
-<a name="sortDirect"></a>
-## sortDirect
-Sort order.
+<a name="sortOrder"></a>
+## sortOrder
+Default sort order.
 
 **Data type:** string  
 **Default value:** `'asc'`  

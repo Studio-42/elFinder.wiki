@@ -187,7 +187,7 @@ Default sort order.
 **Default value:** `'asc'`  
 **Available options:**  
 `'asc'`  - ascent sorting  
-`'desc'` - descent sorting
+`'desc'` - descent sorting  
 **Data type:** string  
 **Default value:** `'asc'`  
 

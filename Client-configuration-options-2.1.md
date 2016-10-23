@@ -175,7 +175,7 @@ Default sort type.
 **Available options:**  
 `'name'` - sort by name  
 `'kind'` - sort by kind, name  
-`'size'` - sort by size, name
+`'size'` - sort by size, name  
 `'date'` - sort by timestamp, name
 
 
@@ -188,6 +188,16 @@ Default sort order.
 **Available options:**  
 `'asc'`  - ascent sorting  
 `'desc'` - descent sorting
+**Data type:** string  
+**Default value:** `'asc'`  
+
+
+<a name="sortStickFolders"></a>
+## sortStickFolders
+Display folders first?
+
+**Data type:** boolean  
+**Default value:** `true`  
 
 
 <a name="width"></a>

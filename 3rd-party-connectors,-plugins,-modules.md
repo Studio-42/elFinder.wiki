@@ -81,6 +81,11 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
  * http://www.yiiframework.com/extension/ezzeelfinder
  * http://www.yiiframework.com/extension/elfinder-widget
 
+* **Yii 2.0 framework**
+ * https://github.com/MihailDev/yii2-elfinder
+ * https://github.com/zxbodya/yii2-elfinder
+ * https://github.com/alexantr/yii2-elfinder
+
 * **Zend Framework 2**
  * https://github.com/reliv/zf2-elfinder  
 

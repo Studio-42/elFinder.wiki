@@ -231,25 +231,20 @@ Same syntax as for `dateFormat`. Use `$1` for "Today" and "Yesterday" placeholde
 
 <a name="commands"></a>
 ## commands
-Active commands list. You can set any list of enabled commands here if some minimal required commands will be missed here, elFinder will add them to list automatically.
+Active commands list. '*' means all of the commands that have been load. You can set any list of enabled commands here if some minimal required commands will be missed here, elFinder will add them to list automatically.
 
 **Data type:** array   
 **Default value:**
 
 ```javascript
-commands : [
-	'open', 'reload', 'home', 'up', 'back', 'forward', 'getfile', 'quicklook', 
-	'download', 'rm', 'duplicate', 'rename', 'mkdir', 'mkfile', 'upload', 'copy', 
-	'cut', 'paste', 'edit', 'extract', 'archive', 'search', 'info', 'view', 'help',
-	'resize', 'sort'
-]
+commands : ['*']
 ```
 
 **Example:**
 
 ```javascript
 // say you want to disable only a couple of commands
-var myCommands = elFinder.prototype._options.commands;
+var myCommands = Object.keys(elFinder.prototype.commands);
 var disabled = ['extract', 'archive'];
 $.each(disabled, function(i, cmd) {
 	(idx = $.inArray(cmd, myCommands)) !== -1 && myCommands.splice(idx,1);

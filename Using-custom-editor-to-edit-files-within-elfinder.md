@@ -100,7 +100,6 @@ In file 'elfinder.html':
           },
           save : function(textarea, editor) {
             textarea.value = tinyMCE.get(textarea.id).selection.getContent({format : 'html'});
-            tinymce.execCommand('mceRemoveEditor', false, textarea.id);
           }
         },
         {...} // probably other editors for other mime types

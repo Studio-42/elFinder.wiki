@@ -54,7 +54,6 @@ var opts = {
           },
           save : function(textarea, editor) {
             textarea.value = tinyMCE.get(textarea.id).selection.getContent({format : 'html'});
-            tinyMCE.execCommand('mceRemoveControl', false, textarea.id);
           }
         },
         {...} // probably other editors for other mime types

@@ -71,3 +71,17 @@ No data is passed to this callbacks.
 
 The event `[event]fail` will fire if it fails to execute this event command. 
 The response of the back-end has been saved in the `event.data`.
+
+## "execpre." + Command Name (>= elFinder 2.1.20)
+
+Command execution can be canceled. ([Live Demo](http://jsbin.com/nacoti/edit?js,output))
+
+The callback event.data object
+```
+{
+     opts: {...}, // Options object that passed to request()
+     result: true // Value to control command execution
+}
+```
+is passed. `event.data` object is changeable in callback.
+To cancel command execution, set event.data.result to `false`, or set `jQuery.Deferred` object to event.data.result and asynchronously call `jQuery.Deferred().reject()`. When setting the jQuery.Deferred object, calling `jQuery.Deferred().resolve()` will execute the suspended command.

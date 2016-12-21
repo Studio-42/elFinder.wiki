@@ -77,7 +77,7 @@ The response of the back-end has been saved in the `event.data`.
 Command execution can be canceled. ([Live Demo](http://jsbin.com/nacoti/edit?js,output))
 
 The callback event.data object
-```
+```javascript
 {
      opts: {...}, // Options object that passed to request()
      result: true // Value to control command execution

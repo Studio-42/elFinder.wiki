@@ -72,7 +72,7 @@ No data is passed to this callbacks.
 The event `[event]fail` will fire if it fails to execute this event command. 
 The response of the back-end has been saved in the `event.data`.
 
-## "execpre." + Command Name (>= elFinder 2.1.20)
+## "request." + Command Name (>= elFinder 2.1.20)
 
 Command execution can be canceled. ([Live Demo](http://jsbin.com/nacoti/edit?js,output))
 

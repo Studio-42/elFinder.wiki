@@ -38,6 +38,10 @@ elFinder.prototype.commands.custom= function() {
           this.exec = function(hashes) {
                 //implement what the custom command should do here
           }
+          this.getstate = function() {
+                //return 0 to enable, -1 to disable icon access
+                return 0;
+          }
 }
 ```
 

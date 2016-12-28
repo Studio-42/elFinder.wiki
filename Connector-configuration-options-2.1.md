@@ -459,7 +459,7 @@ Mime type normalization map
 <a name="dispInlineRegex"></a>
 ## dispInlineRegex
 MIME regex of send HTTP header "Content-Disposition: inline" on file open command.  
-`'.'` is allow inline of all of MIME types  
+`'.*'` is allow inline of all of MIME types  
 `'$^'` is not allow inline of all of MIME types  
 `'^(?:image|text/plain$)'` is recommended for safety on public elFinder  
 

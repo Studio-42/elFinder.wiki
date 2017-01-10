@@ -29,6 +29,7 @@ where `files` or `media` is name of your volume root folder.
 * [lang](#lang) - The interface lang to use  
 * [customData](#customData) - Data to append to all requests and to upload files  
 * [cssClass](#cssClass) - Additional css class for filemanager node  
+* [cssAutoLoad](#cssAutoLoad) - Auto load required CSS
 * [rememberLastDir](#rememberLastDir) - Remeber last opened dir to open it after reload or in next session
 * [reloadClearHistory](#reloadClearHistory) - Clear historys(elFinder) on reload(not browser) function
 * [useBrowserHistory](#useBrowserHistory) - Use browser native history with supported browsers
@@ -104,6 +105,16 @@ Additional css class for filemanager node. This will be applied to the main file
 
 **Data type:** string  
 **Default value:** `''`
+
+
+<a name="cssAutoLoad"></a>
+## cssAutoLoad (elFinder >= 2.1.19)
+Auto load required CSS (`elfinder.min.css` and `theme.css`).
+
+`false` to disable this function or CSS URL Array to load additional CSS files
+
+**Data type:** Boolean | Array 
+**Default value:** `true`
 
 
 <a name="rememberLastDir"></a>

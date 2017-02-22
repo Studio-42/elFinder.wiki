@@ -8,13 +8,9 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 <head>
 	<meta charset="UTF-8" />
 	<!-- jQuery and jQuery UI (REQUIRED) -->
-	<link rel="stylesheet" type="text/css" href="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css">
-	<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-	<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
-
-	<!-- elFinder CSS (REQUIRED) -->
-	<link rel="stylesheet" type="text/css" href="../2.1/css/elfinder.min.css">
-	<link rel="stylesheet" type="text/css" href="../2.1/css/theme.css">
+	<link rel="stylesheet" type="text/css" href="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.min.css">
+	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+	<script src="//cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 
 	<!-- elFinder JS (REQUIRED) -->
 	<script src="./js/elfinder.min.js"></script>
@@ -45,7 +41,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 					var lng = full_lng.substr(0,2);
 					if (lng == 'ja') lng = 'jp';
 					else if (lng == 'pt') lng = 'pt_BR';
-					else if (lng == 'zh') lng = (full_lng.substr(0,5) == 'zh-tw')? 'zh_TW' : 'zh_CN';
+					else if (lng == 'zh') lng = (full_lng.substr(0,5) == 'zh-TW')? 'zh_TW' : 'zh_CN';
 
 					if (lng != 'en') {
 						var script_tag		= document.createElement("script");

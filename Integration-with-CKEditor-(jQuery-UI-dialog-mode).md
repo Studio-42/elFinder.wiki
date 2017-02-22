@@ -16,7 +16,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 	<script src="./js/elfinder.min.js"></script>
 
 	<!-- CKEditor JS (REQUIRED) -->
-	<script src="//cdn.ckeditor.com/4.5.6/standard/ckeditor.js"></script>
+	<script src="//cdnjs.cloudflare.com/ajax/libs/ckeditor/4.6.2/ckeditor.js"></script>
 
 	<script type="text/javascript">
 		(function(){

@@ -6,50 +6,43 @@
 
 ### Configuration explained 
 
+#### Require JS
+
+By default, Require JS loads "./main.default.js" and processes it.
+
+```html
+<script data-main="./main.default.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>
+```
+
+In "main.default.js", JavaScript and CSS of jQuery, jQueryUI and elFinder are loaded. Moreover, it reads the language file by the browser language specification.
+
+If you need to change elFinder client settings, rename `main.default.js` to `main.js` and make changes. This is necessary to ensure that changes are not lost when updating elFinder.
+
+```html
+<script data-main="./main.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>
+```
+
+The following section of `main.default.js` is used to specify the option of elFinder file manager.
+
+```javascript
+// elFinder options (REQUIRED)
+// Documentation for client options:
+// https://github.com/Studio-42/elFinder/wiki/Client-configuration-options
+opts = {
+	url : 'php/connector.minimal.php', // connector URL (REQUIRED)
+	lang: lang                         // auto detected language (optional)
+},
+```
+
 #### jQuery and jQuery UI
 
 jQuery >= 1.8.0 and jQuery UI >= 1.9.1 are required. If you use custom jQuery UI build than make sure _selectable_, _draggable_, _droppable_, _resizable_, _dialog_, _slider_ and _tabs_ are included.
-
-```html
-<link rel="stylesheet" type="text/css" href="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css" />
-<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
-<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
-```
-
-#### elFinder
-
-Include elFinder CSS and JS files.
-
-```html
-<link rel="stylesheet" type="text/css" media="screen" href="css/elfinder.min.css">
-<script type="text/javascript" src="js/elfinder.min.js"></script>
-
-<!-- Mac OS X Finder style for jQuery UI smoothness theme (OPTIONAL) -->
-<link rel="stylesheet" type="text/css" media="screen" href="css/theme.css">
-```
-
-#### Translation (optional)
-
-Include optional translation if needed. [List of available translations](https://github.com/Studio-42/elFinder/tree/master/js/i18n).
-
-```html
-<script type="text/javascript" src="js/i18n/elfinder.ru.js"></script>
-```
 
 #### Initialize file manager
 
 Create elFinder on your page.
 
 ```html
-<script type="text/javascript" charset="utf-8">
-	$().ready(function() {
-		var elf = $('#elfinder').elfinder({
-			// lang: 'ru',             // language (OPTIONAL)
-			url : 'php/connector.php'  // connector URL (REQUIRED)
-		}).elfinder('instance');			
-	});
-</script>
-
 <!-- Element where elFinder will be created (REQUIRED) -->
 <div id="elfinder"></div>
 ```
@@ -58,4 +51,4 @@ Create elFinder on your page.
 
 For more advanced options check available [[client configuration options]] and [[connector configuration options]].
 
-See the full [html example](https://github.com/Studio-42/elFinder/blob/master/elfinder.html).
+See the full [html example](https://github.com/Studio-42/elFinder/blob/2.1/elfinder.html) and [main.js example](https://github.com/Studio-42/elFinder/blob/2.1/main.default.js).

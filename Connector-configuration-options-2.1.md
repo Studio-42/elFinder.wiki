@@ -722,8 +722,8 @@ How many subdirs levels return per request
 ## checkSubfolders
 Check children directories for other directories in it. `true` every folder will be check for children folders, `-1` every folder will be check asynchronously, `false` all folders will be marked as having subfolders
 
-**Data type:** boolean | Integer
-**Default value:** `true`
+**Data type:** boolean | Integer  
+**Default value:** `true`  
 **Note:** Use `-1` require the elFinder 2.1.23 or higher
 
 

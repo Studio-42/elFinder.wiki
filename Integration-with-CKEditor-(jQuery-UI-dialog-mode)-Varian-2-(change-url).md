@@ -149,7 +149,7 @@
 						}
 						submitButton.onClick = function(e) {
 							dialogName = CKEDITOR.dialog.getCurrent()._.name;
-              console.log('submitButton dialogName: '+dialogName);
+
 							var target = elfDirHashMap[dialogName]? elfDirHashMap[dialogName] : elfDirHashMap['fb'],
 								name = $('#'+inputId),
 								input = name.find('iframe').contents().find('form').find('input:file'),

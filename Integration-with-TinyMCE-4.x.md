@@ -1,4 +1,4 @@
-## Configure TinyMCE to use the elFinder file manager
+## Configure TinyMCE 4.x to use the elFinder file manager
 
 In the TinyMCE init code, add the following line:
 
@@ -52,7 +52,7 @@ function elFinderBrowser (callback, value, meta) {
 }
 ```
 
-## Update the elFinder page being called by TinyMCE
+## Update the elFinder page being called by TinyMCE 4.x
 
 Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`.
 

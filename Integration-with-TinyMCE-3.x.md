@@ -1,4 +1,4 @@
-## Configure TinyMCE to use the elFinder file manager
+## Configure TinyMCE 3.x to use the elFinder file manager
 
 In the TinyMCE init code, add the following line:
 
@@ -28,7 +28,7 @@ function elFinderBrowser (field_name, url, type, win) {
 }
 ```
 
-## Update the elFinder page being called by TinyMCE
+## Update the elFinder page being called by TinyMCE 3.x
 
 Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`.
 

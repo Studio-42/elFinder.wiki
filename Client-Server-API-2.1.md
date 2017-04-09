@@ -371,11 +371,13 @@ Arguments (HTTP POST):
 * *cmd* : upload
 * *target* : hash of the directory to upload
 * *upload[]* : array of multipart files to upload
-* *upload_path[]* : array of target directory hash, it has been a pair with *upload[]*. (specified at folder upload)
-* *mtime[]* : array of files UNIX time stamp, it has been a pair with *upload[]*.
-* *renames[]* : array of rename request filenames
-* *suffix* : rename suffix
-* *hashes[hash]* : array of hash: filename pairs
+* *upload_path[]* : (optional) array of target directory hash, it has been a pair with *upload[]*. (specified at folder upload)
+* *mtime[]* : (optional) array of files UNIX time stamp, it has been a pair with *upload[]*.
+* *name[]* : (optional) array of files name for suggest, it has been a pair with *upload[]*.
+* *renames[]* : (optional) array of rename request filenames
+* *suffix* : (optional) rename suffix
+* *hashes[hash]* : (optional) array of hash: filename pairs
+* *overwrite* : (optional) Flag to overwrite or save another name. If "0" is specified and the same name file exists, the connector should save the upload file as a different name.
 
 Response:
 An array of successfully uploaded files if success, an error otherwise.

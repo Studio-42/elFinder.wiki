@@ -1,3 +1,5 @@
+## Configure TinyMCE to use the elFinder file manager
+
 In the TinyMCE init code, add the following line:
 
 ```javascript
@@ -26,52 +28,41 @@ function elFinderBrowser (field_name, url, type, win) {
 }
 ```
 
-Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, elFinder and include `tiny_mce_popup.js`
+## Update the elFinder page being called by TinyMCE
+
+Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`.
+
+```javascript
+opts = {
+    getFileCallback : function(file) {
+        var win = tinyMCEPopup.getWindowArg('window'),
+            URL = file.url;
+
+        // pass selected file path to TinyMCE
+        win.document.getElementById(tinyMCEPopup.getWindowArg('input')).value = URL;
+
+        // are we an image browser?
+        if (typeof(win.ImageDialog) != 'undefined') {
+            // update image dimensions
+            if (win.ImageDialog.getImageData) {
+              win.ImageDialog.getImageData();
+            }
+            // update preview if necessary
+            if (win.ImageDialog.showPreviewImage) {
+              win.ImageDialog.showPreviewImage(URL);
+            }
+        }
+
+        // close popup window
+        tinyMCEPopup.close();
+    },
+    url : 'php/connector.minimal.php', // connector URL (REQUIRED)
+    lang: lang                         // auto detected language (optional)
+},
+```
+
+Edit `elfinder.html` a part `main.default.cke.js` to `main.mce.js`
 
 ```html
-<!-- Include jQuery, jQuery UI, elFinder (REQUIRED) -->
-
-<!-- TinyMCE Popup class (REQUIRED) -->
-<script type="text/javascript" src="path/to/tiny_mce/tiny_mce_popup.js"></script>
-
-<script type="text/javascript">
-  var FileBrowserDialogue = {
-    init: function() {
-      // Here goes your code for setting your custom things onLoad.
-    },
-    mySubmit: function (URL) {
-      var win = tinyMCEPopup.getWindowArg('window');
-
-      // pass selected file path to TinyMCE
-      win.document.getElementById(tinyMCEPopup.getWindowArg('input')).value = URL;
-
-      // are we an image browser?
-      if (typeof(win.ImageDialog) != 'undefined') {
-        // update image dimensions
-        if (win.ImageDialog.getImageData) {
-          win.ImageDialog.getImageData();
-        }
-        // update preview if necessary
-        if (win.ImageDialog.showPreviewImage) {
-          win.ImageDialog.showPreviewImage(URL);
-        }
-      }
-
-      // close popup window
-      tinyMCEPopup.close();
-    }
-  }
-
-  tinyMCEPopup.onInit.add(FileBrowserDialogue.init, FileBrowserDialogue);
-
-  $().ready(function() {
-    var elf = $('#elfinder').elfinder({
-      // set your elFinder options here
-      url: 'php/connector.php',  // connector URL
-      getFileCallback: function(file) { // editor callback
-        FileBrowserDialogue.mySubmit(file.url); // pass selected file path to TinyMCE 
-      }
-    }).elfinder('instance');      
-  });
-</script>
+<script data-main="./main.mce.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>
 ```

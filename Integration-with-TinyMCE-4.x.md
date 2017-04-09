@@ -54,7 +54,7 @@ function elFinderBrowser (callback, value, meta) {
 
 ## Update the elFinder page being called by TinyMCE 4.x
 
-Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`.
+Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`. Or dounload [main.mce.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.mce.js).
 
 ```javascript
 opts = {

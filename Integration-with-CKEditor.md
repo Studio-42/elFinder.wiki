@@ -26,32 +26,28 @@ CKEDITOR.editorConfig = function( config )
 
 ## Update the elFinder page being called by CKEditor
 
-Edit `elfinder.html` to get next code
+Copy `main.default.js` to `main.cke.js` And edit a part `opts = {...},`.
+
+```javascript
+opts = {
+    getFileCallback : function(file) {
+        window.opener.CKEDITOR.tools.callFunction((function(paramName) {
+            var reParam = new RegExp('(?:[\?&]|&amp;)CKEditorFuncNum=([^&]+)', 'i') ;
+            var match = window.location.search.match(reParam) ;
+            return (match && match.length > 1) ? match[1] : '' ;
+        })(), file.url);
+        elf.destroy();
+        window.close();
+    },
+    url : 'php/connector.minimal.php', // connector URL (REQUIRED)
+    lang: lang                         // auto detected language (optional)
+},
+```
+
+Edit `elfinder.html` a part `main.default.cke.js` to `main.cke.js`
 
 ```html
-<script type="text/javascript" charset="utf-8">
-    // Helper function to get parameters from the query string.
-    function getUrlParam(paramName) {
-        var reParam = new RegExp('(?:[\?&]|&amp;)' + paramName + '=([^&]+)', 'i') ;
-        var match = window.location.search.match(reParam) ;
-        
-        return (match && match.length > 1) ? match[1] : '' ;
-    }
-
-    $().ready(function() {
-        var funcNum = getUrlParam('CKEditorFuncNum');
-
-        var elf = $('#elfinder').elfinder({
-            url : 'php/connector.php',
-            getFileCallback : function(file) {
-                window.opener.CKEDITOR.tools.callFunction(funcNum, file.url);
-                elf.destroy();
-                window.close();
-            },
-            resizable: false
-        }).elfinder('instance');
-    });
-</script>
+<script data-main="./main.cke.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>
 ```
 
 > Code Variations

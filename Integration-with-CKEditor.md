@@ -31,7 +31,7 @@ Copy `main.default.js` to `main.cke.js` And edit a part `opts = {...},`.
 ```javascript
 opts = {
     getFileCallback : function(file) {
-        window.opener.CKEDITOR.tools.callFunction((function(paramName) {
+        window.opener.CKEDITOR.tools.callFunction((function() {
             var reParam = new RegExp('(?:[\?&]|&amp;)CKEditorFuncNum=([^&]+)', 'i') ;
             var match = window.location.search.match(reParam) ;
             return (match && match.length > 1) ? match[1] : '' ;

@@ -1,72 +1,6 @@
 In the TinyMCE init code, add the following line:
 
 ```javascript
-file_browser_callback : elFinderBrowser
-```
-
-Then add the following function (change the `elfinder_url` to the correct path on your system):
-
-```javascript
-function elFinderBrowser (field_name, url, type, win) {
-  tinymce.activeEditor.windowManager.open({
-    file: '/elfinder/elfinder.html',// use an absolute path!
-    title: 'elFinder 2.0',
-    width: 900,  
-    height: 450,
-    resizable: 'yes'
-  }, {
-    setUrl: function (url) {
-      win.document.getElementById(field_name).value = url;
-    }
-  });
-  return false;
-}
-```
-
-Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
-
-```html
-<!-- Include jQuery, jQuery UI, elFinder (REQUIRED) -->
-
-<script type="text/javascript">
-  var FileBrowserDialogue = {
-    init: function() {
-      // Here goes your code for setting your custom things onLoad.
-    },
-    mySubmit: function (URL) {
-      // pass selected file path to TinyMCE
-      parent.tinymce.activeEditor.windowManager.getParams().setUrl(URL);
-
-      // force the TinyMCE dialog to refresh and fill in the image dimensions
-      var t = parent.tinymce.activeEditor.windowManager.windows[0];
-      t.find('#src').fire('change');
-
-      // close popup window
-      parent.tinymce.activeEditor.windowManager.close();
-    }
-  }
-
-  $().ready(function() {
-    var elf = $('#elfinder').elfinder({
-      // set your elFinder options here
-      url: 'php/connector.php',  // connector URL
-      getFileCallback: function(file) { // editor callback
-        // file.url - commandsOptions.getfile.onlyURL = false (default)
-        // file     - commandsOptions.getfile.onlyURL = true
-        FileBrowserDialogue.mySubmit(file.url); // pass selected file path to TinyMCE 
-      }
-    }).elfinder('instance');      
-  });
-</script>
-```
-
-# Alternative method using the new TinyMCE 'file_picker_callback' configuration option 
-
-(seems to better populate image dimensions, [this integration demo](http://hypweb.net/elFinder-nightly/demo/tinymce/))
-
-In the TinyMCE init code, add the following line:
-
-```javascript
 plugins: "image, link, media", // example
 toolbar: "link image media",   // example
 file_picker_callback : elFinderBrowser
@@ -116,33 +50,25 @@ function elFinderBrowser (callback, value, meta) {
 }
 ```
 
-Create (or edit) *elfinder.html* file. Include jQuery, jQuery UI, and elFinder
+Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`.
+
+```javascript
+opts = {
+    getFileCallback : function(file, fm) {
+        // pass selected file data to TinyMCE
+        parent.tinymce.activeEditor.windowManager.getParams().oninsert(file, fm);
+        // close popup window
+        parent.tinymce.activeEditor.windowManager.close();
+    },
+    url : 'php/connector.minimal.php', // connector URL (REQUIRED)
+    lang: lang                         // auto detected language (optional)
+},
+```
+
+Edit `elfinder.html` a part `main.default.cke.js` to `main.mce.js`
 
 ```html
-<!-- Include jQuery, jQuery UI, elFinder (REQUIRED) -->
-
-<script type="text/javascript">
-  var FileBrowserDialogue = {
-    init: function() {
-      // Here goes your code for setting your custom things onLoad.
-    },
-    mySubmit: function (file, elf) {
-      // pass selected file data to TinyMCE
-      parent.tinymce.activeEditor.windowManager.getParams().oninsert(file, elf);
-      // close popup window
-      parent.tinymce.activeEditor.windowManager.close();
-    }
-  }
-
-  $().ready(function() {
-    var elf = $('#elfinder').elfinder({
-      // set your elFinder options here
-      url: 'php/connector.php',  // connector URL
-      getFileCallback: function(file) { // editor callback
-        // Require `commandsOptions.getfile.onlyURL = false` (default)
-        FileBrowserDialogue.mySubmit(file, elf); // pass selected file path to TinyMCE 
-      }
-    }).elfinder('instance');      
-  });
-</script>
+<script data-main="./main.mce.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>
 ```
+
+- [this integration demo](http://hypweb.net/elFinder-nightly/demo/tinymce/))

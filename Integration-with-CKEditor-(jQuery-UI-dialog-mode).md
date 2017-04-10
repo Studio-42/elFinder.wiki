@@ -2,7 +2,7 @@
 
 Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 
-**main.ckedialog.js Example**
+**[main.ckedialog.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.ckedialog.js) Example**
 ```javascript
 "use strict";
 /**

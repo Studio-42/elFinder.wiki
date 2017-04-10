@@ -109,6 +109,9 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                 imageUploadUrl: './php/connector.minimal.php'
             });
 
+            $('#loading').remove();
+            $('#mytextarea').show();
+
             // Setup upload tab in CKEditor dialog
             CKEDITOR.on('dialogDefinition', function (event) {
                 var editor = event.editor,
@@ -173,6 +176,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                 })
                                 .done(function( data ) {
                                     if (data.added && data.added[0]) {
+                                        elfInsrance.exec('reload');
                                         setDialogValue(data.added[0]);
                                     } else {
                                         error(data.error || data.warning || 'errUploadFile');
@@ -251,7 +255,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                 
                 // Setup the procedure when got DnD image upload response
                 cke.on('fileUploadResponse', function(e){
-                    elfInsrance.exec('reload');
+                    var file;
                     e.stop();
                     var data = e.data,
                         res = JSON.parse(data.fileLoader.xhr.responseText);
@@ -259,7 +263,8 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         data.message = 'Can not upload.';
                         e.cancel();
                     } else {
-                        var file = res.added[0];
+                        elfInsrance.exec('reload');
+                        file = res.added[0];
                         if (file.url && file.url != '1') {
                             data.url = file.url;
                             try {

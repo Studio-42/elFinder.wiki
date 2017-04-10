@@ -97,19 +97,21 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                 setDialogValue = function(file) {
                     var url = file.url,
                         dialog = CKEDITOR.dialog.getCurrent(),
-                        dialogName = dialog._.name;
+                        dialogName = dialog._.name,
+                        tabName = dialog._.currentTabId,
+                        urlObj;
                     if (dialogName == 'image') {
-                        var urlObj = 'txtUrl';
+                        urlObj = 'txtUrl';
                     } else if (dialogName == 'flash') {
-                        var urlObj = 'src';
+                        urlObj = 'src';
                     } else if (dialogName == 'files' || dialogName == 'link') {
-                        var urlObj = 'url';
+                        urlObj = 'url';
                     } else {
                         return;
                     }
-                    dialog._.currentTabId == 'Upload' && dialog.selectPage('info');
-                    dialog.setValueOf('info', urlObj, url);
-                    if (dialogName == 'image') {
+                    tabName == 'Upload' && dialog.selectPage('info');
+                    dialog.setValueOf(tabName, urlObj, url);
+                    if (dialogName == 'image' && tabName == 'info') {
                         setShowImgSize(url, function(size) {
                             dialog.setValueOf('info', 'txtWidth', size.width);
                             dialog.setValueOf('info', 'txtHeight', size.height);

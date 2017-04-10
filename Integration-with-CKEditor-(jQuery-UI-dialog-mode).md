@@ -109,7 +109,10 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                     } else {
                         return;
                     }
-                    tabName == 'Upload' && dialog.selectPage('info');
+                    if (tabName == 'Upload') {
+                        tabName = 'info';
+                        dialog.selectPage(tabName);
+                    }
                     dialog.setValueOf(tabName, urlObj, url);
                     if (dialogName == 'image' && tabName == 'info') {
                         setShowImgSize(url, function(size) {

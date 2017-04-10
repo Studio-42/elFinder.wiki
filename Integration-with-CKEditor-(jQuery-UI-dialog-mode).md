@@ -2,7 +2,7 @@
 
 Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
 
-## Front-end HTML
+## Front-end HTML Example
 
 ```html
 <!DOCTYPE html>

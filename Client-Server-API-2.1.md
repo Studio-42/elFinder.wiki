@@ -159,12 +159,12 @@ Returns information about requested directory and its content, optionally can re
 Arguments:
 * **init** : (true|false|not set), optional parameter. If **true** indicates that this request is an initialization request and its response must include the value **api** (number or string >= 2) and should include the **options** object, but will still work without it. Also, this option affects the processing of parameter **target** hash value. If **init == true** and **target** is not set or that directory doesn't exist, then the data connector must return the root directory of the default volume. Otherwise it must return error "File not found".
 * **target** : (string) Hash of directory to open. Required if **init == false** or **init** is not set
-* **tree** : (true|false), optional. If true, response must contain subfolders trees of roots directories.
+* **tree** : (true|false), optional. If true, response must contain the top-level object of other volumes.
 
 Response:
 * **api** : (Number) The version number of the protocol, must be >= 2.1, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the folder of the directory tree to a given depth. The order of files is not important. Note you must include the top-level volume objects here as well (i.e. **cwd** is repeated here, in addition to other volumes)
+* **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the root folder objects of other volumes. The order of files is not important.
 [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
 * Optional

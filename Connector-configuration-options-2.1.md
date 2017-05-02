@@ -254,6 +254,7 @@ See more options below
 * [driver](#driver) - Volume driver  
 * [autoload](#autoload) - Is support autoload 
 * [phash](#phash) - Folder hash value on elFinder to be the parent of this volume (elFinder >= 2.1.15)
+* [trashHash](#trashHash) - Folder hash value on elFinder to trash bin of this volume (elFinder >= 2.1.24)
 * [path](#path) - Root directory path  
 * [startPath](#startPath) - Open this path on initial request instead of root path  
 * [URL](#URL) - URL that points to `path` directory (also called 'root URL')  
@@ -369,6 +370,14 @@ It must set `true` If volume driver supports autoload function.
 <a name="phash"></a>
 ## phash (elFinder >= 2.1.15)
 Folder hash value on elFinder to be the parent of this volume
+
+**Data type:** string  
+**Default value:** `''`
+
+
+<a name="trashHash"></a>
+## trashHash (elFinder >= 2.1.24)
+Folder hash value on elFinder to trash bin of this volume, it require 'copyJoin' to true
 
 **Data type:** string  
 **Default value:** `''`

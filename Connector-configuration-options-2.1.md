@@ -303,7 +303,7 @@ See more options below
 * [archiveMimes](#archiveMimes) - Allowed archive's mimetypes to create  
 * [archivers](#archivers) - Manual config for archivers  
 * [quarantine](#quarantine) - Temporary directory for extracting archives (LocalFileSystem volume only)
-* [plugin] (#roots-plugin) - Configure plugin options of each volume  
+* [plugin](#roots-plugin) - Configure plugin options of each volume  
 
 ## General usage example
 

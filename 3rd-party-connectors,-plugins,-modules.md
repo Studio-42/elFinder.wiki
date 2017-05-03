@@ -15,10 +15,10 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
   https://github.com/trustsystems/elfinder-java-connector ([example](https://github.com/trustsystems/elfinder-demo))
 * Java servlet for elFinder 2.x  
   https://github.com/bluejoe2008/elfinder-2.x-servlet
-
 * Java Servlet connector for elfinder 1.2  
   https://github.com/Studio-42/elfinder-servlet
-
+* Java Android connector for 2.x   
+  https://github.com/Nuvolect/SecureSuite-Android/tree/master/SecureSuite/src/main/java/com/nuvolect/securesuite/webserver/connector
 
 #### .NET
 

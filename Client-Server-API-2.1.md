@@ -267,12 +267,12 @@ Response:
 
 ### parents
 
-Returns all parent folders and its subfolders on required (in connector options) deep.
-This command is invoked when a directory is reloaded in the client. Data provided by 'parents' command should enable the correct drawing of tree hierarchy directories.
+Returns all parent folders and their's first level (at  least) subfolders and own(target) stat. This command is invoked when a folder is reloaded or there is no data to display the tree of the target folder in the client. Data provided by 'parents' command should enable the correct drawing of tree hierarchy directories.
 
 Arguments:
 * *cmd* : parents
-* *target* : folder's hash,
+* *target* : folder's hash
+* *until* : until to hash, getting `parents` is enough for that (elFinder >= 2.1.24)
 
 Response: 
 * *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
@@ -281,13 +281,13 @@ Example:
 
 With the present hierarchy
 <pre>
-/root1
-  /dir1
-    /dir11
-      /dir111            
-    /dir12
+/root1*
+  /dir1*
+    /dir11*
+      /dir111*            
+    /dir12*
       /dir121
-  /dir2
+  /dir2*
     /dir22
     /dir23
       /dir231
@@ -297,7 +297,6 @@ With the present hierarchy
 Should 'dir111' be reloaded, 'parents' data should return:
 * 'dir111' parent directories
 * for each parent directory, its subdirectories (no more depth is needed)
-* should multiroot nodes be implemented, its root nodes (and optionally children)
  
 This way, client-side component will render the following reloaded hierarchy
 <pre>

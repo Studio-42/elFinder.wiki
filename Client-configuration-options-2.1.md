@@ -292,6 +292,8 @@ commands : [
 ]
 ```
 
+Note: If you want to invalidate a specific command, It recommended to use [`disabled`](https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#disabled) of the connector configuration.
+
 **Example:**
 
 ```javascript

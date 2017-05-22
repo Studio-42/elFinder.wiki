@@ -285,10 +285,10 @@ Active commands list. You can set any list of enabled commands here if some mini
 **Available commands list (at 2.1.24)**
 ```javascript
 commands : [
-	archive, back, chmod, colwidth, copy, cut, download, duplicate, edit, extract,
-	forward, fullscreen, getfile, help, home, info, mkdir, mkfile, netmount, netunmount,
-	open, opendir, paste, places, quicklook, reload, rename, resize, restore, rm,
-	search, sort, up, upload, view, zipdl
+	'archive', 'back', 'chmod', 'colwidth', 'copy', 'cut', 'download', 'duplicate', 'edit', 'extract',
+	'forward', 'fullscreen', 'getfile', 'help', 'home', 'info', 'mkdir', 'mkfile', 'netmount', 'netunmount',
+	'open', 'opendir', 'paste', 'places', 'quicklook', 'reload', 'rename', 'resize', 'restore', 'rm',
+	'search', 'sort', 'up', 'upload', 'view', 'zipdl'
 ]
 ```
 

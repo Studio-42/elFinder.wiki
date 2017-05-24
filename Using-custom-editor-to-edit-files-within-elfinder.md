@@ -1,295 +1,457 @@
 `edit` command supports any (I hope) WYSIWYG.
 
-## CodeMirror 3
-
-Make sure you include all required files for CodeMirror.
+## CodeMirror 5
 
 ```javascript
-$('#elfinder').elfinder({
-  url: '//connector-elfinder.rhcloud.com/php/connector.minimal.php',
-  // use CodeMirror as external editor
-  commandsOptions: {
+commandsOptions: {
     edit: {
-      editors: [{
-        mimes: ['text/plain', 'text/html', 'text/javascript'],
-        load: function(textarea) {
-          var mimeType = this.file.mime;
-          return CodeMirror.fromTextArea(textarea, {
-            mode: mimeType,
-            lineNumbers: true,
-            indentUnit: 4
-          });
-        },
-        save: function(textarea, editor) {
-          $(textarea).val(editor.getValue());
-        }
-      }]
+        editors : [
+            {
+                // CodeMirror
+                // `mimes` is not set for support everything kind of text file
+                load : function(textarea) {
+                    var cmUrl = '//cdnjs.cloudflare.com/ajax/libs/codemirror/5.26.0/',
+                        dfrd = $.Deferred(),
+                        self = this,
+                        init = function() {
+                            var ta   = $(textarea),
+                                base = ta.parent(),
+                                editorBase;
+                            
+                            // set base height
+                            base.height(base.height());
+                            
+                            // CodeMirror configure
+                            editor = CodeMirror.fromTextArea(textarea, {
+                                lineNumbers: true,
+                                lineWrapping: true
+                            });
+                            
+                            // return editor instance
+                            dfrd.resolve(editor);
+                            
+                            // Auto mode set
+                            var info, m, mode, spec;
+                            if (! info) {
+                                info = CodeMirror.findModeByMIME(self.file.mime);
+                            }
+                            if (! info && (m = self.file.name.match(/.+\.([^.]+)$/))) {
+                                info = CodeMirror.findModeByExtension(m[1]);
+                            }
+                            if (info) {
+                                CodeMirror.modeURL = cmUrl + 'mode/%N/%N.js';
+                                mode = info.mode;
+                                spec = info.mime;
+                                editor.setOption('mode', spec);
+                                CodeMirror.autoLoadMode(editor, mode);
+                                // show MIME:mode in title bar
+                                base.prev().children('.elfinder-dialog-title').append(' (' + spec + ' : ' + mode + ')');
+                            }
+                            
+                            // editor base node
+                            editorBase = $(editor.getWrapperElement());
+                            ta.data('cm', true);
+                            
+                            // fit height to base
+                            editorBase.height('100%');
+                            
+                            // TextArea button and Setting button
+                            $('<div class="ui-dialog-buttonset"/>').css('float', 'left')
+                            .append(
+                                $('<button>TextArea</button>')
+                                .button()
+                                .on('click', function(){
+                                    if (ta.data('cm')) {
+                                        ta.removeData('cm');
+                                        editorBase.hide();
+                                        ta.val(editor.getValue()).show().focus();
+                                        $(this).text('CodeMirror');
+                                    } else {
+                                        ta.data('cm', true);
+                                        editorBase.show();
+                                        editor.setValue(ta.hide().val());
+                                        editor.refresh();
+                                        editor.focus();
+                                        $(this).text('TextArea');
+                                    }
+                                })
+                            )
+                            .prependTo(base.next());
+                        };
+                    // load script then init
+                    if (typeof CodeMirror === 'undefined') {
+                        this.fm.loadScript([
+                            cmUrl + 'codemirror.min.js',
+                            cmUrl + 'addon/mode/loadmode.js',
+                            cmUrl + 'mode/meta.js'
+                        ], init);
+                        this.fm.loadCss(cmUrl + 'codemirror.css');
+                    } else {
+                        init();
+                    }
+                    return dfrd;
+                },
+                close : function(textarea, instance) {
+                    instance && instance.toTextArea();
+                },
+                save : function(textarea, instance) {
+                    instance && $(textarea).data('cm') && (textarea.value = instance.getValue());
+                },
+                focus : function(textarea, instance) {
+                    instance && $(textarea).data('cm') && instance.focus();
+                },
+                resize : function(textarea, instance, e, data) {
+                    instance && instance.refresh();
+                }
+            }
+        ]
     }
-  }
-});
-```
-
-Working example http://jsbin.com/boqeho/16/edit?html,output
-
-
-## Here is simple example for TinyMCE v3.x:
-
-```javascript
-// init 
-tinyMCE.init({});
-
-// elfinder options
-var opts = {
-  commandsOptions : {
-    edit : {
-      editors : [
-        {
-          mimes : ['text/html'],  // add here other mimes if required
-          load : function(textarea) {
-            tinyMCE.execCommand('mceAddControl', true, textarea.id);
-          },
-          close : function(textarea, instance) {
-            tinyMCE.execCommand('mceRemoveControl', false, textarea.id);
-          },
-          save : function(textarea, editor) {
-            textarea.value = tinyMCE.get(textarea.id).selection.getContent({format : 'html'});
-            tinyMCE.execCommand('mceRemoveControl', false, textarea.id);
-          }
-        },
-        {...} // probably other editors for other mime types
-      ]
-    }
-  }
 }
 ```
 
-### Options
+## ACE Editor
 
-* `mimes` - enable current editor only on next mime types
-* `load` - calls after edit dialog shown
-* `close` - before dialog close
-* `save` - before send textarea content to backend 
-
-This is just example to get the idea how it works (I'm not TinyMCE guru so maybe somebody can fix the code).
-
-## And here is simple example for TinyMCE v 4.x as custom editor
-
-In file 'elfinder.html':
-
-1) on head section add:
-
-`<script src="http://tinymce.cachefly.net/4.0/tinymce.min.js"></script>`
-
-2) inside the '$().ready(function()' after elfinder options "$('#finder').elfinder({});" add:
-
-`tinymce.init({});`
-
-3) inside the 'elfinder options':
 ```javascript
-  commandsOptions : {
-    edit : {
-      editors : [
-        {
-          mimes : ['text/html'],  //types to edit with tinyMCE
-          load : function(textarea) {
-            tinymce.execCommand('mceAddEditor', false, textarea.id);
-          },
-          close : function(textarea, instance) {
-            tinymce.execCommand('mceRemoveEditor', false, textarea.id);
-          },
-          save : function(textarea, editor) {
-            textarea.value = tinyMCE.get(textarea.id).selection.getContent({format : 'html'});
-            tinymce.execCommand('mceRemoveEditor', false, textarea.id);
-          }
-        },
-        {...} // probably other editors for other mime types
-      ]
+commandsOptions: {
+    edit: {
+        editors : [
+            {
+                // ACE Editor
+                // `mimes` is not set for support everything kind of text file
+                load : function(textarea) {
+                    var self = this,
+                        dfrd = $.Deferred(),
+                        cdn  = '//cdnjs.cloudflare.com/ajax/libs/ace/1.2.5',
+                        init = function() {
+                            if (typeof ace === 'undefined') {
+                                this.fm.loadScript([
+                                    cdn+'/ace.js',
+                                    cdn+'/ext-modelist.js',
+                                    cdn+'/ext-settings_menu.js',
+                                    cdn+'/ext-language_tools.js'
+                                ], start);
+                            } else {
+                                start();
+                            }
+                        },
+                        start = function() {
+                            var editor, editorBase, mode,
+                            ta = $(textarea),
+                            taBase = ta.parent(),
+                            dialog = taBase.parent(),
+                            id = textarea.id + '_ace',
+                            ext = self.file.name.replace(/^.+\.([^.]+)|(.+)$/, '$1$2').toLowerCase(),
+                            // MIME/mode map
+                            mimeMode = {
+                                'text/x-php'              : 'php',
+                                'application/x-php'       : 'php',
+                                'text/html'               : 'html',
+                                'application/xhtml+xml'   : 'html',
+                                'text/javascript'         : 'javascript',
+                                'application/javascript'  : 'javascript',
+                                'text/css'                : 'css',
+                                'text/x-c'                : 'c_cpp',
+                                'text/x-csrc'             : 'c_cpp',
+                                'text/x-chdr'             : 'c_cpp',
+                                'text/x-c++'              : 'c_cpp',
+                                'text/x-c++src'           : 'c_cpp',
+                                'text/x-c++hdr'           : 'c_cpp',
+                                'text/x-shellscript'      : 'sh',
+                                'application/x-csh'       : 'sh',
+                                'text/x-python'           : 'python',
+                                'text/x-java'             : 'java',
+                                'text/x-java-source'      : 'java',
+                                'text/x-ruby'             : 'ruby',
+                                'text/x-perl'             : 'perl',
+                                'application/x-perl'      : 'perl',
+                                'text/x-sql'              : 'sql',
+                                'text/xml'                : 'xml',
+                                'application/docbook+xml' : 'xml',
+                                'application/xml'         : 'xml'
+                            };
+                            
+                            // set basePath of ace
+                            ace.config.set('basePath', cdn);
+                            
+                            // set base height
+                            taBase.height(taBase.height());
+                            
+                            // detect mode
+                            mode = ace.require('ace/ext/modelist').getModeForPath('/' + self.file.name).name;
+                            if (mode === 'text') {
+                                if (mimeMode[self.file.mime]) {
+                                    mode = mimeMode[self.file.mime];
+                                }
+                            }
+
+                            // show MIME:mode in title bar
+                            taBase.prev().children('.elfinder-dialog-title').append(' (' + self.file.mime + ' : ' + mode.split(/[\/\\]/).pop() + ')');
+
+                            // TextArea button and Setting button
+                            $('<div class="ui-dialog-buttonset"/>').css('float', 'left')
+                            .append(
+                                $('<button>TextArea</button>')
+                                .button()
+                                .on('click', function(){
+                                    if (ta.data('ace')) {
+                                        ta.removeData('ace');
+                                        editorBase.hide();
+                                        ta.val(editor.session.getValue()).show().focus();
+                                        $(this).text('AceEditor');
+                                    } else {
+                                        ta.data('ace', true);
+                                        editorBase.show();
+                                        editor.setValue(ta.hide().val(), -1);
+                                        editor.focus();
+                                        $(this).text('TextArea');
+                                    }
+                                })
+                            )
+                            .append(
+                                $('<button>Ace editor setting</button>')
+                                .button({
+                                    icons: {
+                                        primary: 'ui-icon-gear',
+                                        secondary: 'ui-icon-triangle-1-e'
+                                    },
+                                    text: false
+                                })
+                                .on('click', function(){
+                                    editor.showSettingsMenu();
+                                })
+                            )
+                            .prependTo(taBase.next());
+
+                            // Base node of Ace editor
+                            editorBase = $('<div id="'+id+'" style="width:100%; height:100%;"/>').text(ta.val()).insertBefore(ta.hide());
+
+                            // Ace editor configure
+                            ta.data('ace', true);
+                            editor = ace.edit(id);
+                            ace.require('ace/ext/language_tools');
+                            ace.require('ace/ext/settings_menu').init(editor);
+                            editor.$blockScrolling = Infinity;
+                            editor.setOptions({
+                                theme: 'ace/theme/monokai',
+                                mode: 'ace/mode/' + mode,
+                                fontSize: '14px',
+                                wrap: true,
+                                enableBasicAutocompletion: true,
+                                enableSnippets: true,
+                                enableLiveAutocompletion: false
+                            });
+                            editor.commands.addCommand({
+                                name : "saveFile",
+                                bindKey: {
+                                    win : 'Ctrl-s',
+                                    mac : 'Command-s'
+                                },
+                                exec: function(editor) {
+                                    self.doSave();
+                                }
+                            });
+                            editor.commands.addCommand({
+                                name : "closeEditor",
+                                bindKey: {
+                                    win : 'Ctrl-w|Ctrl-q',
+                                    mac : 'Command-w|Command-q'
+                                },
+                                exec: function(editor) {
+                                    self.doCancel();
+                                }
+                            });
+                            
+                            editor.resize();
+                            
+                            dfrd.resolve(editor);
+                        };
+                    
+                    // init & start
+                    init();
+                    
+                    return dfrd;
+                },
+                close : function(textarea, instance) {
+                    if (instance) {
+                        instance.destroy();
+                        $(textarea).show();
+                    }
+                },
+                save : function(textarea, instance) {
+                    instance && $(textarea).data('ace') && (textarea.value = instance.session.getValue());
+                },
+                focus : function(textarea, instance) {
+                    instance && $(textarea).data('ace') && instance.focus();
+                },
+                resize : function(textarea, instance, e, data) {
+                    instance && instance.resize();
+                }
+            }
+        ]
     }
-  }
+}
 ```
 
-With this method you don't have to download tinyMCE because you get it from CDN site.
-
-Others WYSIWYGs examples are welcome.
-
-## And here is example for CKEditor4(HTML file) and Ace editor(Any text file) as custom editor on elFinder 2.1
+## TinyMCE 4
 
 ```javascript
-commandsOptions : {
-	edit : {
-		editors : [
-			{
-				// CKEditor for html file
-				mimes : ['text/html'],
-				exts  : ['htm', 'html', 'xhtml'],
-				load : function(textarea) {
-					$('head').append($('<script>').attr('src', '[PATH TO]/ckeditor.js'));
-					return CKEDITOR.replace( textarea.id, {
-						startupFocus : true,
-						fullPage: true,
-						allowedContent: true
-					});
-				},
-				close : function(textarea, instance) {
-					instance.destroy();
-				},
-				save : function(textarea, instance) {
-					textarea.value = instance.getData();
-				},
-				focus : function(textarea, instance) {
-					instance && instance.focus();
-				}
-			},
-			{
-				// `mimes` is not set for support everything kind of text file
-				load : function(textarea) {
-					if (typeof ace !== 'object') {
-						$('head').append($('<script>').attr('src', '[PATH TO]/ace.js'));
-						$('head').append($('<script>').attr('src', '[PATH TO]/ext-modelist.js'));
-						$('head').append($('<script>').attr('src', '[PATH TO]/ext-settings_menu.js'));
-						$('head').append($('<script>').attr('src', '[PATH TO]/ext-language_tools.js'));
-					}
-					var self = this, editor, editorBase, mode,
-					ta = $(textarea),
-					taBase = ta.parent(),
-					dialog = taBase.parent(),
-					id = textarea.id + '_ace',
-					ext = this.file.name.replace(/^.+\.([^.]+)|(.+)$/, '$1$2').toLowerCase(),
-					mimeMode = {
-						'text/x-php'              : 'php',
-						'application/x-php'       : 'php',
-						'text/html'               : 'html',
-						'application/xhtml+xml'   : 'html',
-						'text/javascript'         : 'javascript',
-						'application/javascript'  : 'javascript',
-						'text/css'                : 'css',
-						'text/x-c'                : 'c_cpp',
-						'text/x-csrc'             : 'c_cpp',
-						'text/x-chdr'             : 'c_cpp',
-						'text/x-c++'              : 'c_cpp',
-						'text/x-c++src'           : 'c_cpp',
-						'text/x-c++hdr'           : 'c_cpp',
-						'text/x-shellscript'      : 'sh',
-						'application/x-csh'       : 'sh',
-						'text/x-python'           : 'python',
-						'text/x-java'             : 'java',
-						'text/x-java-source'      : 'java',
-						'text/x-ruby'             : 'ruby',
-						'text/x-perl'             : 'perl',
-						'application/x-perl'      : 'perl',
-						'text/x-sql'              : 'sql',
-						'text/xml'                : 'xml',
-						'application/docbook+xml' : 'xml',
-						'application/xml'         : 'xml'
-					},
-					resize = function(){
-						dialog.height($(window).height() * 0.9).trigger('posinit');
-						taBase.height(dialog.height() - taBase.prev().outerHeight(true) - taBase.next().outerHeight(true) - 8);
-					};
-					
-					mode = ace.require('ace/ext/modelist').getModeForPath('/' + self.file.name).name;
-					if (mode === 'text') {
-						if (mimeMode[self.file.mime]) {
-							mode = mimeMode[self.file.mime];
-						}
-					}
-					
-					taBase.prev().append(' (' + self.file.mime + ' : ' + mode.split(/[\/\\]/).pop() + ')');
-					
-					$('<div class="ui-dialog-buttonset"/>').css('float', 'left')
-					.append(
-						$('<button>TextArea</button>')
-						.button()
-						.on('click', function(){
-							if (ta.data('ace')) {
-								ta.data('ace', false);
-								editorBase.hide();
-								ta.val(editor.session.getValue()).show().focus();
-								$(this).find('span').text('AceEditor');
-							} else {
-								ta.data('ace', true);
-								editor.setValue(ta.hide().val(), -1);
-								editorBase.show();
-								editor.focus();
-								$(this).find('span').text('TextArea');
-							}
-						})
-					)
-					.append(
-						$('<button>Ace editor setting</button>')
-						.button({
-							icons: {
-								primary: 'ui-icon-gear',
-								secondary: 'ui-icon-triangle-1-e'
-							},
-							text: false
-						})
-						.on('click', function(){
-							editor.showSettingsMenu();
-						})
-					)
-					.prependTo(taBase.next());
-					
-					editorBase = $('<div id="'+id+'" style="width:100%; height:100%;"/>').text(ta.val()).insertBefore(ta.hide());
-					
-					ta.data('ace', true);
-					editor = ace.edit(id);
-					ace.require('ace/ext/settings_menu').init(editor);
-					editor.$blockScrolling = Infinity;
-					editor.setOptions({
-						theme: 'ace/theme/monokai',
-						mode: 'ace/mode/' + mode,
-						wrap: true,
-						enableBasicAutocompletion: true,
-						enableSnippets: true,
-						enableLiveAutocompletion: false
-					});
-					editor.commands.addCommand({
-						name : "saveFile",
-						bindKey: {
-							win : 'Ctrl-s',
-							mac : 'Command-s'
-						},
-						exec: function(editor) {
-							self.doSave();
-						}
-					});
-					editor.commands.addCommand({
-						name : "closeEditor",
-						bindKey: {
-							win : 'Ctrl-w|Ctrl-q',
-							mac : 'Command-w|Command-q'
-						},
-						exec: function(editor) {
-							self.doCancel();
-						}
-					});
-					dialog.on('resize', function(){ editor.resize(); });
-					$(window).on('resize', function(e){
-						if (e.target !== this) return;
-						dialog.data('resizeTimer') && clearTimeout(dialog.data('resizeTimer'));
-						dialog.data('resizeTimer', setTimeout(function(){ resize(); }, 300));
-					});
-					resize();
-					editor.resize();
-					
-					return editor;
-				},
-				close : function(textarea, instance) {
-					instance.destroy();
-					$(textarea).show();
-				},
-				save : function(textarea, instance) {
-					if ($(textarea).data('ace')) {
-						$(textarea).val(instance.session.getValue());
-					}
-				},
-				focus : function(textarea, instance) {
-					instance.focus();
-				}
-			}
-		]
-	}
+commandsOptions: {
+    edit: {
+        editors : [
+            {
+                // TinyMCE for html file
+                mimes : ['text/html'],
+                exts  : ['htm', 'html', 'xhtml'],
+                load : function(textarea) {
+                    var dfrd = $.Deferred(),
+                        init = function(loaded) {
+                            var base = $(textarea).parent();
+                                h = base.height(),
+                                delta = base.outerHeight(true) - h;
+                            // set base height
+                            base.height(h);
+                            // fit height function
+                            textarea._setHeight = function(h) {
+                                var base = $(this).parent(),
+                                    h    = h || base.height(),
+                                    ctrH = 0,
+                                    areaH;
+                                base.find('.mce-container-body:first').children('.mce-toolbar,.mce-toolbar-grp,.mce-statusbar').each(function() {
+                                    ctrH += $(this).outerHeight(true);
+                                });
+                                areaH = h - ctrH - delta;
+                                base.find('.mce-edit-area iframe:first').height(areaH);
+                                return areaH;
+                            };
+                            // TinyMCE configure
+                            tinymce.init({
+                                selector: '#' + textarea.id,
+                                plugins: [
+                                    'fullpage' // require for getting full HTML
+                                ],
+                                init_instance_callback : function(editor) {
+                                    // fit height on init
+                                    setTimeout(function() {
+                                        textarea._setHeight(h);
+                                    }, loaded? 0 : 500);
+                                    // return editor instance
+                                    dfrd.resolve(editor);
+                                }
+                            });
+                        };
+                    if (typeof tinymce === 'undefined') {
+                        $.getScript('//cdnjs.cloudflare.com/ajax/libs/tinymce/4.6.2/tinymce.min.js', init);
+                    } else {
+                        init(true);
+                    }
+                    return dfrd;
+                },
+                close : function(textarea, instance) {
+                    instance && tinymce.execCommand('mceRemoveEditor', false, textarea.id);
+                },
+                save : function(textarea, instance) {
+                    instance && instance.save();
+                },
+                focus : function(textarea, instance) {
+                    instance && instance.focus();
+                },
+                resize : function(textarea, instance, e, data) {
+                    var self;
+                    if (instance && data && typeof data.minimize !== 'undefined') {
+                        // for dialog minimize function
+                        if (data.minimize === 'on') {
+                            // destroy on minimized
+                            tinymce.execCommand('mceRemoveEditor', false, textarea.id);
+                        } else {
+                            // rebuild editor
+                            self = this;
+                            this.load(textarea).done(function(editor) {
+                                self.instance = editor;
+                            });
+                        }
+                        return;
+                    }
+                    // fit height to base node on dialog resize
+                    textarea._setHeight();
+                }
+            }
+        ]
+    }
+}
+```
+
+## CKEditor 4
+
+```javascript
+commandsOptions: {
+    edit: {
+        editors : [
+            {
+                // CKEditor for html file
+                mimes : ['text/html'],
+                exts  : ['htm', 'html', 'xhtml'],
+                load : function(textarea) {
+                    var dfrd = $.Deferred(),
+                        init = function() {
+                            var base = $(textarea).parent(),
+                                h = base.height();
+                            // set base height
+                            base.height(h);
+                            // CKEditor configure
+                            CKEDITOR.replace(textarea.id, {
+                                startupFocus : true,
+                                fullPage: true,
+                                allowedContent: true,
+                                on: {
+                                    'instanceReady' : function(e) {
+                                        e.editor.resize('100%', h);
+                                        // return editor instance
+                                        dfrd.resolve(e.editor);
+                                    }
+                                }
+                            });
+                        };
+                    if (typeof CKEDITOR === 'undefined') {
+                        $.getScript('//cdnjs.cloudflare.com/ajax/libs/ckeditor/4.6.0/ckeditor.js', init);
+                    } else {
+                        init();
+                    }
+                    return dfrd;
+                },
+                close : function(textarea, instance) {
+                    instance && instance.destroy();
+                },
+                save : function(textarea, instance) {
+                    instance && (textarea.value = instance.getData());
+                },
+                focus : function(textarea, instance) {
+                    instance && instance.focus();
+                },
+                resize : function(textarea, instance, e, data) {
+                    var self;
+                    if (instance) {
+                        if (typeof data.minimize !== 'undefined') {
+                            // for dialog minimize function
+                            if (data.minimize === 'on') {
+                                // destroy on minimized
+                                instance.destroy();
+                            } else {
+                                // rebuild editor
+                                self = this;
+                                this.load(textarea).done(function(editor) {
+                                    self.instance = editor;
+                                });
+                            }
+                            return;
+                        }
+                        if (instance.status === 'ready') {
+                            instance.resize('100%', $(textarea).parent().height());
+                        }
+                    }
+                }
+            }
+        ]
+    }
 }
 ```
 

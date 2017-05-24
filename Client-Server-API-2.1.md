@@ -634,9 +634,6 @@ Aarguments:
 Response:
 * *changed* : (Array) of files that were successfully resized. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 
-
-To be able to resize the image, _cdc_ record file must be specified and _resize_ _dim_. _resize_ must be in _true_ _dim_ and contain a line with dimensions of height and width (like "600x400"). If specified without _resize_ _dim_ resize the dialog will not work correctly.
-
 ### url
 
 Returns the url of a file. This method is called if the initial value for the file's url is `"1"`.

@@ -10,7 +10,6 @@ $('#elfinder').elfinder({
   // use CodeMirror as external editor
   commandsOptions: {
     edit: {
-      mimes: [],
       editors: [{
         mimes: ['text/plain', 'text/html', 'text/javascript'],
         load: function(textarea) {
@@ -89,7 +88,6 @@ In file 'elfinder.html':
 ```javascript
   commandsOptions : {
     edit : {
-      mimes : ['text/plain', 'text/html', 'text/javascript'], //types to edit
       editors : [
         {
           mimes : ['text/html'],  //types to edit with tinyMCE

@@ -494,7 +494,10 @@ Arguments:
 * *cmd* : get
 * *current* : hash of the directory where the file is stored
 * *target* : hash of the file
-* *conv* : '1': auto detect encoding(Return `false` as content in response data when failed) | '0': auto detect encoding(Return { doconv: 'unknown' } as response data when failed) | 'Original Character encoding': Original character encoding as specified by the user
+* *conv* : instructions for character encoding conversion of the text file
+    * *1* : auto detect encoding(Return `false` as content in response data when failed)
+    * *0* : auto detect encoding(Return { doconv: 'unknown' } as response data when failed)
+    * *Original Character encoding* : original character encoding as specified by the user
 
 Response: 
 
@@ -519,6 +522,7 @@ Arguments (passed in via HTTP POST):
 * *cmd* : put
 * *target* : hash of the file
 * *content* : new contents of the file
+* *encoding* : character encoding at the time of saving (Text data will be sent by UTF-8)
 
 **`content` of file data other than text file is sent as string data of Data URI Scheme.**
 

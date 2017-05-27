@@ -488,31 +488,39 @@ Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2
 
 ### get
 
-Returns the context of a plain/text file (preview)
+Returns the context as String (As UTF-8)
 
 Arguments:
-* *cmd* : read
+* *cmd* : get
 * *current* : hash of the directory where the file is stored
 * *target* : hash of the file
+* *conv* : '1': auto detect encoding(Return `false` as content in response data when failed) | '0': auto detect encoding(Return { doconv: 'unknown' } as response data when failed) | 'Original Character encoding': Original character encoding as specified by the user
 
 Response: 
 
-* *content* - text file contents (raw string)
+* *content* - file contents (UTF-8 String or Data URI Scheme String)
+* *encoding* - Detected original character encoding (Require when converting from encoding other than UTF-8)
+
+**For files other than text files, `content` must be returned as string data of Data URI Scheme.**
 
 <pre><code class="javascript">
 {
-    "content": "Hello world!" // (String) contents of the text file 
+    "content": "Hello world!" // contents of the file 
 }
 </code></pre>
+
+
 
 ### put
 
 Stores text in a file.
 
 Arguments (passed in via HTTP POST):
-* *cmd* : edit
+* *cmd* : put
 * *target* : hash of the file
 * *content* : new contents of the file
+
+**`content` of file data other than text file is sent as string data of Data URI Scheme.**
 
 Response:
 An array of successfully uploaded files if success, an error otherwise.

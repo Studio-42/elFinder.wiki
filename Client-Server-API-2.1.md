@@ -496,13 +496,14 @@ Arguments:
 * *target* : hash of the file
 * *conv* : instructions for character encoding conversion of the text file
     * *1* : auto detect encoding(Return `false` as content in response data when failed)
-    * *0* : auto detect encoding(Return { doconv: 'unknown' } as response data when failed)
+    * *0* : auto detect encoding(Return `{ "doconv" : "unknown" }` as response data when failed)
     * *Original Character encoding* : original character encoding as specified by the user
 
 Response: 
 
-* *content* - file contents (UTF-8 String or Data URI Scheme String)
-* *encoding* - Detected original character encoding (Require when converting from encoding other than UTF-8)
+* *content* - file contents (UTF-8 String or Data URI Scheme String) or `false`
+* *encoding* - (Optional) Detected original character encoding (Require when converting from encoding other than UTF-8)
+* *doconv* - (Optional) `"doconv":"unknown"` is returned to ask the user for the original encoding if automatic conversion to UTF-8 is not possible when requested with `conv = 0`.
 
 **For files other than text files, `content` must be returned as string data of Data URI Scheme.**
 

@@ -488,7 +488,7 @@ Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2
 
 ### get
 
-Returns the context as String (As UTF-8)
+Returns the content as String (As UTF-8)
 
 Arguments:
 * *cmd* : get

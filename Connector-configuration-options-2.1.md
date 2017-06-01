@@ -264,7 +264,7 @@ See more options below
 * [i18nFolderName](#i18nFolderName) - Enable i18n folder name
 * [mimeDetect](#mimeDetect) - Method to detect files mimetypes  
 * [mimefile](#mimefile) - Path to alternative mime types file  
-* [mimeMap](#mimeMap) - MIME type normalize map  
+* [additionalMimeMap](#additionalMimeMap) - Additional MIME type normalize map  
 * [dispInlineRegex](#dispInlineRegex) - MIME regex of send HTTP header "Content-Disposition: inline"  
 * [imgLib](#imgLib) - Image manipulations library  
 * [tmbPath](#tmbPath) - Directory for thumbnails  
@@ -457,12 +457,20 @@ Path to alternative mime types file. Only used when `mimeDetect` set to `interna
 **Default value:** `''`
 
 
-<a name="mimeMap"></a>
-## mimeMap
-Mime type normalization map
+<a name="additionalMimeMap"></a>
+## additionalMimeMap
+Additional Mime type normalization map
+
+**Example**
+```php
+array(
+    'tpl:application/vnd.groove-tool-template' => 'text/plain' // '[ext]:[Detected MIME Type]' => '[Normalized MIME Type]'
+)
+```
 
 **Data type:** array  
-**Default value:** `array('md:application/x-genesis-rom' => 'text/x-markdown', 'md:text/plain' => 'text/x-markdown', 'markdown:text/plain' => 'text/x-markdown', 'css:text/x-asm' => 'text/css')`
+**Default value:** `array()`
+
 
 
 <a name="dispInlineRegex"></a>

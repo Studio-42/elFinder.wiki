@@ -35,6 +35,7 @@ where `files` or `media` is name of your volume root folder.
 * [useBrowserHistory](#useBrowserHistory) - Use browser native history with supported browsers
 * [onlyMimes](#onlyMimes) - Display only certain files based on their mime type  
 * [validName](#validName) - Used to validate file names  
+* [startPathHash](#startPathHash) - Hash of default directory path to open
 * [defaultView](#defaultView) - Default view mode  
 * [sortType](#sortType) - Default sort type
 * [sortOrder](#sortOrder) - Default sort order
@@ -168,6 +169,25 @@ Used to validate file names. By default, no empty names or '..' allowed.
 // disable names with spaces
 validName: /^[^\s]$/
 ```
+
+
+<a name="startPathHash"></a>
+## startPathHash
+Hash of default directory path to open.
+
+NOTE: This setting will be disabled if the target folder is specified in location.hash.
+
+If you want to find the hash in Javascript can be obtained with the following code. (In the case of a standard hashing method)
+```javascript
+var volumeId = 'l1_'; // volume id
+var path = 'path/to/target'; // without root path
+//var path = 'path\\to\\target'; // use \ on windows server
+var hash = volumeId + btoa(path).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '.').rep
+```
+
+**Data type:** string  
+**Default value:** `''`  
+
 
 <a name="defaultView"></a>
 ## defaultView

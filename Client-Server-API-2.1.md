@@ -525,7 +525,7 @@ Arguments (passed in via HTTP POST):
 * *content* : new contents of the file
 * *encoding* : character encoding at the time of saving (Text data will be sent by UTF-8)
 
-**`content` of file data other than text file is sent as string data of Data URI Scheme.**
+**`content` of file data other than text file is sent as string data of Data URI Scheme or URL of new contents.**
 
 Response:
 An array of successfully uploaded files if success, an error otherwise.

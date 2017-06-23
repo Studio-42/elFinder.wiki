@@ -517,15 +517,15 @@ Response:
 
 ### put
 
-Stores text in a file.
+Stores contents data in a file.
 
 Arguments (passed in via HTTP POST):
 * *cmd* : put
 * *target* : hash of the file
 * *content* : new contents of the file
-* *encoding* : character encoding at the time of saving (Text data will be sent by UTF-8)
+* *encoding* : character encoding at the time of saving (Text data will be sent by UTF-8) or "scheme" for URL of contents or Data URI scheme
 
-**`content` of file data other than text file is sent as string data of Data URI Scheme or URL of new contents.**
+**`content` of file data other than text file is sent as string data of Data URI Scheme or URL of new contents with param `encoding=scheme`.**
 
 Response:
 An array of successfully uploaded files if success, an error otherwise.

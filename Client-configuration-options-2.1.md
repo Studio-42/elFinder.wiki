@@ -8,6 +8,24 @@ var options = {
 $('#elfinder').elfinder(options);
 ```
 
+**With RequireJS (main.default.js)**, define the `elFinderConfig` object. For example,
+
+```javascript
+define('elFinderConfig', {
+    // elFinder options (REQUIRED)
+    // Documentation for client options:
+    // https://github.com/Studio-42/elFinder/wiki/Client-configuration-options
+    defaultOpts : {
+        url  : 'php/connector.php',
+        lang : 'en'
+    },
+    managers : {
+        // 'DOM Element ID': { /* elFinder options of this DOM Element */ }
+        'elfinder': {}
+    }
+});
+```
+
 **Note:** This page is in progress and as such will not list everything. For more options and further documentation, see inside the [`js/elFinder.options.js`](https://github.com/Studio-42/elFinder/blob/master/js/elFinder.options.js) file.
 
 ## Localization

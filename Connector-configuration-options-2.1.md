@@ -691,8 +691,8 @@ function validName($name) {
 Function or class instance method to control files permissions. This works similar to `bind` option
 
 **Data type:** callable(string|array)|null  
-**Default value:** `null`
-**Simple example:**
+**Default value:** `null`  
+**Simple example:**  
 ```php
 /**
  * Simple function to demonstrate how to control file access using "accessControl" callback.

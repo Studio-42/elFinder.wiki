@@ -126,7 +126,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[file|Client-Server-API-2.1#wiki-file]]** - output file contents to the browser (download/preview)
 * **[[tree|Client-Server-API-2.1#wiki-tree]]**  - return child directories
 * **[[parents|Client-Server-API-2.1#wiki-parents]]** - return parent directories and its subdirectory childs
-* **[[ls|Client-Server-API-2.1#wiki-ls]]** - list files in directory
+* **[[ls|Client-Server-API-2.1#wiki-ls]]** - list of items name in directory
 * **[[tmb|Client-Server-API-2.1#wiki-tmb]]** - create thumbnails for selected files
 * **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size
 * **[[dim|Client-Server-API-2.1#wiki-dim]]** - return image dimensions
@@ -312,14 +312,24 @@ This way, client-side component will render the following reloaded hierarchy
 
 ### ls
 
-Return a list of file names in the target directory.
+Return a list of item names in the target directory.
 arguments:
 * *cmd* : ls
 * *target* : hash of directory,
-* *intersect[]* : An array of the file names for presence check.
+* *intersect[]* : An array of the item names for presence check.
 
 Response: 
-* *list* : (Array) file names list. Return only duplicate files if the *intersect[]* is specified.
+* *list* : (Object) item names list with hash as key. Return only duplicate files if the *intersect[]* is specified.
+
+```javascript
+{
+    "list": {
+        "l1_Zm9sZGVy": "folder", 
+        "l1_aW1hZ2UuanBn": "image.jpg", 
+        "l1_dGV4dC50eHQ": "text.txt"
+    }
+}
+```
 
 
 ### mkdir

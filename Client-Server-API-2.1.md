@@ -146,7 +146,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
 * **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
 * **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
-* **[[zipdl|Client-Server-API-2.1#wiki-zipdl]]** - download multiple items by archive
+* **[[zipdl|Client-Server-API-2.1#wiki-zipdl]]** - download multiple items by archive (API >= 2.1012)
 * **[[callback|Client-Server-API-2.1#wiki-callback]]** - Output callback result
 * **[[chmod|Client-Server-API-2.1#wiki-chmod]]** - chmod items
 
@@ -162,7 +162,7 @@ Arguments:
 * **tree** : (true|false), optional. If true, response must contain the top-level object of other volumes.
 
 Response:
-* **api** : (Number) The version number of the protocol, must be >= 2.1, ATTENTION - return api ONLY for init request!
+* **api** : (Float) The version number of the protocol, must be >= 2.1, ATTENTION - return api ONLY for init request!
 * **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
 * **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the root folder objects of other volumes. The order of files is not important.
 [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
@@ -683,7 +683,7 @@ Arguments:
 * *alias* : mount point name. For future usage. Now not used on client side.
 * *options* : additional options for driver. For future usage. Now not used on client side.
 
-### zipdl
+### zipdl (API >= 2.1012)
 
 #### 1st request to make temporary archive file on server side
 Arguments:

@@ -146,7 +146,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
 * **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
 * **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
-* **[[zipdl|Client-Server-API-2.1#wiki-zipdl]]** - download multiple items by archive (API >= 2.1012)
+* **[[zipdl|Client-Server-API-2.1#wiki-zipdl-api--21012]]** - download multiple items by archive (API >= 2.1012)
 * **[[callback|Client-Server-API-2.1#wiki-callback]]** - Output callback result
 * **[[chmod|Client-Server-API-2.1#wiki-chmod]]** - chmod items
 

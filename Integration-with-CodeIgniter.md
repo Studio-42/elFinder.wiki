@@ -3,7 +3,7 @@ _This document was written for CI 3._
 1. Install elFinder via composer `composer require Studio-42/elFinder` on /application (Or your location)
 1. Make sure CodeIgniter config `$config['composer_autoload'] = TRUE;`
 1. Create a new file in the controllers directory with the name Elfinder_lib.php. I added __lib _in order to avoid conflict with elfinder’s classes. 
-1. Treat Elfinder_lib.php as an ordinary CI library and add the following code inside:
+1. Treat Elfinder_lib.php as an ordinary CI library and add the following code inside:  
 ```php
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
@@ -49,7 +49,7 @@ class Elfinder_lib extends CI_Controller {
 }
 ```
 1. Replace `yourfilespath` with the name of your files folder.
-1. Create a new file in the views directory with the name elfinder.php.
+1. Create a new file in the views directory with the name elfinder.php.  
 ```html
 <!DOCTYPE html>
 <html>

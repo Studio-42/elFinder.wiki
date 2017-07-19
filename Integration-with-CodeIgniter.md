@@ -51,7 +51,7 @@ class Elfinder_lib extends CI_Controller {
 ```
 1. Replace `yourfilespath` with the name of your files folder.
 1. Create a new file in the views directory with the name elfinder.php.
-```php
+```html
 <!DOCTYPE html>
 <html>
     <head>

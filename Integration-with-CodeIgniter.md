@@ -4,7 +4,6 @@ _This document was written for CI 3._
 1. Make sure CodeIgniter config `$config['composer_autoload'] = TRUE;`
 1. Create a new file in the controllers directory with the name Elfinder_lib.php. I added __lib _in order to avoid conflict with elfinder’s classes. 
 1. Treat Elfinder_lib.php as an ordinary CI library and add the following code inside:
-
 ```php
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');

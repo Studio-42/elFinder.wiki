@@ -1,3 +1,7 @@
+## Create a copy of the default html page
+Copy `elfinder.html` to `elfinder-cke.html`.
+This way the changes that you will make to this file (as described below) will not be overwritten when you upgrade elFinder in the future.
+
 ## Configure CKEditor to use the elFinder file manager
 
 You must tell CKEditor where the file manager is.
@@ -6,7 +10,7 @@ You must tell CKEditor where the file manager is.
 
 ```javascript
 CKEDITOR.replace( 'editor1', {
-    filebrowserBrowseUrl : 'path/to/editor/file', // eg. 'includes/elFinder/elfinder.html'
+    filebrowserBrowseUrl : 'path/to/editor/file', // eg. 'includes/elFinder/elfinder-cke.html'
     uiColor : '#9AB8F3'
 });
 ```
@@ -19,14 +23,14 @@ CKEDITOR.editorConfig = function( config )
     // Define changes to default configuration here. For example:
     // config.language = 'fr';
     // config.uiColor = '#AADC6E';
-    config.filebrowserBrowseUrl = 'includes/elFinder/elfinder.html';
+    config.filebrowserBrowseUrl = 'path/to/editor/file'; // eg. 'includes/elFinder/elfinder-cke.html'
 };
 ```
 
 
 ## Update the elFinder page being called by CKEditor
 
-Copy `main.default.js` to `main.cke.js` And edit a part `opts = {...},`. Or download [main.cke.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.cke.js).
+Copy `main.default.js` to `main.cke.js` And replace `opts = {...},` with the code below. Or download [main.cke.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.cke.js).
 
 ```javascript
 opts = {
@@ -44,7 +48,7 @@ opts = {
 },
 ```
 
-Edit `elfinder.html` a part `main.default.cke.js` to `main.cke.js`
+Edit `elfinder-cke.html` and change `main.default.js` to `main.cke.js`
 
 ```html
 <script data-main="./main.cke.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>

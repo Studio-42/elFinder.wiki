@@ -1,5 +1,7 @@
 ## Create a copy of the default html page
+
 Copy `elfinder.html` to `elfinder-cke.html`.
+<br>
 This way the changes that you will make to this file (as described below) will not be overwritten when you upgrade elFinder in the future.
 
 ## Configure CKEditor to use the elFinder file manager

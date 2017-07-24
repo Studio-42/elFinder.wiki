@@ -26,7 +26,7 @@ CKEDITOR.editorConfig = function( config )
 
 ## Update the elFinder page being called by CKEditor
 
-Copy `main.default.js` to `main.cke.js` And edit a part `opts = {...},`. Or dounload [main.cke.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.cke.js).
+Copy `main.default.js` to `main.cke.js` And edit a part `opts = {...},`. Or download [main.cke.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.cke.js).
 
 ```javascript
 opts = {

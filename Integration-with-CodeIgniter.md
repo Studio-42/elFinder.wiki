@@ -197,9 +197,9 @@ class Elfinder_lib extends CI_Controller {
                         require(
                             [
                                 'elfinder'
-                                , void 0 // , 'extras/editors.default'       // load text, image editors but currently missing on cdnjs.com
+                                , 'extras/editors.default'       // load text, image editors
                                 , 'elFinderConfig'
-                            //  , 'extras/quicklook.googledocs'              // optional preview for GoogleApps contents on the GoogleDrive volume
+                            //  , 'extras/quicklook.googledocs'  // optional preview for GoogleApps contents on the GoogleDrive volume
                             ],
                             start,
                             function(error) {

@@ -29,7 +29,7 @@ where `files` or `media` is name of your volume root folder.
 * [lang](#wiki-lang) - The interface lang to use  
 * [customData](#wiki-customData) - Data to append to all requests and to upload files  
 * [cssClass](#wiki-cssClass) - Additional css class for filemanager node  
-* [rememberLastDir](#wiki-rememberLastDir) - Remeber last opened dir to open it after reload or in next session
+* [rememberLastDir](#wiki-rememberLastDir) - Remember last opened dir to open it after reload or in next session
 * [useBrowserHistory](#wiki-useBrowserHistory) - Use browser native history with supported browsers
 * [onlyMimes](#wiki-onlyMimes) - Display only certain files based on their mime type  
 * [validName](#wiki-validName) - Used to validate file names  

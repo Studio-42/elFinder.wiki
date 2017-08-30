@@ -101,7 +101,7 @@ Additional css class for filemanager node. This will be applied to the main file
 
 <a name="rememberLastDir"></a>
 ## rememberLastDir
-Remeber last opened dir to open it after reload or in next session. This is stored in browser cookie.
+Remember last opened dir to open it after reload or in next session. This is stored in browser cookie.
 
 
 **Data type:** boolean  

@@ -143,7 +143,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                             uploadButton = dialogDefinition.contents[i].get('upload');
                             submitButton = dialogDefinition.contents[i].get('uploadButton');
                         } catch(e) {
-                            browseButton = uploadButton = null;
+                            browseButton = uploadButton = submitButton = null;
                         }
 
                         if (browseButton !== null) {

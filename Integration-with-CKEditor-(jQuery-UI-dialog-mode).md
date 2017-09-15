@@ -67,11 +67,11 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                 var elfNode, elfInsrance, dialogName,
                     elfUrl = './php/connector.minimal.php', // Your connector's URL
                     elfDirHashMap = { // Dialog name / elFinder holder hash Map
-                        image : 'l3_Q0tFX0ltZ3M', // for example to demo's 3st LocalFileVolume : `/CKE_Imgs`
+                        image : '',
                         flash : '',
                         files : '',
                         link  : '',
-                        fb    : 'l2_Lw' // Fall back target : `/`
+                        fb    : 'l1_Lw' // Fall back target : `/`
                     },
                     imgShowMaxSize = 400, // Max image size(px) to show
                     customData = {},
@@ -268,7 +268,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         e.stop();
                         xhr.open('POST', fileLoader.uploadUrl, true);
                         formData.append('cmd', 'upload');
-                        formData.append('target', elfDirHashMap.image);
+                        formData.append('target', elfDirHashMap['image']? elfDirHashMap['image'] : elfDirHashMap['fb']);
                         formData.append('upload[]', fileLoader.file, fileLoader.fileName);
                         xhr.send(formData);
                     }, null, null, 4);

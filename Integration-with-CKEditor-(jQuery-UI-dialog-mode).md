@@ -138,9 +138,13 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         browseButton, uploadButton, submitButton, inputId;
                     
                     for (var i = 0; i < tabCount; i++) {
-                        browseButton = dialogDefinition.contents[i].get('browse');
-                        uploadButton = dialogDefinition.contents[i].get('upload');
-                        submitButton = dialogDefinition.contents[i].get('uploadButton');
+                        try {
+                            browseButton = dialogDefinition.contents[i].get('browse');
+                            uploadButton = dialogDefinition.contents[i].get('upload');
+                            submitButton = dialogDefinition.contents[i].get('uploadButton');
+                        } catch(e) {
+                            browseButton = uploadButton = null;
+                        }
 
                         if (browseButton !== null) {
                             browseButton.hidden = false;
@@ -268,7 +272,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         e.stop();
                         xhr.open('POST', fileLoader.uploadUrl, true);
                         formData.append('cmd', 'upload');
-                        formData.append('target', elfDirHashMap['image']? elfDirHashMap['image'] : elfDirHashMap['fb']);
+                        formData.append('target', elfDirHashMap.image);
                         formData.append('upload[]', fileLoader.file, fileLoader.fileName);
                         xhr.send(formData);
                     }, null, null, 4);

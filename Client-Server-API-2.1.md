@@ -576,7 +576,9 @@ Response:
 Return a list of files and folders list, that match the search string.
 arguments:
 * *cmd* : search
-* *q* : search string,
+* *q* : search string
+* *target* : search target hash (optional)
+* *mimes* : Array of search target MIME-type (optional)
 
 Response: 
 * **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 

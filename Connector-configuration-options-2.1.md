@@ -66,7 +66,13 @@ Temp directory path for Upload. Default uses `sys_get_temp_dir()`
 Temp directory path for temporally working files. Default uses `./.tmp` if it writable.
 
 **Data type:** string 
-**Default value:** `'./.tmp'` or `''`
+**Default value:** `'./.tmp'` or `sys_get_temp_dir()`
+
+## connectionFlagsPath  (>=2.1.29)
+Connection flag files path that connection check of current request. A file is created every time an access is made to this location and it is deleted at the end of the request. It is recommended to specify RAM disk such as "/dev/shm".
+
+**Data type:** string 
+**Default value:** `commonTempPath` or `''`
 
 ## maxArcFilesSize (>=2.1.7)
 Max allowed archive files size (0 - no limit)

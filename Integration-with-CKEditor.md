@@ -36,13 +36,13 @@ Copy `main.default.js` to `main.cke.js` And replace `opts = {...},` with the cod
 
 ```javascript
 opts = {
-    getFileCallback : function(file) {
+    getFileCallback : function(file, fm) {
         window.opener.CKEDITOR.tools.callFunction((function() {
             var reParam = new RegExp('(?:[\?&]|&amp;)CKEditorFuncNum=([^&]+)', 'i') ;
             var match = window.location.search.match(reParam) ;
             return (match && match.length > 1) ? match[1] : '' ;
         })(), file.url);
-        elf.destroy();
+        fm.destroy();
         window.close();
     },
     url : 'php/connector.minimal.php', // connector URL (REQUIRED)

@@ -128,7 +128,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[parents|Client-Server-API-2.1#wiki-parents]]** - return parent directories and its subdirectory childs
 * **[[ls|Client-Server-API-2.1#wiki-ls]]** - list of items name in directory
 * **[[tmb|Client-Server-API-2.1#wiki-tmb]]** - create thumbnails for selected files
-* **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size
+* **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size infomation
 * **[[dim|Client-Server-API-2.1#wiki-dim]]** - return image dimensions
 * **[[mkdir|Client-Server-API-2.1#wiki-mkdir]]** - create directory
 * **[[mkfile|Client-Server-API-2.1#wiki-mkfile]]** - create text file
@@ -625,6 +625,28 @@ Arguments:
 
 Response:
 * *size*: The total size for all the supplied targets.
+* *fileCnt*: The total counts of the file for all the supplied targets. (Optional to elFinder >= 2.1.25)
+* *dirCnt*: The total counts of the directory for all the supplied targets. (Optional to elFinder >= 2.1.25)
+* *sizes*: An object of each target size infomation. (Optional to elFinder >= 2.1.30)
+```json
+{
+    "dirCnt": 2,
+    "fileCnt": 2,
+    "size": 10681,
+    "sizes": {
+        "l1_QWRkb24vanM": {
+            "dirCnt": 1,
+            "fileCnt": 1,
+            "size": 5723
+        }, 
+        "l1_QWRkb24vcGhw": {
+            "dirCnt": 1, 
+            "fileCnt": 1, 
+            "size": 4958
+        }
+    }
+}
+```
 
 
 ### dim

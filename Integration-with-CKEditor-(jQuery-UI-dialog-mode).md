@@ -266,13 +266,14 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                     
                     // Setup the procedure when send DnD image upload data to elFinder's connector
                     cke.on('fileUploadRequest', function(e){
-                        var fileLoader = e.data.fileLoader,
+                        var target = elfDirHashMap[dialogName]? elfDirHashMap[dialogName] : elfDirHashMap['fb'],
+                            fileLoader = e.data.fileLoader,
                             xhr = fileLoader.xhr,
                             formData = new FormData();
                         e.stop();
                         xhr.open('POST', fileLoader.uploadUrl, true);
                         formData.append('cmd', 'upload');
-                        formData.append('target', elfDirHashMap.image);
+                        formData.append('target', target);
                         formData.append('upload[]', fileLoader.file, fileLoader.fileName);
                         xhr.send(formData);
                     }, null, null, 4);

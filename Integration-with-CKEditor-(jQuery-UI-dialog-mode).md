@@ -35,6 +35,13 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
  * Rename "main.default.js" to "main.js" and edit it if you need configure elFInder options or any things. And use that in elfinder.html.
  * e.g. `<script data-main="./main.js" src="./require.js"></script>`
  **/
+"use strict";
+/**
+ * elFinder client options and main script for RequireJS
+ *
+ * Rename "main.default.js" to "main.js" and edit it if you need configure elFInder options or any things. And use that in elfinder.html.
+ * e.g. `<script data-main="./main.js" src="./require.js"></script>`
+ **/
 (function(){
     var // jQuery and jQueryUI version
         jqver = '3.2.1',
@@ -106,6 +113,8 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                             urlObj = 'src';
                         } else if (dialogName == 'files' || dialogName == 'link') {
                             urlObj = 'url';
+                        } else if (dialogName == 'image2') {
+                            urlObj = 'src';
                         } else {
                             return;
                         }
@@ -122,6 +131,12 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                 dialog.preview.$.style.height = size.height+'px';
                                 dialog.setValueOf('Link', 'txtUrl', url);
                                 dialog.setValueOf('Link', 'cmbTarget', '_blank');
+                            });
+                        } else if (dialogName == 'image2' && tabName == 'info') {
+                            dialog.setValueOf(tabName, 'alt', file.name + ' (' + elfInsrance.formatSize(file.size) + ')');
+                            setShowImgSize(url, function(size) {
+                                dialog.setValueOf('info', 'width', size.width);
+                                dialog.setValueOf('info', 'height', size.height);
                             });
                         } else if (dialogName == 'files' || dialogName == 'link') {
                             try {
@@ -143,13 +158,16 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                             uploadButton = dialogDefinition.contents[i].get('upload');
                             submitButton = dialogDefinition.contents[i].get('uploadButton');
                         } catch(e) {
-                            browseButton = uploadButton = submitButton = null;
+                            browseButton = uploadButton = null;
                         }
 
                         if (browseButton !== null) {
                             browseButton.hidden = false;
                             browseButton.onClick = function (dialog, i) {
                                 dialogName = CKEDITOR.dialog.getCurrent()._.name;
+                                if (dialogName === 'image2') {
+                                    dialogName = 'image';
+                                }
                                 if (elfNode) {
                                     if (elfDirHashMap[dialogName] && elfDirHashMap[dialogName] != elfInsrance.cwd().hash) {
                                         elfInsrance.request({
@@ -172,6 +190,9 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                             // upload a file to elFinder connector
                             submitButton.onClick = function(e) {
                                 dialogName = CKEDITOR.dialog.getCurrent()._.name;
+                                if (dialogName === 'image2') {
+                                    dialogName = 'image';
+                                }
                                 var target = elfDirHashMap[dialogName]? elfDirHashMap[dialogName] : elfDirHashMap['fb'],
                                     name = $('#'+inputId),
                                     input = name.find('iframe').contents().find('form').find('input:file'),
@@ -266,14 +287,13 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                     
                     // Setup the procedure when send DnD image upload data to elFinder's connector
                     cke.on('fileUploadRequest', function(e){
-                        var target = elfDirHashMap[dialogName]? elfDirHashMap[dialogName] : elfDirHashMap['fb'],
-                            fileLoader = e.data.fileLoader,
+                        var fileLoader = e.data.fileLoader,
                             xhr = fileLoader.xhr,
                             formData = new FormData();
                         e.stop();
                         xhr.open('POST', fileLoader.uploadUrl, true);
                         formData.append('cmd', 'upload');
-                        formData.append('target', target);
+                        formData.append('target', elfDirHashMap.image);
                         formData.append('upload[]', fileLoader.file, fileLoader.fileName);
                         xhr.send(formData);
                     }, null, null, 4);
@@ -305,7 +325,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                 // setup CKEditor
                 CKEDITOR.replace('mytextarea', {
                     filebrowserBrowseUrl: '#',
-                    extraPlugins: 'uploadimage',
+                    extraPlugins: 'uploadimage,image2',
                     filebrowserUploadUrl: './php/connector.minimal.php',
                     imageUploadUrl: './php/connector.minimal.php'
                 });

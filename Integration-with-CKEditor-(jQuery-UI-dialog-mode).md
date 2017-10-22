@@ -35,13 +35,6 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
  * Rename "main.default.js" to "main.js" and edit it if you need configure elFInder options or any things. And use that in elfinder.html.
  * e.g. `<script data-main="./main.js" src="./require.js"></script>`
  **/
-"use strict";
-/**
- * elFinder client options and main script for RequireJS
- *
- * Rename "main.default.js" to "main.js" and edit it if you need configure elFInder options or any things. And use that in elfinder.html.
- * e.g. `<script data-main="./main.js" src="./require.js"></script>`
- **/
 (function(){
     var // jQuery and jQueryUI version
         jqver = '3.2.1',
@@ -135,8 +128,10 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         } else if (dialogName == 'image2' && tabName == 'info') {
                             dialog.setValueOf(tabName, 'alt', file.name + ' (' + elfInsrance.formatSize(file.size) + ')');
                             setShowImgSize(url, function(size) {
-                                dialog.setValueOf('info', 'width', size.width);
-                                dialog.setValueOf('info', 'height', size.height);
+                                setTimeout(function() {
+                                    dialog.setValueOf('info', 'width', size.width);
+                                    dialog.setValueOf('info', 'height', size.height);
+                                }, 100);
                             });
                         } else if (dialogName == 'files' || dialogName == 'link') {
                             try {

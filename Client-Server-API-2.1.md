@@ -657,9 +657,11 @@ Arguments:
 
 * *cmd* : dim
 * *target* : hash path of the node
+* *substitute* : pixel that requests substitute image (optional) - elFinder >= 2.1.30
 
 Response:
 * *dim*: The dimensions of the media in the format {width}x{height} (e.g. "640x480").
+* *url*: The URL of requested substitute image. (optional)
 
 
 ### resize

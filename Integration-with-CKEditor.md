@@ -32,28 +32,32 @@ CKEDITOR.editorConfig = function( config )
 
 ## Update the elFinder page being called by CKEditor
 
-Copy `main.default.js` to `main.cke.js` And replace `opts = {...},` with the code below. Or download [main.cke.js](https://hypweb.net/elFinder-nightly/demo/Demo/Downloads/Example/main.cke.js).
+Edit `elfinder-cke.html` to set elfinder node option for the CKEditor.
 
 ```javascript
-opts = {
-    getFileCallback : function(file, fm) {
-        window.opener.CKEDITOR.tools.callFunction((function() {
-            var reParam = new RegExp('(?:[\?&]|&amp;)CKEditorFuncNum=([^&]+)', 'i') ;
-            var match = window.location.search.match(reParam) ;
-            return (match && match.length > 1) ? match[1] : '' ;
-        })(), file.url);
-        fm.destroy();
-        window.close();
-    },
-    url : 'php/connector.minimal.php', // connector URL (REQUIRED)
-    lang: lang                         // auto detected language (optional)
-},
+managers : {
+    // 'DOM Element ID': { /* elFinder options of this DOM Element */ }
+    'elfinder': {}
+}
 ```
-
-Edit `elfinder-cke.html` and change `main.default.js` to `main.cke.js`
-
-```html
-<script data-main="./main.cke.js" src="//cdnjs.cloudflare.com/ajax/libs/require.js/2.3.2/require.min.js"></script>
+to
+```javascript
+managers : {
+    // 'DOM Element ID': { /* elFinder options of this DOM Element */ }
+    'elfinder': {
+        getFileCallback : function(file, fm) {
+            window.opener.CKEDITOR.tools.callFunction((function() {
+                var reParam = new RegExp('(?:[\?&]|&amp;)CKEditorFuncNum=([^&]+)', 'i') ;
+                var match = window.location.search.match(reParam) ;
+                return (match && match.length > 1) ? match[1] : '' ;
+            })(), file.url);
+            fm.destroy();
+            window.close();
+        }
+        , height : '100%'   // optional
+        , resizable : false // optional
+    }
+}
 ```
 
 > Code Variations

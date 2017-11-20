@@ -122,426 +122,38 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **[[open|Client-Server-API-2.1#wiki-open]]** - open directory and initializes data when no directory is defined (first iteration)
-* **[[file|Client-Server-API-2.1#wiki-file]]** - output file contents to the browser (download/preview)
-* **[[tree|Client-Server-API-2.1#wiki-tree]]**  - return child directories
-* **[[parents|Client-Server-API-2.1#wiki-parents]]** - return parent directories and its subdirectory childs
-* **[[ls|Client-Server-API-2.1#wiki-ls]]** - list of items name in directory
-* **[[tmb|Client-Server-API-2.1#wiki-tmb]]** - create thumbnails for selected files
-* **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size infomation
-* **[[dim|Client-Server-API-2.1#wiki-dim]]** - return image dimensions
-* **[[mkdir|Client-Server-API-2.1#wiki-mkdir]]** - create directory
-* **[[mkfile|Client-Server-API-2.1#wiki-mkfile]]** - create text file
-* **[[rm|Client-Server-API-2.1#wiki-rm]]** - delete files/directories
-* **[[rename|Client-Server-API-2.1#wiki-rename]]** - rename file
-* **[[duplicate|Client-Server-API-2.1#wiki-duplicate]]** - create copy of file
-* **[[paste|Client-Server-API-2.1#wiki-paste]]** - copy or move files
-* **[[upload|Client-Server-API-2.1#wiki-upload]]** - upload file
-* **[[get|Client-Server-API-2.1#wiki-get]]** - output plain/text file contents (preview)
-* **[[put|Client-Server-API-2.1#wiki-put]]** - save text file content
 * **[[archive|Client-Server-API-2.1#wiki-archive]]** - create archive
-* **[[extract|Client-Server-API-2.1#wiki-extract]]** - extract archive
-* **[[search|Client-Server-API-2.1#wiki-search]]** - search for files
-* **[[info|Client-Server-API-2.1#wiki-info]]**  - return info for files. (used by client "places" ui)
-* **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
-* **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
-* **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
-* **[[zipdl|Client-Server-API-2.1#wiki-zipdl-api--21012]]** - download multiple items by archive (API >= 2.1012)
 * **[[callback|Client-Server-API-2.1#wiki-callback]]** - Output callback result
 * **[[chmod|Client-Server-API-2.1#wiki-chmod]]** - chmod items
+* **[[dim|Client-Server-API-2.1#wiki-dim]]** - return image dimensions
+* **[[duplicate|Client-Server-API-2.1#wiki-duplicate]]** - create copy of file
+* **[[editor|Client-Server-API-2.1#wiki-editor]]** - gateway to editor plugin (API >= 2.1030)
+* **[[extract|Client-Server-API-2.1#wiki-extract]]** - extract archive
+* **[[file|Client-Server-API-2.1#wiki-file]]** - output file contents to the browser (download/preview)
+* **[[get|Client-Server-API-2.1#wiki-get]]** - output plain/text file contents (preview)
+* **[[info|Client-Server-API-2.1#wiki-info]]**  - return info for files. (used by client "places" ui)
+* **[[ls|Client-Server-API-2.1#wiki-ls]]** - list of items name in directory
+* **[[mkdir|Client-Server-API-2.1#wiki-mkdir]]** - create directory
+* **[[mkfile|Client-Server-API-2.1#wiki-mkfile]]** - create text file
+* **[[netmount|Client-Server-API-2.1#wiki-netmount]]** - mount network volume during user session. Only ftp now supported.
+* **[[open|Client-Server-API-2.1#wiki-open]]** - open directory and initializes data when no directory is defined (first iteration)
+* **[[parents|Client-Server-API-2.1#wiki-parents]]** - return parent directories and its subdirectory childs
+* **[[paste|Client-Server-API-2.1#wiki-paste]]** - copy or move files
+* **[[ping|Client-Server-API-2.1#wiki-ping]]** - ping to keep current session
+* **[[put|Client-Server-API-2.1#wiki-put]]** - save text file content
+* **[[rename|Client-Server-API-2.1#wiki-rename]]** - rename file
+* **[[resize|Client-Server-API-2.1#wiki-resize]]** - modify image file (resize/crop/rotate)
+* **[[rm|Client-Server-API-2.1#wiki-rm]]** - delete files/directories
+* **[[search|Client-Server-API-2.1#wiki-search]]** - search for files
+* **[[size|Client-Server-API-2.1#wiki-size]]** - return size for selected files or total folder(s) size infomation
+* **[[tmb|Client-Server-API-2.1#wiki-tmb]]** - create thumbnails for selected files
+* **[[tree|Client-Server-API-2.1#wiki-tree]]**  - return child directories
+* **[[upload|Client-Server-API-2.1#wiki-upload]]** - upload file
+* **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
+* **[[zipdl|Client-Server-API-2.1#wiki-zipdl-api--21012]]** - download multiple items by archive (API >= 2.1012)
+
 
 ## Command description
-
-### open
-
-Returns information about requested directory and its content, optionally can return directory tree as **files**, and **options** for the current volume.
-
-Arguments:
-* **init** : (true|false|not set), optional parameter. If **true** indicates that this request is an initialization request and its response must include the value **api** (number or string >= 2) and should include the **options** object, but will still work without it. Also, this option affects the processing of parameter **target** hash value. If **init == true** and **target** is not set or that directory doesn't exist, then the data connector must return the root directory of the default volume. Otherwise it must return error "File not found".
-* **target** : (string) Hash of directory to open. Required if **init == false** or **init** is not set
-* **tree** : (true|false), optional. If true, response must contain the top-level object of other volumes.
-
-Response:
-* **api** : (Float) The version number of the protocol, must be >= 2.1, ATTENTION - return api ONLY for init request!
-* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the root folder objects of other volumes. The order of files is not important.
-[[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
-* Optional
- * **uplMaxFile** : (Number) Allowed upload max number of file per request. For example 20 
- * **uplMaxSize** : (String) Allowed upload max size per request. For example "32M" 
- * **options** : (Object) Further information about the folder and its volume
- ```javascript
-{
-  options : {
-    "path"            : "files/folder42",                        // (String) Current folder path
-    "url"             : "http://localhost/elfinder/files/",      // (String) Current folder URL
-    "tmbURL"          : "http://localhost/elfinder/files/.tmb/", // (String) Thumbnails folder URL
-    "separator"       : "/",                                     // (String) Path separator for the current volume
-    "disabled"        : [],                                      // (Array)  List of commands not allowed (disabled) on this volume
-    "copyOverwrite"   : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when copy
-    "uploadOverwrite" : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when upload
-    "uploadMaxSize"   : 1073741824,                              // (Number) Upload max file size per file
-    "uploadMaxConn"   : 3,                                       // (Number) Maximum number of chunked upload connection. `-1` to disable chunked upload
-    "uploadMime": {                                              // (Object) MIME type checker for upload
-        "allow": [ "image", "text/plain" ],                      // (Array) Allowed MIME type
-        "deny": [ "all" ],                                       // (Array) Denied MIME type
-        "firstOrder": "deny"                                     // (String) First order to check ("deny" or "allow")
-    },
-    "dispInlineRegex" : "^(?:image|text/plain$)",                // (String) Regular expression of MIME types that can be displayed inline with the `file` command
-    "jpgQuality"      : 100,                                     // (Number) JPEG quality to image resize / crop / rotate (1-100)
-    "syncChkAsTs"     : 1,                                       // (Number) Whether or not to current volume can detect update by the time stamp of the directory
-    "syncMinMs"       : 30000,                                   // (Number) Minimum inteval Milliseconds for auto sync
-    "uiCmdMap"        : { "chmod" : "perm" },                    // (Object) Command conversion map for the current volume (e.g. chmod(ui) to perm(connector))
-    "i18nFolderName"  : 1,                                       // (Number) Is enabled i18n folder name that convert name to elFinderInstance.messages['folder_'+name]
-    "archivers"       : {                                        // (Object) Archive settings
-      "create"  : [
-        "application/zip",
-        "application/x-tar",
-        "application/x-gzip"
-      ],                                                   // (Array)  List of the mime type of archives which can be created
-      "extract" : [
-        "application/zip",
-        "application/x-tar",
-        "application/x-gzip"
-      ],                                                   // (Array)  List of the mime types that can be extracted / unpacked
-      "createext": {
-        "application/zip": "zip",
-        "application/x-tar": "tar", 
-        "application/x-gzip": "tgz"
-      }                                                    // (Object)  Map list of { MimeType: FileExtention }
-    }
-  }
-}
- ```
-
-* *debug* : (Object) Debug information, if you specify the corresponding connector option.
-
-```javascript
-{
-  "debug":{
-    "connector":"php",                     // (String) Connector type
-    "phpver"   : "5.3.6",                  // (String) php version
-    "time"     : 0.0749430656433,          // (Number) Execution time
-    "memory"   : "3348Kb / 2507Kb / 128M", // (String) Used / Free / Available Memory
-    "volumes"  : [                         // (Array)  Debugging by volume
-      {
-        "id"         : "l1_",              // (String) ID of the Volume
-        "driver"     : "localfilesystem",  // (String) Driver type (class name)
-        "mimeDetect" : "internal",         // (String) Method for determining mime type
-        "imgLib"     : "gd"                // (String) Library for working with images
-      }
-
-    ],
-    "mountErrors" : [                      // (Array) List of errors for not mounted volumes
-      0 : "Root folder has not read and write permissions."
-    ]
-  }
-}
-```
-
-### file
-
-Output file into browser. This command applies to download and preview actions.
-
-Arguments:
-* *cmd* : file
-* *target* : file's hash,
-* *download* : Send headers to force download file instead of opening it in the browser.
-
-
-May need to set Content-Disposition, Content-Location and Content-Transfer-Encoding.
-Content-Disposition should have 'inline' for preview action or 'attachments' for download.
-
-
-### tree
-
-Return folder's subfolders.
-
-Arguments:
-* *cmd* : tree
-* *target* : folder's hash
-
-Response: 
-* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
-
-### parents
-
-Returns all parent folders and their's first level (at  least) subfolders and own(target) stat. This command is invoked when a folder is reloaded or there is no data to display the tree of the target folder in the client. Data provided by 'parents' command should enable the correct drawing of tree hierarchy directories.
-
-Arguments:
-* *cmd* : parents
-* *target* : folder's hash
-* *until* : until to hash, getting `parents` is enough for that (elFinder >= 2.1.24)
-
-Response: 
-* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
-
-Example:
-
-With the present hierarchy
-<pre>
-/root1*
-  /dir1*
-    /dir11*
-      /dir111*            
-    /dir12*
-      /dir121
-  /dir2*
-    /dir22
-    /dir23
-      /dir231
-/root2
-</pre> 
-
-Should 'dir111' be reloaded, 'parents' data should return:
-* 'dir111' parent directories
-* for each parent directory, its subdirectories (no more depth is needed)
- 
-This way, client-side component will render the following reloaded hierarchy
-<pre>
-/root1
-  /dir1
-    /dir11
-      /dir111      
-    /dir12
-  /dir2
-/root2
-</pre>
-
-
-### ls
-
-Return a list of item names in the target directory.
-arguments:
-* *cmd* : ls
-* *target* : hash of directory,
-* *intersect[]* : An array of the item names for presence check.
-
-Response: 
-* *list* : (Object) item names list with hash as key. Return only duplicate files if the *intersect[]* is specified.
-
-```javascript
-{
-    "list": {
-        "l1_Zm9sZGVy": "folder", 
-        "l1_aW1hZ2UuanBn": "image.jpg", 
-        "l1_dGV4dC50eHQ": "text.txt"
-    }
-}
-```
-
-
-### mkdir
-
-Create a new directory.
-
-Arguments:
-* *cmd* : mkdir
-* *target* : hash of target directory,
-* *name* : New directory name
-* *dirs[]* : array of new directories path (requests at pre-flight of folder upload)
-
-Response: 
-* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* *hashes* : (Object) Object of the hash value as a key to the given path in the *dirs[]*
-
-### mkfile
-
-Create a new blank file.
-
-Arguments:
-* *cmd* : mkfile
-* *target* : hash of target directory,
-* *name* : New file name
-
-Response: 
-* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-
-
-### rename
-
-Renaming a directory/file
-
-Arguemnts:
-* *cmd* : rename
-* *target* : hash directory/file renaming
-* *name* : New name of the directory/file
-
-Response: 
-* *added* : (Array) array of file and directory objects renamed. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* *removed* : (Array) array of file and directory 'hashes' that were successfully remoevd
-
-### upload
-
-Process file upload requests.   Client may request the upload of multiple files at once.
-
-Arguments (HTTP POST):
-* *cmd* : upload
-* *target* : hash of the directory to upload
-* *upload[]* : array of multipart files to upload
-* *upload_path[]* : (optional) array of target directory hash, it has been a pair with *upload[]*. (specified at folder upload)
-* *mtime[]* : (optional) array of files UNIX time stamp, it has been a pair with *upload[]*.
-* *name[]* : (optional) array of files name for suggest, it has been a pair with *upload[]*.
-* *renames[]* : (optional) array of rename request filenames
-* *suffix* : (optional) rename suffix
-* *hashes[hash]* : (optional) array of hash: filename pairs
-* *overwrite* : (optional) Flag to overwrite or save another name. If "0" is specified and the same name file exists, the connector should save the upload file as a different name.
-
-Response:
-An array of successfully uploaded files if success, an error otherwise.
-
-* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-
-If the files could not be uploaded, also return *warning*.
-
-* *warning* : (Array) of error messages like a [[errors|Client-Server-API-2.1#wiki-error]]
-
-**Chunked uploads**
-
-*Chunking*
-Extra arguments:
-* *chunk* : chunk name "`filename.[NUMBER]_[TOTAL].part`"
-* *cid* : unique id of chunked uploading file
-* *range* : Bytes range of file "`Start byte,Chunk length,Total bytes`"
-
-Response:
-* *added* : (Array) empty array
-* *_chunkmerged* : (String) file name of server side.　**ONLY** when the upload of all the chunk file has been completed.
-* *_name* : (String) uploading file name. 　**ONLY** when the upload of all the chunk file has been completed.
-
-*Chunk merge request* (When receive `_chunkmerged`, `_name`)
-
-Extra arguments:
-* *upload[]* : Value of `_name`
-* *chunk* : Value of `_chunkmerged`
-
-Response:
-* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-
-
-### ping
-
-Utility command needed to fix a bug when uploading files from Safari.
-http://www.webmasterworld.com/macintosh_webmaster/3300569.htm
-
-Arguments:
-* *cmd* : ping
-
-Response: sends a blank response with the header @Connection: close@
-
-### paste
-
-Copies or moves a directory / files
-
-Arguments:
-* *cmd* : paste
-* *src* : hash of the directory from which the files will be copied / moved (the source)
-* *dst* : hash of the directory to which the files will be copied / moved (the destination)
-* *targets[]* : An array of hashes for the files to be copied / moved
-* *cut* : _1_ if the files are moved, missing if the files are copied
-* *renames[]* : Filename list of rename request
-* *suffix* : Suffixes during rename (default is "~")
-
-Response:
-
-If the copy / move is successful:
-
-* *added* : (Array) array of file and directory objects pasted. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
-
-``` javascript
-{
-    "added": [{
-        "mime": "text\/plain",
-        "ts": 1380910690,
-        "read": 1,
-        "write": 1,
-        "size": 51,
-        "hash": "l2_dW50aXRsZWQgZm9sZGVyL1JlYWQgVGhpcyBjb3B5IDEudHh0",
-        "name": "Read This copy 1.txt",
-        "phash": "l2_dW50aXRsZWQgZm9sZGVy"
-    }],
-    "removed": ["l2_UmVhZCBUaGlzIGNvcHkgMS50eHQ"]
-}
-```
-
-*Caution* 
-- If the file name of the rename list exists in the directory, The command should rename the file to "filename + suffix"
-- The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name. But the behavior of this command depends on some options on connector (if the user uses the default one). Please, take look the options:
-    - https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#copyoverwrite
-    - https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#copyjoin
-
-### rm
-
-Recursively removes files and directories.
-
-Arguments:
-* *cmd* : rm
-* *targets[]* : (Array) array of file and directory hashes to delete
-
-Response:
-* *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
-
-
-### duplicate
-
-Creates a copy of the directory / file.  Copy name is generated as follows:
-basedir_name_filecopy+serialnumber.extension (if any)
-
-Arguments:
-* *cmd* : duplicate
-* *current* : hash of the directory in which to create a duplicate
-* *target* : hash of the directory / file that is being duplicated
-
-Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of the duplicate.
-
-### get
-
-Returns the content as String (As UTF-8)
-
-Arguments:
-* *cmd* : get
-* *current* : hash of the directory where the file is stored
-* *target* : hash of the file
-* *conv* : instructions for character encoding conversion of the text file
-    * *1* : auto detect encoding(Return `false` as content in response data when failed)
-    * *0* : auto detect encoding(Return `{ "doconv" : "unknown" }` as response data when failed)
-    * *Original Character encoding* : original character encoding as specified by the user
-
-Response: 
-
-* *content* - file contents (UTF-8 String or Data URI Scheme String) or `false`
-* *encoding* - (Optional) Detected original character encoding (Require when converting from encoding other than UTF-8)
-* *doconv* - (Optional) `"doconv":"unknown"` is returned to ask the user for the original encoding if automatic conversion to UTF-8 is not possible when requested with `conv = 0`.
-
-**For files other than text files, `content` must be returned as string data of Data URI Scheme.**
-
-<pre><code class="javascript">
-{
-    "content": "Hello world!" // contents of the file 
-}
-</code></pre>
-
-
-
-### put
-
-Stores contents data in a file.
-
-Arguments (passed in via HTTP POST):
-* *cmd* : put
-* *target* : hash of the file
-* *content* : new contents of the file
-* *encoding* : character encoding at the time of saving (Text data will be sent by UTF-8) or "scheme" for URL of contents or Data URI scheme
-
-**`content` of file data other than text file is sent as string data of Data URI Scheme or URL of new contents with param `encoding=scheme`.**
-
-Response:
-An array of successfully uploaded files if success, an error otherwise.
-
-* *changed* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-
 
 ### archive
 
@@ -556,187 +168,6 @@ Arguments:
 
 Response:
 * *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of a new archive
-
-
-### extract
-
-Unpacks an archive.
-
-Arguments:
-* *cmd* : extract
-* *target* : hash of the archive file
-* *makedir* : "1" to extract to new directory
-
-Response:
-* *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of extracted items
-
-
-### search
-
-Return a list of files and folders list, that match the search string.
-arguments:
-* *cmd* : search
-* *q* : search string
-* *target* : search target hash (optional)
-* *mimes* : Array of search target MIME-type (optional)
-
-Response: 
-* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
-
-
-### tmb
-
-Background command. Creates thumbnails for images that do not have them. Number of thumbnails created at a time is specified in the [[Connector_Configuration_RU|конфиге коннектора]] option _tmbAtOnce_. Default is 5.
-
-Arguments:
-* *cmd* : tmb
-* *targets[]* : an array of hash path to the directory in which to create thumbnails
-
-Response:
-<pre><code class="javascript">
-{
-    "images" : {                                   // (Object)
-        "a696323d7fd86513754004ba8bc12967":        // (String) has of the file path
-            "http://localhost:8001/~troex/git/elfinder/files/.tmb/a696323d7fd86513754004ba8bc12967.png"
-                                                   // (String) Thumbnail URL
-    }
-}
-</code></pre>
-
-### info
-
-Returns information about **places** nodes
-
-Arguments:
-* *cmd* : info
-* *targets[]* : array of hashed paths of the nodes
-
-Response:
-* *files*: (Array of data) places directories info data [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-
-### size
-
-Returns the size of a directory or file.
-
-Arguments:
-
-* *cmd* : size
-* *targets[]* : hash paths of the nodes
-
-Response:
-* *size*: The total size for all the supplied targets.
-* *fileCnt*: The total counts of the file for all the supplied targets. (Optional to elFinder >= 2.1.25)
-* *dirCnt*: The total counts of the directory for all the supplied targets. (Optional to elFinder >= 2.1.25)
-* *sizes*: An object of each target size infomation. (Optional to elFinder >= 2.1.30)
-```json
-{
-    "dirCnt": 2,
-    "fileCnt": 2,
-    "size": 10681,
-    "sizes": {
-        "l1_QWRkb24vanM": {
-            "dirCnt": 1,
-            "fileCnt": 1,
-            "size": 5723
-        }, 
-        "l1_QWRkb24vcGhw": {
-            "dirCnt": 1, 
-            "fileCnt": 1, 
-            "size": 4958
-        }
-    }
-}
-```
-
-
-### dim
-
-Returns the dimensions of an image/video
-
-Arguments:
-
-* *cmd* : dim
-* *target* : hash path of the node
-* *substitute* : pixel that requests substitute image (optional) - elFinder >= 2.1.30
-
-Response:
-* *dim*: The dimensions of the media in the format {width}x{height} (e.g. "640x480").
-* *url*: The URL of requested substitute image. (optional)
-
-
-### resize
-
-Change the size of an image.
-
-Aarguments:
-* *cmd* : resize
-* *mode* : 'resize' or 'crop' or 'rotate'
-* *target* : hash of the image path
-* *width* : new image width
-* *height* : new image height
-* *x* : x of crop (mode='crop')
-* *y* : y of crop (mode='crop')
-* *degree* : rotate degree (mode='rotate')
-* *quality*
-
-
-Response:
-* *changed* : (Array) of files that were successfully resized. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-
-### url
-
-Returns the url of a file. This method is called if the initial value for the file's url is `"1"`.
-
-Arguments:
-* *cmd* : url
-* *target* : hash of file
-* *options[]* : array of options (*?*)
-
-Response:
-* *url*: url of the file
-
-### netmount
-
-Mount network volume during user session.
-
-Arguments:
-* *protocol* : network protocol. Now only ftp supports. Required.
-* *host* : host name. Required.
-* *path* : root folder path.
-* *port* : port.
-* *user* : user name. Required.
-* *pass* : password. Required.
-* *alias* : mount point name. For future usage. Now not used on client side.
-* *options* : additional options for driver. For future usage. Now not used on client side.
-
-### zipdl (API >= 2.1012)
-
-#### 1st request to make temporary archive file on server side
-Arguments:
-* *cmd* : zipdl 
-* *targets[]* : array of hashed paths of the nodes
-
-Response:
-* *zipdl* array data for 2nd request
-```javascript
-{
-    file: "elfzdljKWIxU",        // temporary archive file name 
-    name: "Test here_Files.zip", // download file name
-    mime: "application/zip"      // MIME type
-}
-```
-
-#### 2nd requset to download an archive
-Arguments:
-* *cmd* : zipdl 
-* *download* : 1
-* *targets[0]* : hash path for detect target volume drive (e.g. cwd hash)
-* *targets[1]* : target temporary archive file name
-* *targets[2]* : download file name
-* *targets[3]* : MIME type
-
-Response:
-RAW data of archive file with HTTP headers for download
 
 
 ### callback
@@ -808,6 +239,601 @@ Response:
 An array of successfully uploaded files if success, an error otherwise.
 
 * *changed* : (Array) of files that were successfully done chmod. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
+### dim
+
+Returns the dimensions of an image/video
+
+Arguments:
+
+* *cmd* : dim
+* *target* : hash path of the node
+* *substitute* : pixel that requests substitute image (optional) - API >= 2.1030
+
+Response:
+* *dim*: The dimensions of the media in the format {width}x{height} (e.g. "640x480").
+* *url*: The URL of requested substitute image. (optional)
+
+
+### duplicate
+
+Creates a copy of the directory / file.  Copy name is generated as follows:
+basedir_name_filecopy+serialnumber.extension (if any)
+
+Arguments:
+* *cmd* : duplicate
+* *current* : hash of the directory in which to create a duplicate
+* *target* : hash of the directory / file that is being duplicated
+
+Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of the duplicate.
+
+
+### editor (API >= 2.1030)
+
+Creates a copy of the directory / file.  Copy name is generated as follows:
+basedir_name_filecopy+serialnumber.extension (if any)
+
+Arguments:
+* *cmd* : editor
+* *name* : editor plugin name
+* *method* : The name of the method to call with the editor plugin. The editor plugin should accept only the method names allowed on the client side.
+* *args* : An associative array of arguments to be passed to the editor plugin.
+
+Response: (Any)
+
+
+### extract
+
+Unpacks an archive.
+
+Arguments:
+* *cmd* : extract
+* *target* : hash of the archive file
+* *makedir* : "1" to extract to new directory
+
+Response:
+* *added* : (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of extracted items
+
+
+### file
+
+Output file into browser. This command applies to download and preview actions.
+
+Arguments:
+* *cmd* : file
+* *target* : file's hash,
+* *download* : Send headers to force download file instead of opening it in the browser.
+
+
+May need to set Content-Disposition, Content-Location and Content-Transfer-Encoding.
+Content-Disposition should have 'inline' for preview action or 'attachments' for download.
+
+
+### get
+
+Returns the content as String (As UTF-8)
+
+Arguments:
+* *cmd* : get
+* *current* : hash of the directory where the file is stored
+* *target* : hash of the file
+* *conv* : instructions for character encoding conversion of the text file
+    * *1* : auto detect encoding(Return `false` as content in response data when failed)
+    * *0* : auto detect encoding(Return `{ "doconv" : "unknown" }` as response data when failed)
+    * *Original Character encoding* : original character encoding as specified by the user
+
+Response: 
+
+* *content* - file contents (UTF-8 String or Data URI Scheme String) or `false`
+* *encoding* - (Optional) Detected original character encoding (Require when converting from encoding other than UTF-8)
+* *doconv* - (Optional) `"doconv":"unknown"` is returned to ask the user for the original encoding if automatic conversion to UTF-8 is not possible when requested with `conv = 0`.
+
+**For files other than text files, `content` must be returned as string data of Data URI Scheme.**
+
+<pre><code class="javascript">
+{
+    "content": "Hello world!" // contents of the file 
+}
+</code></pre>
+
+
+### info
+
+Returns information about **places** nodes
+
+Arguments:
+* *cmd* : info
+* *targets[]* : array of hashed paths of the nodes
+
+Response:
+* *files*: (Array of data) places directories info data [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
+### ls
+
+Return a list of item names in the target directory.
+arguments:
+* *cmd* : ls
+* *target* : hash of directory,
+* *intersect[]* : An array of the item names for presence check.
+
+Response: 
+* *list* : (Object) item names list with hash as key. Return only duplicate files if the *intersect[]* is specified.
+
+```javascript
+{
+    "list": {
+        "l1_Zm9sZGVy": "folder", 
+        "l1_aW1hZ2UuanBn": "image.jpg", 
+        "l1_dGV4dC50eHQ": "text.txt"
+    }
+}
+```
+
+
+### mkdir
+
+Create a new directory.
+
+Arguments:
+* *cmd* : mkdir
+* *target* : hash of target directory,
+* *name* : New directory name
+* *dirs[]* : array of new directories path (requests at pre-flight of folder upload)
+
+Response: 
+* *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+* *hashes* : (Object) Object of the hash value as a key to the given path in the *dirs[]*
+
+
+### mkfile
+
+Create a new blank file.
+
+Arguments:
+* *cmd* : mkfile
+* *target* : hash of target directory,
+* *name* : New file name
+
+Response: 
+* *added* : (Array) Array with a single object - a new file. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
+### netmount
+
+Mount network volume during user session.
+
+Arguments:
+* *protocol* : network protocol. Now only ftp supports. Required.
+* *host* : host name. Required.
+* *path* : root folder path.
+* *port* : port.
+* *user* : user name. Required.
+* *pass* : password. Required.
+* *alias* : mount point name. For future usage. Now not used on client side.
+* *options* : additional options for driver. For future usage. Now not used on client side.
+
+
+### open
+
+Returns information about requested directory and its content, optionally can return directory tree as **files**, and **options** for the current volume.
+
+Arguments:
+* **init** : (true|false|not set), optional parameter. If **true** indicates that this request is an initialization request and its response must include the value **api** (number or string >= 2) and should include the **options** object, but will still work without it. Also, this option affects the processing of parameter **target** hash value. If **init == true** and **target** is not set or that directory doesn't exist, then the data connector must return the root directory of the default volume. Otherwise it must return error "File not found".
+* **target** : (string) Hash of directory to open. Required if **init == false** or **init** is not set
+* **tree** : (true|false), optional. If true, response must contain the top-level object of other volumes.
+
+Response:
+* **api** : (Float) The version number of the protocol, must be >= 2.1, ATTENTION - return api ONLY for init request!
+* **cwd** : (Object) Current Working Directory - information about the current directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+* **files** : (Array) array of objects - files and directories in current directory. If parameter **tree == true**, then added to the root folder objects of other volumes. The order of files is not important.
+[[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+* **netDrivers** : (Array) Network protocols list which can be mounted on the fly (using netmount command). Now only ftp supported.
+* Optional
+ * **uplMaxFile** : (Number) Allowed upload max number of file per request. For example 20 
+ * **uplMaxSize** : (String) Allowed upload max size per request. For example "32M" 
+ * **options** : (Object) Further information about the folder and its volume
+ ```javascript
+{
+  options : {
+    "path"            : "files/folder42",                        // (String) Current folder path
+    "url"             : "http://localhost/elfinder/files/",      // (String) Current folder URL
+    "tmbURL"          : "http://localhost/elfinder/files/.tmb/", // (String) Thumbnails folder URL
+    "separator"       : "/",                                     // (String) Path separator for the current volume
+    "disabled"        : [],                                      // (Array)  List of commands not allowed (disabled) on this volume
+    "copyOverwrite"   : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when copy
+    "uploadOverwrite" : 1,                                       // (Number) Whether or not to overwrite files with the same name on the current volume when upload
+    "uploadMaxSize"   : 1073741824,                              // (Number) Upload max file size per file
+    "uploadMaxConn"   : 3,                                       // (Number) Maximum number of chunked upload connection. `-1` to disable chunked upload
+    "uploadMime": {                                              // (Object) MIME type checker for upload
+        "allow": [ "image", "text/plain" ],                      // (Array) Allowed MIME type
+        "deny": [ "all" ],                                       // (Array) Denied MIME type
+        "firstOrder": "deny"                                     // (String) First order to check ("deny" or "allow")
+    },
+    "dispInlineRegex" : "^(?:image|text/plain$)",                // (String) Regular expression of MIME types that can be displayed inline with the `file` command
+    "jpgQuality"      : 100,                                     // (Number) JPEG quality to image resize / crop / rotate (1-100)
+    "syncChkAsTs"     : 1,                                       // (Number) Whether or not to current volume can detect update by the time stamp of the directory
+    "syncMinMs"       : 30000,                                   // (Number) Minimum inteval Milliseconds for auto sync
+    "uiCmdMap"        : { "chmod" : "perm" },                    // (Object) Command conversion map for the current volume (e.g. chmod(ui) to perm(connector))
+    "i18nFolderName"  : 1,                                       // (Number) Is enabled i18n folder name that convert name to elFinderInstance.messages['folder_'+name]
+    "archivers"       : {                                        // (Object) Archive settings
+      "create"  : [
+        "application/zip",
+        "application/x-tar",
+        "application/x-gzip"
+      ],                                                   // (Array)  List of the mime type of archives which can be created
+      "extract" : [
+        "application/zip",
+        "application/x-tar",
+        "application/x-gzip"
+      ],                                                   // (Array)  List of the mime types that can be extracted / unpacked
+      "createext": {
+        "application/zip": "zip",
+        "application/x-tar": "tar", 
+        "application/x-gzip": "tgz"
+      }                                                    // (Object)  Map list of { MimeType: FileExtention }
+    }
+  }
+}
+ ```
+ * *debug* : (Object) Debug information, if you specify the corresponding connector option.
+ ```javascript
+{
+  "debug":{
+    "connector":"php",                     // (String) Connector type
+    "phpver"   : "5.3.6",                  // (String) php version
+    "time"     : 0.0749430656433,          // (Number) Execution time
+    "memory"   : "3348Kb / 2507Kb / 128M", // (String) Used / Free / Available Memory
+    "volumes"  : [                         // (Array)  Debugging by volume
+      {
+        "id"         : "l1_",              // (String) ID of the Volume
+        "driver"     : "localfilesystem",  // (String) Driver type (class name)
+        "mimeDetect" : "internal",         // (String) Method for determining mime type
+        "imgLib"     : "gd"                // (String) Library for working with images
+      }
+
+    ],
+    "mountErrors" : [                      // (Array) List of errors for not mounted volumes
+      0 : "Root folder has not read and write permissions."
+    ]
+  }
+}
+```
+
+### parents
+
+Returns all parent folders and their's first level (at  least) subfolders and own(target) stat. This command is invoked when a folder is reloaded or there is no data to display the tree of the target folder in the client. Data provided by 'parents' command should enable the correct drawing of tree hierarchy directories.
+
+Arguments:
+* *cmd* : parents
+* *target* : folder's hash
+* *until* : until to hash, getting `parents` is enough for that (API >= 2.1024)
+
+Response: 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
+
+Example:
+
+With the present hierarchy
+<pre>
+/root1*
+  /dir1*
+    /dir11*
+      /dir111*            
+    /dir12*
+      /dir121
+  /dir2*
+    /dir22
+    /dir23
+      /dir231
+/root2
+</pre> 
+
+Should 'dir111' be reloaded, 'parents' data should return:
+* 'dir111' parent directories
+* for each parent directory, its subdirectories (no more depth is needed)
+ 
+This way, client-side component will render the following reloaded hierarchy
+<pre>
+/root1
+  /dir1
+    /dir11
+      /dir111
+    /dir12
+  /dir2
+/root2
+</pre>
+
+
+### paste
+
+Copies or moves a directory / files
+
+Arguments:
+* *cmd* : paste
+* *src* : hash of the directory from which the files will be copied / moved (the source)
+* *dst* : hash of the directory to which the files will be copied / moved (the destination)
+* *targets[]* : An array of hashes for the files to be copied / moved
+* *cut* : _1_ if the files are moved, missing if the files are copied
+* *renames[]* : Filename list of rename request
+* *suffix* : Suffixes during rename (default is "~")
+
+Response:
+
+If the copy / move is successful:
+
+* *added* : (Array) array of file and directory objects pasted. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+* *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
+
+``` javascript
+{
+    "added": [{
+        "mime": "text\/plain",
+        "ts": 1380910690,
+        "read": 1,
+        "write": 1,
+        "size": 51,
+        "hash": "l2_dW50aXRsZWQgZm9sZGVyL1JlYWQgVGhpcyBjb3B5IDEudHh0",
+        "name": "Read This copy 1.txt",
+        "phash": "l2_dW50aXRsZWQgZm9sZGVy"
+    }],
+    "removed": ["l2_UmVhZCBUaGlzIGNvcHkgMS50eHQ"]
+}
+```
+
+*Caution* 
+- If the file name of the rename list exists in the directory, The command should rename the file to "filename + suffix"
+- The command should stop copying at the first error. Is not allowed to overwrite files / directories with the same name. But the behavior of this command depends on some options on connector (if the user uses the default one). Please, take look the options:
+    - https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#copyoverwrite
+    - https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#copyjoin
+
+
+### ping
+
+Ping to keep current session.
+
+Previously it was used to prevent bugs of uploading with Safari, but it is not currently used.
+http://www.webmasterworld.com/macintosh_webmaster/3300569.htm
+
+Arguments:
+* *cmd* : ping
+
+Response: sends a blank response with the header @Connection: close@
+
+
+### put
+
+Stores contents data in a file.
+
+Arguments (passed in via HTTP POST):
+* *cmd* : put
+* *target* : hash of the file
+* *content* : new contents of the file
+* *encoding* : character encoding at the time of saving (Text data will be sent by UTF-8) or "scheme" for URL of contents or Data URI scheme
+
+**`content` of file data other than text file is sent as string data of Data URI Scheme or URL of new contents with param `encoding=scheme`.**
+
+Response:
+An array of successfully uploaded files if success, an error otherwise.
+
+* *changed* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
+### rename
+
+Renaming a directory/file
+
+Arguemnts:
+* *cmd* : rename
+* *target* : hash directory/file renaming
+* *name* : New name of the directory/file
+
+Response: 
+* *added* : (Array) array of file and directory objects renamed. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+* *removed* : (Array) array of file and directory 'hashes' that were successfully remoevd
+
+
+### resize
+
+Change the size of an image.
+
+Aarguments:
+* *cmd* : resize
+* *mode* : 'resize' or 'crop' or 'rotate'
+* *target* : hash of the image path
+* *width* : new image width
+* *height* : new image height
+* *x* : x of crop (mode='crop')
+* *y* : y of crop (mode='crop')
+* *degree* : rotate degree (mode='rotate')
+* *quality*
+
+
+Response:
+* *changed* : (Array) of files that were successfully resized. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
+### rm
+
+Recursively removes files and directories.
+
+Arguments:
+* *cmd* : rm
+* *targets[]* : (Array) array of file and directory hashes to delete
+
+Response:
+* *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
+
+
+### search
+
+Return a list of files and folders list, that match the search string.
+arguments:
+* *cmd* : search
+* *q* : search string
+* *target* : search target hash (optional)
+* *mimes* : Array of search target MIME-type (optional)
+
+Response: 
+* **files** : (Array) array of objects - files and folders list, that match the search string. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
+
+
+### size
+
+Returns the size of a directory or file.
+
+Arguments:
+
+* *cmd* : size
+* *targets[]* : hash paths of the nodes
+
+Response:
+* *size*: The total size for all the supplied targets.
+* *fileCnt*: The total counts of the file for all the supplied targets. (Optional to API >= 2.1025)
+* *dirCnt*: The total counts of the directory for all the supplied targets. (Optional to API >= 2.1025)
+* *sizes*: An object of each target size infomation. (Optional to API >= 2.1030)
+```json
+{
+    "dirCnt": 2,
+    "fileCnt": 2,
+    "size": 10681,
+    "sizes": {
+        "l1_QWRkb24vanM": {
+            "dirCnt": 1,
+            "fileCnt": 1,
+            "size": 5723
+        }, 
+        "l1_QWRkb24vcGhw": {
+            "dirCnt": 1, 
+            "fileCnt": 1, 
+            "size": 4958
+        }
+    }
+}
+```
+
+
+### tmb
+
+Background command. Creates thumbnails for images that do not have them. Number of thumbnails created at a time is specified in the [[Connector_Configuration_RU|конфиге коннектора]] option _tmbAtOnce_. Default is 5.
+
+Arguments:
+* *cmd* : tmb
+* *targets[]* : an array of hash path to the directory in which to create thumbnails
+
+Response:
+<pre><code class="javascript">
+{
+    "images" : {                                   // (Object)
+        "a696323d7fd86513754004ba8bc12967":        // (String) has of the file path
+            "http://localhost:8001/~troex/git/elfinder/files/.tmb/a696323d7fd86513754004ba8bc12967.png"
+                                                   // (String) Thumbnail URL
+    }
+}
+</code></pre>
+
+
+### tree
+
+Return folder's subfolders.
+
+Arguments:
+* *cmd* : tree
+* *target* : folder's hash
+
+Response: 
+* *tree* : (Array) Folders list. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]] 
+
+### upload
+
+Process file upload requests.   Client may request the upload of multiple files at once.
+
+Arguments (HTTP POST):
+* *cmd* : upload
+* *target* : hash of the directory to upload
+* *upload[]* : array of multipart files to upload
+* *upload_path[]* : (optional) array of target directory hash, it has been a pair with *upload[]*. (specified at folder upload)
+* *mtime[]* : (optional) array of files UNIX time stamp, it has been a pair with *upload[]*.
+* *name[]* : (optional) array of files name for suggest, it has been a pair with *upload[]*.
+* *renames[]* : (optional) array of rename request filenames
+* *suffix* : (optional) rename suffix
+* *hashes[hash]* : (optional) array of hash: filename pairs
+* *overwrite* : (optional) Flag to overwrite or save another name. If "0" is specified and the same name file exists, the connector should save the upload file as a different name.
+
+Response:
+An array of successfully uploaded files if success, an error otherwise.
+
+* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+If the files could not be uploaded, also return *warning*.
+
+* *warning* : (Array) of error messages like a [[errors|Client-Server-API-2.1#wiki-error]]
+
+**Chunked uploads**
+
+*Chunking*
+Extra arguments:
+* *chunk* : chunk name "`filename.[NUMBER]_[TOTAL].part`"
+* *cid* : unique id of chunked uploading file
+* *range* : Bytes range of file "`Start byte,Chunk length,Total bytes`"
+
+Response:
+* *added* : (Array) empty array
+* *_chunkmerged* : (String) file name of server side.　**ONLY** when the upload of all the chunk file has been completed.
+* *_name* : (String) uploading file name. 　**ONLY** when the upload of all the chunk file has been completed.
+
+*Chunk merge request* (When receive `_chunkmerged`, `_name`)
+
+Extra arguments:
+* *upload[]* : Value of `_name`
+* *chunk* : Value of `_chunkmerged`
+
+Response:
+* *added* : (Array) of files that were successfully uploaded. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
+
+
+### url
+
+Returns the url of a file. This method is called if the initial value for the file's url is `"1"`.
+
+Arguments:
+* *cmd* : url
+* *target* : hash of file
+* *options[]* : array of options (*?*)
+
+Response:
+* *url*: url of the file
+
+### zipdl (API >= 2.1012)
+
+#### 1st request to make temporary archive file on server side
+Arguments:
+* *cmd* : zipdl 
+* *targets[]* : array of hashed paths of the nodes
+
+Response:
+* *zipdl* array data for 2nd request
+```javascript
+{
+    file: "elfzdljKWIxU",        // temporary archive file name 
+    name: "Test here_Files.zip", // download file name
+    mime: "application/zip"      // MIME type
+}
+```
+
+#### 2nd requset to download an archive
+Arguments:
+* *cmd* : zipdl 
+* *download* : 1
+* *targets[0]* : hash path for detect target volume drive (e.g. cwd hash)
+* *targets[1]* : target temporary archive file name
+* *targets[2]* : download file name
+* *targets[3]* : MIME type
+
+Response:
+RAW data of archive file with HTTP headers for download
+
 
 --
 [[back to command list|Client-Server-API-2.1#wiki-command-list]]

@@ -111,7 +111,7 @@ class Elfinder_lib extends CI_Controller {
             define('returnVoid', void 0);
             (function(){
                 var // elFinder version
-                    elver = '2.1.30',
+                    elver = '<?php echo elFinder::getApiFullVersion()?>',
                     // jQuery and jQueryUI version
                     jqver = '3.2.1',
                     uiver = '1.12.1',

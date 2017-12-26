@@ -332,22 +332,16 @@ commands : [
 
 Note: If you want to invalidate a specific command, It recommended to use [`disabled`](https://github.com/Studio-42/elFinder/wiki/Connector-configuration-options-2.1#disabled) of the connector configuration.
 
-**Example:**
+**Example with client configuration:**
 
 ```javascript
-// say you want to disable only a couple of commands
-var myCommands = elFinder.prototype._options.commands;
-if ($.inArray('*', myCommands) !== 0) {
-	myCommands = Object.keys(elFinder.prototype.commands);
-}
-var disabled = ['extract', 'archive'];
-$.each(disabled, function(i, cmd) {
-	(idx = $.inArray(cmd, myCommands)) !== -1 && myCommands.splice(idx,1);
-});
-
+// disable 'extract' and 'archive'
 var options = {
-	url : 'php/connector.php',
-	commands : myCommands
+    url : 'php/connector.php',
+    bootCallback : function(fm, extraObj) {
+        delete fm.commands.extract;
+        delete fm.commands.archive;
+    }
 }
 ```
 

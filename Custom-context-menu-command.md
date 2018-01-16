@@ -1,4 +1,4 @@
-_Added from [#257](/Studio-42/elFinder/257)_
+_Added from [#257](/Studio-42/elFinder/issues/257)_
 
 _Another example http://stackoverflow.com/questions/16604842/adding-a-custom-context-menu-item-to-elfinder/_
 

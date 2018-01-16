@@ -19,7 +19,7 @@ if (isset($_GET['login']) || isset($_GET['logout']) || isset($_GET['status'])) {
 	if (!isset($_SERVER['PHP_AUTH_USER']) && !isset($_GET['status'])) {
 		header("WWW-Authenticate: Basic realm=\"elFinder-demo\"");
 		header("HTTP/1.0 401 Unauthorized");
-		echo '{"error": "Login faild."}';
+		echo '{"error": "Login failed."}';
 		exit;
 	} else {
 		//	|| !isset($_SESSION['ELFINDER_AUTH_USER']) || $_SERVER['PHP_AUTH_USER'] !== $_SESSION['ELFINDER_AUTH_USER']

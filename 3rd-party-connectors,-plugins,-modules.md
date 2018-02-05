@@ -91,6 +91,19 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 
 * **flat-file CMS : [CMSimple_XH](http://www.cmsimple-xh.org/)**
  * https://github.com/bbfriend/elfinder_xh  
+ 
+* **Wordpress**
+ * https://wordpress.org/plugins/file-manager-advanced/ 
+
+* **Magento 1**
+ * http://modalwebstore.com/product/file-manager-magento/ 
+ 
+* **Opencart 3**
+ * http://modalwebstore.com/product/file-manager-opencart/
+ * https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=32460
+ 
+* **Codeigniter 2**
+ * http://modalwebstore.com/product/file-manager-codeigniter/
 
 ### Other
 

@@ -95,14 +95,14 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 * **Wordpress**
  * https://wordpress.org/plugins/file-manager-advanced/ 
 
-* **Magento 1**
+* **Magento 1.x**
  * http://modalwebstore.com/product/file-manager-magento/ 
  
-* **Opencart 3**
+* **Opencart 3.x**
  * http://modalwebstore.com/product/file-manager-opencart/
  * https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=32460
  
-* **Codeigniter 2**
+* **Codeigniter 2.x**
  * http://modalwebstore.com/product/file-manager-codeigniter/
 
 ### Other

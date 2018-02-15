@@ -104,10 +104,10 @@ Tested with »
             width : 840,
             height: 450,
             destroyOnClose : true,
-            getFileCallback : function(files, fm) {
-                console.log(files);
-                // $('.editor').summernote('editor.insertImage',files.url); ...before
-                context.invoke('editor.insertImage',files.url); // <------------ after
+            getFileCallback : function(file, fm) {
+                console.log(file);
+                // $('.editor').summernote('editor.insertImage', fm.convAbsUrl(file.url)); ...before
+                context.invoke('editor.insertImage', fm.convAbsUrl(file.url)); // <------------ after
             },
             commandsOptions : {
                 getfile : {

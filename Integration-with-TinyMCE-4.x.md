@@ -23,11 +23,7 @@ function elFinderBrowser (callback, value, meta) {
       var url, reg, info;
 
       // URL normalization
-      url = file.url;
-      reg = /\/[^/]+?\/\.\.\//;
-      while(url.match(reg)) {
-        url = url.replace(reg, '/');
-      }
+      url = elf.convAbsUrl(file.url);
       
       // Make file info
       info = file.name + ' (' + elf.formatSize(file.size) + ')';

@@ -14,19 +14,19 @@ Then add the following function (change the `elfinder_url` to the correct path o
 function elFinderBrowser (callback, value, meta) {
   tinymce.activeEditor.windowManager.open({
     file: '/elfinder/elfinder.html',// use an absolute path!
-    title: 'elFinder 2.0',
+    title: 'elFinder 2.1',
     width: 900,  
     height: 450,
     resizable: 'yes'
   }, {
-    oninsert: function (file, elf) {
+    oninsert: function (file, fm) {
       var url, reg, info;
 
       // URL normalization
-      url = elf.convAbsUrl(file.url);
+      url = fm.convAbsUrl(file.url);
       
       // Make file info
-      info = file.name + ' (' + elf.formatSize(file.size) + ')';
+      info = file.name + ' (' + fm.formatSize(file.size) + ')';
 
       // Provide file and text for the link dialog
       if (meta.filetype == 'file') {

@@ -94,8 +94,8 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         });
                     },
                     // Set values to dialog of CKEditor
-                    setDialogValue = function(file) {
-                        var url = file.url,
+                    setDialogValue = function(file, fm) {
+                        var url = fm.convAbsUrl(file.url),
                             dialog = CKEDITOR.dialog.getCurrent(),
                             dialogName = dialog._.name,
                             tabName = dialog._.currentTabId,
@@ -252,8 +252,8 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                 url: elfUrl,
                                 lang: lang,
                                 dialogContained : true,
-                                getFileCallback: function(file) {
-                                    setDialogValue(file);
+                                getFileCallback: function(file, fm) {
+                                    setDialogValue(file, fm);
                                     elfNode.dialog('close');
                                 }
                             }).elfinder('instance');
@@ -314,6 +314,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                             } else {
                                 data.url = elfInsrance.options.url + ((elfInsrance.options.url.indexOf('?') === -1)? '?' : '&') + 'cmd=file&target=' + file.hash;
                             }
+                            data.url = elfInsrance.convAbsUrl(data.url);
                         }
                     });
                 });

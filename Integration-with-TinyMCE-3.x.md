@@ -34,9 +34,9 @@ Copy `main.default.js` to `main.mce.js` And edit a part `opts = {...},`.
 
 ```javascript
 opts = {
-    getFileCallback : function(file) {
+    getFileCallback : function(file, fm) {
         var win = tinyMCEPopup.getWindowArg('window'),
-            URL = file.url;
+            URL = fm.convAbsUrl(file.url);
 
         // pass selected file path to TinyMCE
         win.document.getElementById(tinyMCEPopup.getWindowArg('input')).value = URL;

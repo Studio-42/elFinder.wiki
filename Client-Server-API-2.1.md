@@ -552,7 +552,6 @@ Copies or moves a directory / files
 
 Arguments:
 * *cmd* : paste
-* *src* : hash of the directory from which the files will be copied / moved (the source)
 * *dst* : hash of the directory to which the files will be copied / moved (the destination)
 * *targets[]* : An array of hashes for the files to be copied / moved
 * *cut* : _1_ if the files are moved, missing if the files are copied

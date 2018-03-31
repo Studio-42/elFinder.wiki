@@ -815,7 +815,7 @@ Response:
 * *zipdl* array data for 2nd request
 ```javascript
 {
-    file: "elfzdljKWIxU",        // temporary archive file name 
+    file: "5abf02cc77050",       // key of temporary archive file 
     name: "Test here_Files.zip", // download file name
     mime: "application/zip"      // MIME type
 }
@@ -826,7 +826,7 @@ Arguments:
 * *cmd* : zipdl 
 * *download* : 1
 * *targets[0]* : hash path for detect target volume drive (e.g. cwd hash)
-* *targets[1]* : target temporary archive file name
+* *targets[1]* : target temporary archive file key
 * *targets[2]* : download file name
 * *targets[3]* : MIME type
 

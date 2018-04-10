@@ -89,6 +89,7 @@ where `files` or `media` is name of your volume root folder.
 * [xhrFields](#xhrFields) - Any custom xhrFields to send across every ajax request, useful for CORS (Cross-origin resource sharing) support
 * [debug](#debug) - Debug config
 * [uploadMaxChunkSize](#uploadMaxChunkSize) - Increase chunk size.
+* [soundPath](#soundPath) - Directory path to `rm.wav` file
 
 
 ***
@@ -716,3 +717,15 @@ Increase the size of individual chunks.
 
 **Data type:** number  
 **Default value:** `10485760` (10MB)
+
+<a name="soundPath"></a>
+## soundPath
+elfinder path for sound played on remove (`rm.wav` file).
+
+**Data type:** string  
+**Default value:** `./sounds/`
+
+```javascript
+//i.e.:
+soundPath: '/elfinder/sounds/' //Relative path to sounds folder
+```

@@ -52,8 +52,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                 fullLang = (navigator.browserLanguage || navigator.language || navigator.userLanguage);
             }
             lang = fullLang.substr(0,2);
-            if (lang === 'ja') lang = 'jp';
-            else if (lang === 'pt') lang = 'pt_BR';
+            if (lang === 'pt') lang = 'pt_BR';
             else if (lang === 'ug') lang = 'ug_CN';
             else if (lang === 'zh') lang = (fullLang.substr(0,5) === 'zh-TW')? 'zh_TW' : 'zh_CN';
             return lang;

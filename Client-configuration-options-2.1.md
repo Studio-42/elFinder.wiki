@@ -201,7 +201,7 @@ If you want to find the hash in Javascript can be obtained with the following co
 var volumeId = 'l1_'; // volume id
 var path = 'path/to/target'; // without root path
 //var path = 'path\\to\\target'; // use \ on windows server
-var hash = volumeId + btoa(path).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '.').rep
+var hash = volumeId + btoa(path).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '.').replace(/\.+$/, '');
 ```
 
 **Data type:** string  

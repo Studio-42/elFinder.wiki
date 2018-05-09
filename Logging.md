@@ -12,10 +12,11 @@ This page demonstrates how to use elFinder connector event API to implement simp
  * @param  array    $result    command result
  * @param  array    $args      command arguments from client
  * @param  elFinder $elfinder  elFinder instance
+ * @param  volume   $volume    elFinder current volume instance
  * @return void|true
  * @author Troex Nevelin
  **/
-function logger($cmd, $result, $args, $elfinder) {
+function logger($cmd, $result, $args, $elfinder, $volume) {
     $log = sprintf('[%s] %s:', date('r'), strtoupper($cmd));
     foreach ($result as $key => $value) {
         if (empty($value)) {
@@ -99,10 +100,11 @@ class elFinderSimpleLogger {
      * @param  array    $result    command result
      * @param  array    $args      command arguments from client
      * @param  elFinder $elfinder  elFinder instance
+     * @param  volume   $volume    elFinder current volume instance
      * @return void|true
      * @author Dmitry (dio) Levashov
      **/
-    public function log($cmd, $result, $args, $elfinder) {
+    public function log($cmd, $result, $args, $elfinder, $volume) {
         $log = $cmd.' ['.date('d.m H:s')."]\n";
         
         if (!empty($result['error'])) {

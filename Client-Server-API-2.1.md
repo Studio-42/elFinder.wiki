@@ -318,6 +318,7 @@ Arguments:
 * *cmd* : file
 * *target* : file's hash,
 * *download* : Send headers to force download file instead of opening it in the browser.
+* *cpath* (API >= 2.1.39) : Cookie path that temporary cookie set up until download starts. If this parameter is specified, the connector must set the cookie name as "elfdl" + Request ID (The value is irrelevant, maybe "1") . This cookie is deleted by the client at the start of download.
 
 
 May need to set Content-Disposition, Content-Location and Content-Transfer-Encoding.

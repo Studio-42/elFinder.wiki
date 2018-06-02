@@ -13,7 +13,7 @@
 
 **Default volume** - First volume available for reading.
 
-**Request ID** - A client with elFinder 2.1.29 or later sends a request including the HTTP header "X-elFinderReqid" or the request parameter "reqid" as the request ID. In addition, the client sends abort command when aborting the request. When the connector receives this [[`abort`|Client-Server-API-2.1#wiki-abort]] command, it can interrupt the operation of that request.
+**Request ID** - A client with elFinder 2.1.29 or later sends a request including the HTTP header "X-elFinderReqid" or the request parameter "reqid" as the request ID. In addition, the client sends abort command when aborting the request. When the connector receives this "[[abort|Client-Server-API-2.1#wiki-abort]]" command, it can interrupt the operation of that request.
 
 The initiator of the connection is always the client, there is no long polling between client and server.  
 Client and connector work over HTTP(S) protocol and use [JSON](http://www.json.org/) format for data exchange.  
@@ -124,7 +124,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 
 ## Command list
 
-* **[[abort|Client-Server-API-2.1#wiki-abort]]** - abort the specified request (API >= 2.1029)
+* **[[abort|Client-Server-API-2.1#wiki-abort]]** - abort the specified request (API >= 2.1029) 
 * **[[archive|Client-Server-API-2.1#wiki-archive]]** - create archive
 * **[[callback|Client-Server-API-2.1#wiki-callback]]** - Output callback result
 * **[[chmod|Client-Server-API-2.1#wiki-chmod]]** - chmod items

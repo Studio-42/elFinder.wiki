@@ -141,33 +141,35 @@ $(function() {
     // Here is where you will add your extra info
     commandsOptions : {
       info: {
-        // Key is the same as your command name
-      	desc : {
-          // Field label
-          label : 'Description',
+        custom : {
+          // Key is the same as your command name
+      	  desc : {
+            // Field label
+            label : 'Description',
           
-          // HTML Template
-          tpl : '<div class="elfinder-info-desc"><span class="elfinder-info-spinner"></span></div>',
+            // HTML Template
+            tpl : '<div class="elfinder-info-desc"><span class="elfinder-info-spinner"></span></div>',
           
-          // Action that sends the request to the server and get the description
-          action : function(file, filemanager, dialog) {
-            // Use the @filemanager object to issue a request
-            filemanager.request({
-              // Issuing the custom 'desc' command, targetting the selected file
-              data : { cmd: 'desc', target: file.hash, },
-              preventDefault: true,
-            })
-            // If the request fails, populate the field with 'Unknown'
-            .fail(function() {
-              dialog.find('.elfinder-info-desc').html(filemanager.i18n('unknown'));
-            })
-            // When the request is successful, show the description
-            .done(function(data) {
-              dialog.find('.elfinder-info-desc').html(data.desc);
-            });
+            // Action that sends the request to the server and get the description
+            action : function(file, filemanager, dialog) {
+              // Use the @filemanager object to issue a request
+              filemanager.request({
+                // Issuing the custom 'desc' command, targetting the selected file
+                data : { cmd: 'desc', target: file.hash, },
+                preventDefault: true,
+              })
+              // If the request fails, populate the field with 'Unknown'
+              .fail(function() {
+                dialog.find('.elfinder-info-desc').html(filemanager.i18n('unknown'));
+              })
+              // When the request is successful, show the description
+              .done(function(data) {
+                dialog.find('.elfinder-info-desc').html(data.desc);
+              });
+            },
           },
         },
-      },
+      }
     }
   });
 

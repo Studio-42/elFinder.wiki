@@ -10,7 +10,7 @@ During the integration you could use elFinder api to display third party softwar
 
 ***showDuration*** - popup showing duration
 
-***timeout*** - popup timeout between show and hide
+***timeOut*** - popup timeout between show and hide
 
 Example:
 

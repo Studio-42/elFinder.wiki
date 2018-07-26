@@ -9,10 +9,12 @@ Example:
 <?php
 array(
 	'driver' => 'LocalFileSystem', // driver for accessing file system (REQUIRED)
-	'path'   => 'path/to/files',   // path to files (REQUIRED)
+	'path'   => 'path/to/files',   // path as root to files (REQUIRED)
 	'attributes' => array(
 		array(
-			'pattern' => '/^TEST$/', //You can also set permissions for file types by adding, for example, .jpg inside pattern.
+			// You can also set permissions for file types by adding, for example, \.jpg inside pattern.
+                        // The path for pattern evaluation is passed by converting the path as the root to '/'.
+                        'pattern' => '/^\/TEST$/',
 			'read'    => false,
 			'write'   => false,
 			'locked'  => true

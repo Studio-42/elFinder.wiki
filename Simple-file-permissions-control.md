@@ -11,6 +11,7 @@ array(
 	'driver' => 'LocalFileSystem', // driver for accessing file system (REQUIRED)
 	'path'   => 'path/to/files',   // path as root to files (REQUIRED)
 	'attributes' => array(
+　　　　　　　　　// The first matching of the multiple patterns will be applied.
 		array(
 			// You can also set permissions for file types by adding, for example, \.jpg inside pattern.
                         // The path for pattern evaluation is passed by converting the path as the root to '/'.

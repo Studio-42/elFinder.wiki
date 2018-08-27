@@ -633,6 +633,11 @@ Mimetypes not allowed to upload. Same values accepted as in `uploadAllow`
 
 **Data type:** array  
 **Default value:** `array()`
+**Example:**
+
+```
+'uploadDeny' => array('all') # deny of all types
+```
 
 
 <a name="uploadOrder"></a>

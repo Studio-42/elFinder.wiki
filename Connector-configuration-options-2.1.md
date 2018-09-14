@@ -103,6 +103,13 @@ Max number of limits of selectable items (0 - no limit)
 **Default value:** `1000`
 
 
+## throwErrorOnExec (>=2.1.43)
+Throw Error on exec()  
+`true` need `try{}` block for `$connector->run();`
+
+**Data type:** boolean  
+**Default value:** `false`
+
 ## debug
 Send debug to client.  
 

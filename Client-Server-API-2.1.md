@@ -652,7 +652,7 @@ Response:
 
 Change the size of an image.
 
-Aarguments:
+Arguments:
 * *cmd* : resize
 * *mode* : 'resize' or 'crop' or 'rotate'
 * *target* : hash of the image path

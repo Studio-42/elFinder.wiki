@@ -1,10 +1,8 @@
 1. Implement statCorrector function to retrieve extra info and extend file stat. In this example used custom volume driver method:
 
-`
-public static function stat_corrector(&$stat, $path, $statOwner, $volumeDriveInstance) {
-    $stat['owner'] = $volumeDriveInstance->MyOwnerFunction($volumeDriveInstance->encode($path));
-}
-`
+`public static function stat_corrector(&$stat, $path, $statOwner, $volumeDriveInstance) {
+  $stat['owner'] = $volumeDriveInstance->MyOwnerFunction($volumeDriveInstance->encode($path));
+}`
 
 2. Add statCorrector parameter to the elFinder Connector initialization
 

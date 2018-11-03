@@ -472,7 +472,7 @@ Path to alternative mime types file. Only used when `mimeDetect` set to `interna
 
 
 <a name="additionalMimeMap"></a>
-## additionalMimeMap
+## additionalMimeMap (elFinder >= 2.1.22)
 Additional Mime type normalization map
 
 **Example**

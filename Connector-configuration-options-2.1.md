@@ -495,7 +495,7 @@ MIME regex of send HTTP header "Content-Disposition: inline" on file open comman
 `'^(?:image|text/plain$)'` is recommended for safety on public elFinder  
 
 **Data type:** string  
-**Default value:** `'^(?:(?:image|text)|application/x-shockwave-flash$)'`
+**Default value:** `'^(?:(?:video|audio)|image/(?!.+\+xml)|application/(?:ogg|x-mpegURL|dash\+xml)|(?:text/plain|application/pdf)$)'`
 
 
 <a name="imgLib"></a>

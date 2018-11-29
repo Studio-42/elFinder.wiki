@@ -94,7 +94,6 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
  
 * **Wordpress**
  * https://wordpress.org/plugins/file-manager-advanced/ 
- * https://github.com/modalweb/file-manager-advanced-wordpress
 
 * **Joomla 3.x**
  * https://modalwebstore.com/product/file-manager-joomla/
@@ -103,7 +102,7 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
  * http://modalwebstore.com/product/file-manager-magento/ 
  
 * **Opencart 3.x**
- * https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=33598
+ * https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=32460
  * http://modalwebstore.com/product/file-manager-opencart/
  * https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=32460
  

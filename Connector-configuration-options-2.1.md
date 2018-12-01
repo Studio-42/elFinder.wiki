@@ -4,7 +4,6 @@ This is a list of the available options for elFinder 2.1 connector (PHP part), a
 <?php
 
 $opts = array(
-    'locale' => '',
     'roots'  => array(
         array(
             'driver' => 'LocalFileSystem',

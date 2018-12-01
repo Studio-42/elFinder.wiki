@@ -440,7 +440,7 @@ It's necessary to be valid value in your server.　(It can be checked by [showlo
 **Warning: Setting the locale correctly is very important. Especially if you do not match the character encoding to that of the server file system, it will create a security vulnerability.**
 
 **Data type:** string  
-**Default value:** `''`
+**Default value:** `''` (Use main options [`locale`](#locale) with empty value)
 
 <a name="alias"></a>
 ## alias

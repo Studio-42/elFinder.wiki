@@ -25,6 +25,8 @@ In the example above we run elFinder using default wrapper `elFinderConnector`.
 ## locale
 Set locale. Currently only UTF-8 locales are supported. Passed to `setLocale` PHP function.
 
+**Warning: Setting the locale correctly is very important. Especially if you do not match the character encoding to that of the server file system, it will create a security vulnerability.**
+
 **Data type:** string  
 **Default value:** `'en_US.UTF-8'`
 
@@ -434,6 +436,8 @@ It's necessary to be valid value to `iconv`. ([Iconv List of Encodings](https://
 ## locale
 This volume's local locale. It's important for `encoding` setting.
 It's necessary to be valid value in your server.　(It can be checked by [showlocale.php](https://gist.github.com/nao-pon/99242ef27827787c3c03) or typing `locale -a` on your server shell.)
+
+**Warning: Setting the locale correctly is very important. Especially if you do not match the character encoding to that of the server file system, it will create a security vulnerability.**
 
 **Data type:** string  
 **Default value:** `''`

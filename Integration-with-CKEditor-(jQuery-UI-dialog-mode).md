@@ -63,7 +63,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
             // load jQueryUI CSS
             elFinder.prototype.loadCss('//cdnjs.cloudflare.com/ajax/libs/jqueryui/'+uiver+'/themes/smoothness/jquery-ui.css');
             $(function() {
-                var elfNode, elfInsrance, dialogName,
+                var elfNode, elfInstance, dialogName,
                     elfUrl = './php/connector.minimal.php', // Your connector's URL
                     elfDirHashMap = { // Dialog name / elFinder holder hash Map
                         image : '',
@@ -125,7 +125,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                 dialog.setValueOf('Link', 'cmbTarget', '_blank');
                             });
                         } else if (dialogName == 'image2' && tabName == 'info') {
-                            dialog.setValueOf(tabName, 'alt', file.name + ' (' + elfInsrance.formatSize(file.size) + ')');
+                            dialog.setValueOf(tabName, 'alt', file.name + ' (' + elfInstance.formatSize(file.size) + ')');
                             setShowImgSize(url, function(size) {
                                 setTimeout(function() {
                                     dialog.setValueOf('info', 'width', size.width);
@@ -163,8 +163,8 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                     dialogName = 'image';
                                 }
                                 if (elfNode) {
-                                    if (elfDirHashMap[dialogName] && elfDirHashMap[dialogName] != elfInsrance.cwd().hash) {
-                                        elfInsrance.request({
+                                    if (elfDirHashMap[dialogName] && elfDirHashMap[dialogName] != elfInstance.cwd().hash) {
+                                        elfInstance.request({
                                             data     : {cmd  : 'open', target : elfDirHashMap[dialogName]},
                                             notify : {type : 'open', cnt : 1, hideCnt : true},
                                             syncOnFail : true
@@ -191,7 +191,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                     name = $('#'+inputId),
                                     input = name.find('iframe').contents().find('form').find('input:file'),
                                     error = function(err) {
-                                        alert(elfInsrance.i18n(err).replace('<br>', '\n'));
+                                        alert(elfInstance.i18n(err).replace('<br>', '\n'));
                                     };
                                 
                                 if (input.val()) {
@@ -213,7 +213,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                     })
                                     .done(function( data ) {
                                         if (data.added && data.added[0]) {
-                                            elfInsrance.exec('reload');
+                                            elfInstance.exec('reload');
                                             setDialogValue(data.added[0]);
                                         } else {
                                             error(data.error || data.warning || 'errUploadFile');
@@ -243,7 +243,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         create: function (event, ui) {
                             var startPathHash = (elfDirHashMap[dialogName] && elfDirHashMap[dialogName])? elfDirHashMap[dialogName] : '';
                             // elFinder configure
-                            elfInsrance = $(this).elfinder({
+                            elfInstance = $(this).elfinder({
                                 startPathHash: startPathHash,
                                 useBrowserHistory: false,
                                 resizable: false,
@@ -260,7 +260,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                         open: function() {
                             elfNode.find('div.elfinder-toolbar input').blur();
                             setTimeout(function(){
-                                elfInsrance.enable();
+                                elfInstance.enable();
                             }, 100);
                         },
                         resizeStop: function() {
@@ -303,7 +303,7 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                             data.message = 'Can not upload.';
                             e.cancel();
                         } else {
-                            elfInsrance.exec('reload');
+                            elfInstance.exec('reload');
                             file = res.added[0];
                             if (file.url && file.url != '1') {
                                 data.url = file.url;
@@ -311,9 +311,9 @@ Demo site - http://hypweb.net/elFinder-nightly/demo/2.1/ckeditor.html
                                     data.url = decodeURIComponent(data.url);
                                 } catch(e) {}
                             } else {
-                                data.url = elfInsrance.options.url + ((elfInsrance.options.url.indexOf('?') === -1)? '?' : '&') + 'cmd=file&target=' + file.hash;
+                                data.url = elfInstance.options.url + ((elfInstance.options.url.indexOf('?') === -1)? '?' : '&') + 'cmd=file&target=' + file.hash;
                             }
-                            data.url = elfInsrance.convAbsUrl(data.url);
+                            data.url = elfInstance.convAbsUrl(data.url);
                         }
                     });
                 });

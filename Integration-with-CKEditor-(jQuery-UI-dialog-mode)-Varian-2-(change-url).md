@@ -19,7 +19,7 @@
 	<script type="text/javascript">
 		
 (function(){
-		var elfNode, elfInsrance, dialogName,
+		var elfNode, elfInstance, dialogName,
       elfUrlMap = { // Your variants connector's URL
         image : './php/connector.image.php',
         flash : './php/connector.flash.php',
@@ -87,7 +87,7 @@
                   var elfUrlReal = (elfUrlMap[dialogName] && elfUrlMap[dialogName])? elfUrlMap[dialogName] : elfUrlMap['fb'];
                                       
                                                                         // elFinder configure
-									elfInsrance = $(this).elfinder({
+									elfInstance = $(this).elfinder({
 										startPathHash: startPathHash,
 										useBrowserHistory: false,
 										resizable: false,
@@ -125,14 +125,14 @@
 											}
 											dialog.setValueOf(dialog._.currentTabId, urlObj, url);
 											elfNode.dialog('destroy');
-											elfInsrance.disable();
+											elfInstance.disable();
 										}
 									}).elfinder('instance');
 								},
 								open: function() {
 									elfNode.find('div.elfinder-toolbar input').blur();
 									setTimeout(function(){
-										elfInsrance.enable();
+										elfInstance.enable();
 									}, 100);
 								},
 								resizeStop: function() {

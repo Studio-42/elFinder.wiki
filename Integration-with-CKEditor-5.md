@@ -39,7 +39,7 @@ See https://ckeditor.com/docs/ckeditor5/latest/features/image-upload/ckfinder.ht
     </textarea>
     <script>
         // elfinder folder hash of the destination folder to be uploaded in this CKeditor 5
-        const uploadTargetHash = 'l3_Q0tFX0ltZ3M';
+        const uploadTargetHash = 'l1_Lw';
 
         // elFinder connector URL
         const connectorUrl = 'php/connector.minimal.php';

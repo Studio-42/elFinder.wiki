@@ -31,8 +31,8 @@ _Feel free to help us by populating this wiki._
 * [[Using elFinder 2.x UI with 1.x connector]]
 * [[Integration with CodeIgniter]]
 * WYSIWYG Integrations
-    * [[Integration with CKEditor]]
-    * [[Integration with CKEditor (jQuery UI dialog mode)]]
+    * [[Integration with CKEditor 5]]
+    * [[Integration with CKEditor 4 (jQuery UI dialog mode)]]
     * [[Integration with elRTE 1.x]]
     * [[Integration with TinyMCE 3.x]]
     * [[Integration with TinyMCE 4.x]]

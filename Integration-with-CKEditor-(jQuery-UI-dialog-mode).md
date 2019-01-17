@@ -1,0 +1,1 @@
+This page was moved to [[Integration with CKEditor 4 (jQuery UI dialog mode)]] 

@@ -1,3 +1,5 @@
+Note: [CKEditor 5 Integration is here](https://github.com/Studio-42/elFinder/wiki/Integration-with-CKEditor-5).
+
 ## Create a copy of the default html page
 
 Copy `elfinder.html` to `elfinder-cke.html`.

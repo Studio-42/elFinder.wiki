@@ -48,7 +48,7 @@ where `files` or `media` is name of your volume root folder.
 * [customData](#customData) - Data to append to all requests and to upload files  
 * [cssClass](#cssClass) - Additional css class for filemanager node  
 * [cssAutoLoad](#cssAutoLoad) - Auto load required CSS
-* [rememberLastDir](#rememberLastDir) - Remeber last opened dir to open it after reload or in next session
+* [rememberLastDir](#rememberLastDir) - Remember last opened dir to open it after reload or in next session
 * [reloadClearHistory](#reloadClearHistory) - Clear historys(elFinder) on reload(not browser) function
 * [useBrowserHistory](#useBrowserHistory) - Use browser native history with supported browsers
 * [onlyMimes](#onlyMimes) - Display only certain files based on their mime type  

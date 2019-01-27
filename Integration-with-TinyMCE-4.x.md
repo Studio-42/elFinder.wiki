@@ -1,3 +1,9 @@
+**NEWS**: It is easier to integrate using the [`tinymceElfinder`](https://github.com/nao-pon/tinymceElfinder/blob/master/README.md) integrator. It supports TinyMCE 4 and 5.
+
+The following is the previous integration method.
+
+------------------
+
 ## Configure TinyMCE 4.x to use the elFinder file manager
 
 In the TinyMCE init code, add the following line:

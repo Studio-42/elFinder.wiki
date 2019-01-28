@@ -1,4 +1,4 @@
-**NEWS**: It is easier to integrate using the [`tinymceElfinder`](https://github.com/nao-pon/tinymceElfinder/blob/master/README.md) integrator. It supports TinyMCE 4 and 5.
+**NEWS**: It is easier to integrate using the [`tinymceElfinder`](https://github.com/nao-pon/tinymceElfinder) integrator. It supports TinyMCE 4 and 5.
 
 The following is the previous integration method.
 

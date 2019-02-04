@@ -474,7 +474,7 @@ handlers : {
 
 <a name="ui"></a>
 ## ui
-UI plugins to load. `places` value not activated by default.
+UI plugins to load.
 
 **Data type:** array  
 **Default value:** `['toolbar', 'places', 'tree', 'path', 'stat']`  

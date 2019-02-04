@@ -477,8 +477,10 @@ handlers : {
 UI plugins to load. `places` value not activated by default.
 
 **Data type:** array  
-**Default value:** `['toolbar', 'tree', 'path', 'stat']`  
+**Default value:** `['toolbar', 'places', 'tree', 'path', 'stat']`  
 **Full value:** `['toolbar', 'places', 'tree', 'path', 'stat']`  
+
+![names of ui option](https://studio-42.github.io/elFinder/images/elfinder-ui-option.png)
 
 <a name="uiOptions"></a>
 ## uiOptions

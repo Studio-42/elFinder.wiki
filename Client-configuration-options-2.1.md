@@ -438,7 +438,16 @@ For more info how to use `edit` options refer [[Using custom editor to edit file
 
 <a name="getFileCallback"></a>
 ## getFileCallback
-Callback function for "getfile" command. Required to use elFinder with WYSIWYG editors, external callbacks.  
+Callback function for "getfile" command (On DblClick a item or Click the select icon). Required to use elFinder with WYSIWYG editors, external callbacks.
+
+```javascript
+getFileCallback : function(file, elFinderInstance) {
+    var url = file.url;
+    var absoluteUrl = elFinderInstance.convAbsUrl(url);
+    // Continue your function...
+}
+```
+
 For more info how to use this function refer to wiki WYSIWYG integrations examples.
 
 **Data type:** function  

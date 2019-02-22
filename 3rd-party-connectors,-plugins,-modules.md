@@ -93,6 +93,7 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
  * https://github.com/bbfriend/elfinder_xh  
  
 * **Wordpress**
+ * https://wordpress.org/plugins/file-manager/
  * https://wordpress.org/plugins/file-manager-advanced/ 
 
 * **Joomla 3.x**

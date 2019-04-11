@@ -57,7 +57,7 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 ## Modules
 
 * **Drupal**  
- * https://www.drupal.org/project/elfinder
+ * https://gitlab.com/667bdrm/elfinder
 
 * **ImpressPages**
  * http://market.impresspages.org/plugins/Browser ([pro version](http://market.impresspages.org/plugins/Browserpro))

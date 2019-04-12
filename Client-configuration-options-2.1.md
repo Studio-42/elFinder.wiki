@@ -2,8 +2,8 @@ This is a list of the available options for elFinder client (javascript) part, a
 
 ```javascript
 var options = {
-	url  : 'php/connector.php',
-	lang : 'en'
+    url  : 'php/connector.php',
+    lang : 'en'
 }
 $('#elfinder').elfinder(options);
 ```

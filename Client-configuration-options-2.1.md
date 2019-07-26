@@ -263,7 +263,7 @@ The width of the elFinder main interface.
 ## height
 The height of the elFinder main interface (in pixels).
 
-**Data type:** number or string ('100%')
+**Data type:** number or string (ex. '100%')
 **Default value:** `400`
 
 

@@ -285,8 +285,7 @@ Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2
 
 ### editor (API >= 2.1030)
 
-Creates a copy of the directory / file.  Copy name is generated as follows:
-basedir_name_filecopy+serialnumber.extension (if any)
+Commands for editor plug-ins. Used for communication between front-end plug-ins and back-end plug-ins.
 
 Arguments:
 * *cmd* : editor

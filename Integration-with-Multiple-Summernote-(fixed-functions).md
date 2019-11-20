@@ -125,3 +125,48 @@ Tested with »
 
 Thanks @semplon
 Regards; DeSwa (http://www.ientegre.com & Integration Systems)
+
+**If you desire to use barryvdh/laravel-elfinder integration to open in popup**
+
+Load css and js files of ColorBox:
+
+```html
+<link href="https://cdnjs.cloudflare.com/ajax/libs/jquery.colorbox/1.4.33/example1/colorbox.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.colorbox/1.4.33/jquery.colorbox-min.js"></script>
+```
+
+Load extension:
+
+```html
+<script src="summernote-ext-elfinder.js"></script>
+```
+
+Define popup url variable using laravel route() function and new elfinder function:
+
+```javascript
+var ELFINDER_POPUP_URL = '{{ route('elfinder.popup', ['input_id' => '__INPUT_ID__']) }}';
+```
+
+**elfinder function** and **processSelectedFile function**
+```javascript
+<script>
+    function elfinderDialog(context) {
+            // trigger the reveal modal with elfinder inside
+            // context.$note[0].id is the field id
+            var triggerUrl = ELFINDER_POPUP_URL.replace('__INPUT_ID__', context.$note[0].id);
+
+            $.colorbox({
+                href: triggerUrl,
+                fastIframe: true,
+                iframe: true,
+                width: '70%',
+                height: '70%'
+            });
+        }
+
+        // function to update the file selected by elfinder
+        function processSelectedFile(filePath, requestingField) {
+            $('#' + requestingField).summernote('editor.insertImage', filePath);
+        }
+</script>
+```

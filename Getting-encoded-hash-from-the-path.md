@@ -1,6 +1,6 @@
-If you want to find the hash in script can be obtained with the following code. (In the case of a standard hashing method)
+If you want to find the hash in a script, it can be obtained with the following code. (In the case of a standard hashing method)
 
-**JavaScript** (Not support IE8, IE9)
+**JavaScript** (No support for IE8, IE9)
 ```javascript
 var volumeId = 'l1_';
 var path = 'path/to/target'; // without root path

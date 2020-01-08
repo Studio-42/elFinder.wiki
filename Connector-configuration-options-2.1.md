@@ -389,6 +389,51 @@ Folder hash value on elFinder to be the parent of this volume
 **Data type:** string  
 **Default value:** `''`
 
+Example: you want to group local and net drives.
+Define 2 arrays like:
+
+```php
+$roots[] = [
+	// Group for local drives
+	'alias'		=> 'Local Drives',
+	'driver'	=> 'Group',
+	'id'		=> 'l',
+	'rootCssClass'	=> 'elfinder-navbar-root-local'
+];
+```
+
+and:
+
+```php
+$roots[] = [
+	// Group for local drives
+	'alias'	=> 'Net Drives',
+	'driver'	=> 'Group',
+	'id'		=> '2',
+	'rootCssClass'	=> 'elfinder-navbar-root-network'
+];
+```
+
+Now in your further drive definitions, add the phash value (depending if local or net) to the array.
+Example net drive:
+
+```php
+$roots[] = [
+	// set parent to 'Net Drives'
+	'phash'		=> 'g2_Lw',
+	'driver'		=> 'Dropbox2',
+	// same as app_key
+	'consumerKey'		=> 'j18xxxxxxx',
+	// same as app_secret
+	'consumerSecret'	=> 'g5xxxxxxxx',
+	// optional (if created) - use this to establish a permanent connection
+	'access_token'		=> 'hT_wOxxxxxxxxxxxx',
+	'path'			=> '/'
+];
+```
+
+**phash** start always with a **letter** (a-z) followed by the **id** of the group (here 2), then **_** (underscore) and **Lw**
+For local drives the phash value would be g1_Lw
 
 <a name="trashHash"></a>
 ## trashHash (elFinder >= 2.1.24)

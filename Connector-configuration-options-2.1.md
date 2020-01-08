@@ -684,10 +684,12 @@ Default file/directory permissions. Setting `hidden`, `locked` here - take no ef
 
 <a name="attributes"></a>
 ## attributes
-File permission attributes. [[Simple file permissions control]]
+File (folder) permission attributes. [[Simple file permissions control]]
 
 **Data type:** array  
 **Default value:** `array()`
+
+_Note: attributes is not for files only, also folders (when defined in pattern) can have permissions_
 
 
 <a name="acceptedName"></a>

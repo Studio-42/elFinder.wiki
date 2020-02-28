@@ -169,41 +169,52 @@ See https://ckeditor.com/docs/ckeditor5/latest/features/image-upload/ckfinder.ht
 
                 // Make uploader
                 const uploder = function(loader) {
+                    let upload = function(file, resolve, reject) {
+                        getfm(uploadTargetHash).then(fm => {
+                            let fmNode = fm.getUI();
+                            fmNode.dialogelfinder('open');
+                            fm.exec('upload', {files: [file], target: uploadTargetHash}, void(0), uploadTargetHash)
+                                .done(data => {
+                                    if (data.added && data.added.length) {
+                                        fm.url(data.added[0].hash, { async: true }).done(function(url) {
+                                            resolve({
+                                                'default': fm.convAbsUrl(url)
+                                            });
+                                            fmNode.dialogelfinder('close');
+                                        }).fail(function() {
+                                            reject('errFileNotFound');
+                                        });
+                                    } else {
+                                        reject(fm.i18n(data.error? data.error : 'errUpload'));
+                                        fmNode.dialogelfinder('close');
+                                    }
+                                })
+                                .fail(err => {
+                                    const error = fm.parseError(err);
+                                    reject(fm.i18n(error? (error === 'userabort'? 'errAbort' : error) : 'errUploadNoFiles'));
+                                });
+                        }).catch((fm, err) => {
+                            const error = fm.parseError(err);
+                            reject(fm.i18n(error? (error === 'userabort'? 'errAbort' : error) : 'errUploadNoFiles'));
+                        });
+                    };
+
                     this.upload = function() {
                         return new Promise(function(resolve, reject) {
-                            getfm(uploadTargetHash).then(fm => {
-                                let fmNode = fm.getUI();
-                                fmNode.dialogelfinder('open');
-                                fm.exec('upload', {files: [loader.file], target: uploadTargetHash}, void(0), uploadTargetHash)
-                                    .done(data => {
-                                        if (data.added && data.added.length) {
-                                            fm.url(data.added[0].hash, { async: true }).done(function(url) {
-                                                resolve({
-                                                    'default': fm.convAbsUrl(url)
-                                                });
-                                                fmNode.dialogelfinder('close');
-                                            }).fail(function() {
-                                                reject('errFileNotFound');
-                                            });
-                                        } else {
-                                            reject(fm.i18n(data.error? data.error : 'errUpload'));
-                                            fmNode.dialogelfinder('close');
-                                        }
-                                    })
-                                    .fail(err => {
-                                        const error = fm.parseError(err);
-                                        reject(fm.i18n(error? (error === 'userabort'? 'errAbort' : error) : 'errUploadNoFiles'));
-                                    });
-                            }).catch((fm, err) => {
-                                const error = fm.parseError(err);
-                                reject(fm.i18n(error? (error === 'userabort'? 'errAbort' : error) : 'errUploadNoFiles'));
-                            });
+                            if (loader.file instanceof Promise || (loader.file && typeof loader.file.then === 'function')) {
+                                loader.file.then(function(file) {
+                                    upload(file, resolve, reject);
+                                });
+                            } else {
+                                upload(loader.file, resolve, reject);
+                            }
                         });
                     };
                     this.abort = function() {
                         _fm && _fm.getUI().trigger('uploadabort');
                     };
                 };
+
                 // Set up image uploader
                 fileRepo.createUploadAdapter = loader => {
                     return new uploder(loader);

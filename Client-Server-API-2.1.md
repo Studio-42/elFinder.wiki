@@ -153,7 +153,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[tree|Client-Server-API-2.1#wiki-tree]]**  - return child directories
 * **[[upload|Client-Server-API-2.1#wiki-upload]]** - upload file
 * **[[url|Client-Server-API-2.1#wiki-url]]** - return file url
-* **[[zipdl|Client-Server-API-2.1#wiki-zipdl-api--21012]]** - download multiple items by archive (API >= 2.1012)
+* **[[zipdl|Client-Server-API-2.1#wiki-zipdl]]** - download multiple items by archive (API >= 2.1012)
 
 
 ## Command description

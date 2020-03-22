@@ -279,7 +279,6 @@ basedir_name_filecopy+serialnumber.extension (if any)
 
 Arguments:
 * *cmd* : duplicate
-* *current* : hash of the directory in which to create a duplicate
 * *targets[]* : An array of hashes for the directories or files to be duplicated
 
 Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of the duplicate.

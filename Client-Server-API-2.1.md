@@ -129,7 +129,7 @@ Example: `http://localhost/connector.php?cmd=open&init=1`
 * **[[callback|Client-Server-API-2.1#wiki-callback]]** - Output callback result
 * **[[chmod|Client-Server-API-2.1#wiki-chmod]]** - chmod items
 * **[[dim|Client-Server-API-2.1#wiki-dim]]** - return image dimensions
-* **[[duplicate|Client-Server-API-2.1#wiki-duplicate]]** - create copy of file
+* **[[duplicate|Client-Server-API-2.1#wiki-duplicate]]** - create copy of files/directories
 * **[[editor|Client-Server-API-2.1#wiki-editor]]** - gateway to editor plugin (API >= 2.1030)
 * **[[extract|Client-Server-API-2.1#wiki-extract]]** - extract archive
 * **[[file|Client-Server-API-2.1#wiki-file]]** - output file contents to the browser (download/preview)
@@ -272,7 +272,7 @@ Response:
 
 ### duplicate
 
-Creates copies of a set of directories / files.  Copy name is generated as follows:
+Creates a duplicate for directories / files.  Copy name is generated as follows:
 basedir_name_filecopy+serialnumber.extension (if any)
 
 Arguments:

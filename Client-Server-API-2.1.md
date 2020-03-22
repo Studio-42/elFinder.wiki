@@ -169,9 +169,11 @@ Arguments:
 Response:
 Empty content with HTTP respose code "204 No Content"
 
-### archive (API >= 2.1029)
+### archive
 
 Packs directories / files into an archive.
+
+* API >= 2.1029
 
 Arguments:
 * *cmd* : archive
@@ -283,9 +285,11 @@ Arguments:
 Response: *added* (Array) [[Information about File/Directory|Client-Server-API-2.1#wiki-#information-about-filedirectory]] of the duplicate.
 
 
-### editor (API >= 2.1030)
+### editor
 
 Commands for editor plug-ins. Used for communication between front-end plug-ins and back-end plug-ins.
+
+* API >= 2.1030
 
 Arguments:
 * *cmd* : editor
@@ -818,7 +822,9 @@ Arguments:
 Response:
 * *url*: url of the file
 
-### zipdl (API >= 2.1012)
+### zipdl
+
+* API >= 2.1012
 
 #### 1st request to make temporary archive file on server side
 Arguments:

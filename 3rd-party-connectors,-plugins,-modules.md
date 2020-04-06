@@ -39,8 +39,8 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 
 
 #### Python
-* Jupyter elFinder: 2.1+ connector for using standalone or with jupyter server proxy
-  https://github.com/imjoy-team/jupyter-elfinder
+* ImJoy elFinder: 2.1+ connector for using standalone or with jupyter server proxy
+  https://github.com/imjoy-team/imjoy-elfinder
 * Fully-featured python/django implementation of elFinder 2.x connector  
   https://github.com/yawd/yawd-elfinder
 * Another 2.x Django connector  

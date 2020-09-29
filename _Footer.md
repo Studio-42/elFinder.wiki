@@ -1,2 +1,2 @@
 # Quwe
-que **é** isso!?
+que **é** isso

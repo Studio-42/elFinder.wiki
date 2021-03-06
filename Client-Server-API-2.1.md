@@ -401,7 +401,7 @@ Arguments:
 
 Response: 
 * *added* : (Array) Array with a single object - a new directory. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* *hashes* : (Object) Object of the hash value as a key to the given path in the *dirs[]*
+* *hashes* : (Object) Object of path in the *dirs[]* as a key to the corresponding hash value.
 
 
 ### mkfile

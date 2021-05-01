@@ -640,7 +640,7 @@ An array of successfully uploaded files if success, an error otherwise.
 
 Renaming a directory/file
 
-Arguemnts:
+Arguments:
 * *cmd* : rename
 * *target* : hash directory/file renaming
 * *name* : New name of the directory/file

@@ -103,6 +103,9 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 * **Magento 1.x**
  * http://modalwebstore.com/product/file-manager-magento/ 
  
+* **Opencart 2.x**
+* https://github.com/tarasbilohan/opencart-elfinder
+
 * **Opencart 3.x**
  * http://modalwebstore.com/product/file-manager-opencart/
  * https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=32460

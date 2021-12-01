@@ -18,6 +18,7 @@ _Feel free to help us by populating this wiki._
     * [[Connector configuration options 2.1]]
     * [[Client-Server API 2.1]]
     * Connector event API - [[Logging example|Logging]]
+* [[Common issues]], how to fix issues with performance etc.
 * [[Build and compress elFinder from source]] - this is what makes *min* files
 * [[3rd party connectors, plugins, modules]]
 

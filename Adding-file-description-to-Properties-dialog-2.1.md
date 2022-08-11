@@ -1,6 +1,6 @@
 Sometimes you need to describe files, for example if you are integrating elFinder with an enterprise document management system. This howto will show how to extend elFinder to show a file description gotten from external source.
 
-* Add command for getting/setting description to volume driver.  In this example using a file named elFinderVolumeMyDrive.class.php.
+* Add command for getting/setting description to volume driver.  In this example using a file named elFinderVolumeMyDriver.class.php.
 
 ```php
 <?php
@@ -109,7 +109,7 @@ include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinder.class.php';
 include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeDriver.class.php';
 include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeLocalFileSystem.class.php';
 // don't forget our new included files
-include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeMyDrive.class.php';
+include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elFinderVolumeMyDriver.class.php';
 include_once dirname(__FILE__).DIRECTORY_SEPARATOR.'elmyFinder.class.php';
 
 $opts = array( 

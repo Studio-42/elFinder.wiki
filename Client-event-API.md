@@ -61,6 +61,8 @@ elfinder.one('load', function(event) { ... }); // execute once and unbind event 
 * `search` when got search results
 * `searchend` when search field cleaned
 * `destroy` after elFinder instance destroyed
+* `hide` after elFinder hided
+* `show` after elFinder showed
 
 ## EventName + "done" event (>= elFinder 2.1.15)
 

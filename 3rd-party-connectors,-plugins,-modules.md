@@ -96,6 +96,7 @@ _**Note:** Dear authors of elFinder related software - feel free to update this 
 * **Wordpress**
  * https://wordpress.org/plugins/file-manager/
  * https://wordpress.org/plugins/file-manager-advanced/ 
+ * https://wordpress.org/plugins/wp-file-manager
 
 * **Joomla 3.x**
  * https://modalwebstore.com/product/file-manager-joomla/

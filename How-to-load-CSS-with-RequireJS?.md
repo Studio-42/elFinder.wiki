@@ -40,10 +40,10 @@ Load themes from manifests. Use client configuration `themes` and `theme`.
 
 ```javascript
 opts = {
-    themes : {
+    themes : { // List of themes
         'theme_name' : 'https://example.com/theme_name.json',
     },
-    theme : 'theme_name', // default theme, name must be the same as in `themes` array
+    theme : 'theme_name', // default theme, name must be the same as in `themes` list
 }
 ```
 
@@ -52,12 +52,12 @@ Example of `theme_name.json`
 ```json
 {
     "name": "Theme name",
-    "cssurls": "https://exampe.com/theme.min.css",
+    "cssurls": "https://theme-site.com/theme.min.css",
     "author": "Your name",
-    "email": "",
+    "email": "optional@email.com",
     "license": "MIT",
-    "link": "https://exampe.com/",
-    "image": "https://exampe.com/theme-preview.png",
+    "link": "https://theme-site.com/",
+    "image": "https://theme-site.com/theme-preview.png",
     "description": ""
 }
 ```

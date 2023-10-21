@@ -42,6 +42,7 @@ _Feel free to help us by populating this wiki._
 * [[Getting encoded hash from the path]]
 * [[Check another HowTos in the Issues|https://github.com/Studio-42/elFinder/issues?q=is%3Aissue+is%3Aclosed+label%3Ahowto]]
 * [[HOWTOs by external sites]]
+* [[How to load CSS with RequireJS?]]
 
 ## Plugins examples
 * [[Adding file description to Properties dialog]] ([[2.1 (draft)|Adding file description to Properties dialog 2.1]])

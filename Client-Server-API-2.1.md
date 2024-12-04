@@ -638,16 +638,17 @@ An array of successfully uploaded files if success, an error otherwise.
 
 ### rename
 
-Renaming a directory/file
+Renaming a directory or file
 
 Arguments:
 * *cmd* : rename
-* *target* : hash directory/file renaming
-* *name* : New name of the directory/file
+* *target* : Hash of the directory or file to rename
+* *targets[]*: (optional) Hashes of additional directories or files to rename. This is set e.g. when selecting multiple files and pressing rename. If multiple targets are specified, the server should derive new, non-existing names from the given name. E.g. when the folders `a` and `b` are selected and renamed to `c`, the server might choose to rename them to `c1` and `c2`.   
+* *name* : New name of the directory or file
 
 Response: 
-* *added* : (Array) array of file and directory objects renamed. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]
-* *removed* : (Array) array of file and directory 'hashes' that were successfully remoevd
+* *added* : (Array) Array of file and directory objects renamed. [[Information about File/Directory|Client-Server-API-2.1#wiki-information-about-filedirectory]]. If folders were renamed, this includes only the renamed folder, not the contents of the folder.
+* *removed* : (Array) array of file and directory 'hashes' that were successfully removed. If folders were renamed, this includes only the renamed folder, not the contents of the folder.
 
 
 ### resize

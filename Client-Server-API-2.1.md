@@ -681,7 +681,7 @@ Arguments:
 
 Response:
 * *removed* : (Array) array of file and directory 'hashes' that were successfully deleted
-
+* *_noSound* : (boolean, optional) Set to `true` to suppress the delete sound that plays when a file or folder is deleted.
 
 ### search
 
